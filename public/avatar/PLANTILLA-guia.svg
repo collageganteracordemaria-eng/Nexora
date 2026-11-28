@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 460" width="600" height="920">
+<rect width="300" height="460" fill="#fff"/>
+<g stroke="#bbb" stroke-width=".5"><path d="M0 0H300M0 115H300M0 230H300M0 345H300M75 0V460M150 0V460M225 0V460"/></g>
+<rect x="0.5" y="0.5" width="299" height="459" fill="none" stroke="#000"/>
+<circle cx="150" cy="122" r="56" fill="#ffd9c4" opacity=".6" stroke="#e8683d" stroke-width="2"/>
+<text x="150" y="126" text-anchor="middle" font-size="12" font-family="Arial" fill="#a33">CABEZA (centro 150,122 · radio ≈56)</text>
+<path d="M96 172H204L266 460H34Z" fill="#cfe9ff" opacity=".6" stroke="#2a6fbf" stroke-width="2"/>
+<text x="150" y="300" text-anchor="middle" font-size="12" font-family="Arial" fill="#135">CUERPO (de y=172 a y=460)</text>
+<line x1="0" y1="172" x2="300" y2="172" stroke="#d33" stroke-dasharray="4 3"/><text x="4" y="168" font-size="10" fill="#d33" font-family="Arial">cuello / unión cabeza-cuerpo y=172</text>
+<line x1="150" y1="0" x2="150" y2="460" stroke="#d33" stroke-dasharray="4 3"/>
+<ellipse cx="150" cy="452" rx="96" ry="8" fill="#000" opacity=".15"/><text x="150" y="440" text-anchor="middle" font-size="10" fill="#555" font-family="Arial">suelo (y≈452)</text>
+</svg>

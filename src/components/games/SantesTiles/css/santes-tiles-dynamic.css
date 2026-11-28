@@ -1,0 +1,17 @@
+.stFeedback {
+  position: absolute;
+  pointer-events: none;
+  z-index: 20;
+  font-family: 'Cinzel Decorative', cursive;
+  font-size: 18px;
+  letter-spacing: 2px;
+  animation: stFbAnim 0.55s ease-out forwards;
+}
+@keyframes stFbAnim {
+  0% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-60px) scale(1.3); }
+}
+.stHit { background: rgba(200,168,75,0.3) !important; border-color: rgba(200,168,75,0.5) !important; }
+.stMissFlash { background: rgba(180,20,20,0.25) !important; }
+.stPop { animation: stPopAnim 0.15s ease; }
+@keyframes stPopAnim { from { transform: scale(1.4); } to { transform: scale(1); } }

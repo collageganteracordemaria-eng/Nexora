@@ -1,0 +1,1173 @@
+{
+ "version": 1,
+ "note": "Traduccions del contingut de la base de dades. Pots editar-les a mà: aquest fitxer té prioritat sobre l'IA.",
+ "texts": {
+  "A toda velocidad": {
+   "en": "Full speed",
+   "fr": "À toute vitesse"
+  },
+  "A un paso del podio": {
+   "en": "One step away from the podium",
+   "fr": "À un pas du podium"
+  },
+  "Acelera el ritmo": {
+   "fr": "Accélère le rythme"
+  },
+  "Acelerado": {
+   "fr": "Accéléré"
+  },
+  "Alas Celestiales": {
+   "en": "Celestial Wings",
+   "fr": "Ailes Célestes"
+  },
+  "Alcanza 10.000 puntos en una sola canción.": {
+   "en": "Reach 10,000 points in a single song.",
+   "fr": "Atteins 10 000 points sur une seule chanson."
+  },
+  "Alcanza el nivel 10 en Santes Tiles.": {
+   "fr": "Atteins le niveau 10 dans Santes Tiles."
+  },
+  "Alcanza el nivel 10.": {
+   "fr": "Atteins le niveau 10."
+  },
+  "Alcanza el nivel 2.": {
+   "fr": "Atteins le niveau 2."
+  },
+  "Alcanza el nivel 3.": {
+   "en": "Reach level 3.",
+   "fr": "Atteins le niveau 3."
+  },
+  "Alcanza el nivel 5 en Santes Tiles.": {
+   "fr": "Atteins le niveau 5 dans Santes Tiles."
+  },
+  "Alcanza el nivel 5.": {
+   "fr": "Atteins le niveau 5."
+  },
+  "Alcanza el nivel 7.": {
+   "en": "Reach level 7.",
+   "fr": "Atteins le niveau 7."
+  },
+  "Aquí se viene a compartir partidas, resolver dudas y proponer ideas. 1. Respeto ante todo: nada de insultos ni acoso. 2. Nada de spam ni enlaces sospechosos. 3. Si encuentras un fallo, cuéntalo en «Preguntas» con los pasos para repetirlo.": {
+   "ca": "Aquí es ve a compartir partides, resoldre dubtes i proposar idees.\n\n1. Respecte per damunt de tot: res d'insults ni assetjament.\n2. Res d'spam ni enllaços sospitosos.\n3. Si trobes un error, explica'l a «Preguntes» amb els passos per repetir-lo."
+  },
+  "Armadura Astral": {
+   "ca": "Armadura Astral",
+   "en": "Astral Armor",
+   "fr": "Armure Astral"
+  },
+  "Avanzado": {
+   "en": "Advanced",
+   "fr": "Avancé"
+  },
+  "Bienvenido a NEXORA": {
+   "fr": "Bienvenue sur NEXORA"
+  },
+  "Buen encadenado": {
+   "fr": "Bel enchaînement"
+  },
+  "Buen ritmo": {
+   "en": "Good rhythm",
+   "fr": "Bon rythme"
+  },
+  "Buen vecino": {
+   "fr": "Bon voisin"
+  },
+  "Cabello Flame": {
+   "en": "Flame Hair",
+   "fr": "Cheveux Flame"
+  },
+  "Cabeza Crown": {
+   "en": "Crown Head",
+   "fr": "Tête Crown"
+  },
+  "Cada clic llança una explosió de confeti.": {
+   "ca": "Cada clic llança una explosió de confeti.",
+   "es": "Cada clic lanza una explosión de confeti.",
+   "en": "Every click launches a burst of confetti.",
+   "fr": "Chaque clic lance une explosion de confettis.",
+   "de": "Jeder Klick löst eine Konfettiexplosion aus."
+  },
+  "Cada vez mejor": {
+   "en": "Getting better and better",
+   "fr": "De mieux en mieux"
+  },
+  "Calentando motores": {
+   "fr": "Échauffement"
+  },
+  "Cambia el acabado visual de las fichas en Santes Tiles.": {
+   "ca": "Canvia l'acabat visual de les fitxes a Santes Tiles.",
+   "es": "Cambia el acabado visual de las fichas en Santes Tiles.",
+   "en": "Changes the visual finish of the tiles in Santes Tiles.",
+   "fr": "Change l'aspect visuel des tuiles dans Santes Tiles.",
+   "de": "Ändert die visuelle Oberfläche der Steine in Santes Tiles."
+  },
+  "Canvia l'acabat visual de les fitxes de Santes Tiles amb un estil daurat.": {
+   "ca": "Canvia l'acabat visual de les fitxes de Santes Tiles amb un estil daurat.",
+   "es": "Cambia el acabado visual de las fichas de Santes Tiles con un estilo dorado.",
+   "en": "Changes the look of the Santes Tiles tiles with a golden style.",
+   "fr": "Change l'aspect des tuiles de Santes Tiles avec un style doré.",
+   "de": "Verleiht den Steinen von Santes Tiles einen goldenen Look."
+  },
+  "Cap de Drac": {
+   "ca": "Cap de Drac",
+   "es": "Cabeza de Dragón",
+   "en": "Dragon head",
+   "fr": "Tête de dragon",
+   "de": "Drache-Kopf"
+  },
+  "Cap de Gegant": {
+   "ca": "Cap de Gegant",
+   "es": "Cabeza de Gigante",
+   "en": "Giant head",
+   "fr": "Tête de géant",
+   "de": "Riese-Kopf"
+  },
+  "Cap de Geganta": {
+   "ca": "Cap de Geganta",
+   "es": "Cabeza de Giganta",
+   "en": "Giantess head",
+   "fr": "Tête de géante",
+   "de": "Riesin-Kopf"
+  },
+  "Cap de Momerota": {
+   "ca": "Cap de Momerota",
+   "es": "Cabeza de Momerota",
+   "en": "Momerota head",
+   "fr": "Tête de momerota",
+   "de": "Momerota-Kopf"
+  },
+  "Cap de Àliga": {
+   "ca": "Cap de Àliga",
+   "es": "Cabeza de Águila",
+   "en": "Eagle head",
+   "fr": "Tête de aigle",
+   "de": "Adler-Kopf"
+  },
+  "Capa de festa": {
+   "ca": "Capa de festa",
+   "en": "Party cape",
+   "fr": "Cape de fête"
+  },
+  "Capucha Shadow": {
+   "en": "Shadow Hood",
+   "fr": "Capuche Shadow"
+  },
+  "Capçalera de drac per combinar amb qualsevol cos.": {
+   "ca": "Capçalera de drac per combinar amb qualsevol cos.",
+   "en": "Dragon head to combine with any body.",
+   "fr": "Tête de dragon à combiner avec n'importe quel corps."
+  },
+  "Coleccionista": {
+   "fr": "Collectionneur"
+  },
+  "Combo imparable": {
+   "fr": "Combo imparable"
+  },
+  "Combo x100": {
+   "en": "Combo x100",
+   "fr": "Combo x100"
+  },
+  "Combo x50": {
+   "en": "Combo x50",
+   "fr": "Combo x50"
+  },
+  "Completa 10 canciones en modo EX 2×.": {
+   "en": "Complete 10 songs in EX 2× mode.",
+   "fr": "Termine 10 chansons en mode EX 2×."
+  },
+  "Completa 10 partidas entre todos los juegos.": {
+   "fr": "Termine 10 parties tous jeux confondus."
+  },
+  "Completa 10 partidas.": {
+   "fr": "Termine 10 parties."
+  },
+  "Completa 150 partidas entre todos los juegos.": {
+   "fr": "Termine 150 parties tous jeux confondus."
+  },
+  "Completa 25 partidas.": {
+   "en": "Complete 25 matches.",
+   "fr": "Termine 25 parties."
+  },
+  "Completa 3 canciones en Santes Tiles.": {
+   "fr": "Termine 3 chansons dans Santes Tiles."
+  },
+  "Completa 3 canciones en modo EX.": {
+   "fr": "Termine 3 chansons en mode EX."
+  },
+  "Completa 5 canciones en modo EX.": {
+   "fr": "Termine 5 chansons en mode EX."
+  },
+  "Completa 5 partidas en Santes Tiles.": {
+   "en": "Complete 5 matches in Santes Tiles.",
+   "fr": "Termine 5 parties dans Santes Tiles."
+  },
+  "Completa 50 partidas entre todos los juegos.": {
+   "fr": "Termine 50 parties tous jeux confondus."
+  },
+  "Completa 50 partidas.": {
+   "fr": "Termine 50 parties."
+  },
+  "Completa tu primera canción.": {
+   "fr": "Termine ta première chanson."
+  },
+  "Completa una canción en modo EX 2×.": {
+   "en": "Complete a song in EX 2× mode.",
+   "fr": "Termine une chanson en mode EX 2×."
+  },
+  "Compra cualquier objeto en la botiga.": {
+   "fr": "Achète n'importe quel objet dans la botiga."
+  },
+  "Compra: Confeti de festa": {
+   "ca": "Compra: Confeti de festa",
+   "es": "Compra: Confeti de fiesta",
+   "en": "Purchase: Festa Confetti",
+   "fr": "Achat : Confettis de fête",
+   "de": "Kauf: Festa-Konfetti"
+  },
+  "Compra: Dolors de Munt · Canción": {
+   "ca": "Compra: Dolors de Munt · Cançó",
+   "es": "Compra: Dolors de Munt · Canción",
+   "en": "Purchase: Dolors de Munt · Song",
+   "fr": "Achat : Dolors de Munt · Chanson",
+   "de": "Kauf: Dolors de Munt · Song"
+  },
+  "Compra: Drac de Mataró": {
+   "ca": "Compra: Drac de Mataró",
+   "es": "Compra: Dragón de Mataró",
+   "en": "Purchase: Dragon of Mataró",
+   "fr": "Achat : Dragon de Mataró",
+   "de": "Kauf: Drache von Mataró"
+  },
+  "Compra: Dragalio de Mataró": {
+   "ca": "Compra: Dragalio de Mataró",
+   "es": "Compra: Dragalio de Mataró",
+   "en": "Purchase: Dragalio of Mataró",
+   "fr": "Achat : Dragalio de Mataró",
+   "de": "Kauf: Dragalio von Mataró"
+  },
+  "Compra: Espurnes de festa": {
+   "ca": "Compra: Espurnes de festa",
+   "es": "Compra: Chispas de fiesta",
+   "en": "Purchase: Festa Sparks",
+   "fr": "Achat : Étincelles de fête",
+   "de": "Kauf: Festa-Funken"
+  },
+  "Compra: Estela d'estrelles": {
+   "ca": "Compra: Estela d'estrelles",
+   "es": "Compra: Estela de estrellas",
+   "en": "Purchase: Star trail",
+   "fr": "Achat : Traînée d'étoiles",
+   "de": "Kauf: Sternenspur"
+  },
+  "Compra: L'Àliga de Mataró": {
+   "ca": "Compra: L'Àliga de Mataró",
+   "es": "Compra: El Águila de Mataró",
+   "en": "Purchase: The Eagle of Mataró",
+   "fr": "Achat : L'Aigle de Mataró",
+   "de": "Kauf: Der Adler von Mataró"
+  },
+  "Compra: La Geganta de Mataró": {
+   "ca": "Compra: La Geganta de Mataró",
+   "es": "Compra: La Giganta de Mataró",
+   "en": "Purchase: The Giantess of Mataró",
+   "fr": "Achat : La Géante de Mataró",
+   "de": "Kauf: Die Riesin von Mataró"
+  },
+  "Compra: La Toneta de Mataró": {
+   "ca": "Compra: La Toneta de Mataró",
+   "es": "Compra: La Toneta de Mataró",
+   "en": "Purchase: Toneta of Mataró",
+   "fr": "Achat : La Toneta de Mataró",
+   "de": "Kauf: Die Toneta von Mataró"
+  },
+  "Compra: Lluernes": {
+   "ca": "Compra: Lluernes",
+   "es": "Compra: Luciérnagas",
+   "en": "Purchase: Fireflies",
+   "fr": "Achat : Lucioles",
+   "de": "Kauf: Glühwürmchen"
+  },
+  "Compra: Maneló de Mataró": {
+   "ca": "Compra: Maneló de Mataró",
+   "es": "Compra: Maneló de Mataró",
+   "en": "Purchase: Maneló of Mataró",
+   "fr": "Achat : Maneló de Mataró",
+   "de": "Kauf: Maneló von Mataró"
+  },
+  "Compra: Marc Arc de Sant Martí": {
+   "ca": "Compra: Marc Arc de Sant Martí",
+   "es": "Compra: Marco Arcoíris",
+   "en": "Purchase: Rainbow Frame",
+   "fr": "Achat : Cadre Arc-en-ciel",
+   "de": "Kauf: Regenbogenrahmen"
+  },
+  "Compra: Marc Daurat": {
+   "ca": "Compra: Marc Daurat",
+   "es": "Compra: Marco Dorado",
+   "en": "Purchase: Golden Frame",
+   "fr": "Achat : Cadre Doré",
+   "de": "Kauf: Goldener Rahmen"
+  },
+  "Compra: Marc Neon": {
+   "ca": "Compra: Marc Neon",
+   "es": "Compra: Marco Neón",
+   "en": "Purchase: Neon Frame",
+   "fr": "Achat : Cadre Néon",
+   "de": "Kauf: Neon-Rahmen"
+  },
+  "Compra: Marc de Foc": {
+   "ca": "Compra: Marc de Foc",
+   "es": "Compra: Marco de Fuego",
+   "en": "Purchase: Fire Frame",
+   "fr": "Achat : Cadre de Feu",
+   "de": "Kauf: Feuerrahmen"
+  },
+  "Compra: Momerota de Mataró": {
+   "ca": "Compra: Momerota de Mataró",
+   "es": "Compra: Momerota de Mataró",
+   "en": "Purchase: Momerota of Mataró",
+   "fr": "Achat : Momerota de Mataró",
+   "de": "Kauf: Momerota von Mataró"
+  },
+  "Compra: Momeroteta de Mataró": {
+   "ca": "Compra: Momeroteta de Mataró",
+   "es": "Compra: Momeroteta de Mataró",
+   "en": "Purchase: Momeroteta of Mataró",
+   "fr": "Achat : Momeroteta de Mataró",
+   "de": "Kauf: Momeroteta von Mataró"
+  },
+  "Compra: Polca D'ours · Canción": {
+   "ca": "Compra: Polca D'ours · Cançó",
+   "es": "Compra: Polca D'ours · Canción",
+   "en": "Purchase: Polca D'ours · Song",
+   "fr": "Achat : Polca D'ours · Chanson",
+   "de": "Kauf: Polca D'ours · Song"
+  },
+  "Compra: Robafaves de Mataró": {
+   "ca": "Compra: Robafaves de Mataró",
+   "es": "Compra: Robafaves de Mataró",
+   "en": "Purchase: Robafaves of Mataró",
+   "fr": "Achat : Robafaves de Mataró",
+   "de": "Kauf: Robafaves von Mataró"
+  },
+  "Compra: Skin Forest Tiles": {
+   "ca": "Compra: Skin Forest Tiles",
+   "es": "Compra: Skin Forest Tiles",
+   "en": "Purchase: Skin Forest Tiles",
+   "fr": "Achat : Skin Forest Tiles",
+   "de": "Kauf: Skin Forest Tiles"
+  },
+  "Compra: Skin Golden Tiles": {
+   "ca": "Compra: Skin Golden Tiles",
+   "es": "Compra: Skin Golden Tiles",
+   "en": "Purchase: Skin Golden Tiles",
+   "fr": "Achat : Skin Golden Tiles",
+   "de": "Kauf: Skin Golden Tiles"
+  },
+  "Compra: Tema Capvespre": {
+   "ca": "Compra: Tema Capvespre",
+   "es": "Compra: Tema Atardecer",
+   "en": "Purchase: Sunset Theme",
+   "fr": "Achat : Thème Crépuscule",
+   "de": "Kauf: Sonnenuntergang-Theme"
+  },
+  "Compra: Tema Matcha": {
+   "ca": "Compra: Tema Matcha",
+   "es": "Compra: Tema Matcha",
+   "en": "Purchase: Matcha Theme",
+   "fr": "Achat : Thème Matcha",
+   "de": "Kauf: Matcha-Theme"
+  },
+  "Compra: Tema Midnight": {
+   "ca": "Compra: Tema Midnight",
+   "es": "Compra: Tema Medianoche",
+   "en": "Purchase: Midnight Theme",
+   "fr": "Achat : Thème Minuit",
+   "de": "Kauf: Midnight-Theme"
+  },
+  "Compra: Tema Oceà": {
+   "ca": "Compra: Tema Oceà",
+   "es": "Compra: Tema Océano",
+   "en": "Purchase: Ocean Theme",
+   "fr": "Achat : Thème Océan",
+   "de": "Kauf: Ozean-Theme"
+  },
+  "Compra: Tema Sakura": {
+   "ca": "Compra: Tema Sakura",
+   "es": "Compra: Tema Sakura",
+   "en": "Purchase: Sakura Theme",
+   "fr": "Achat : Thème Sakura",
+   "de": "Kauf: Sakura-Theme"
+  },
+  "Conector": {
+   "fr": "Connecteur"
+  },
+  "Conexión perfecta": {
+   "en": "Perfect connection",
+   "fr": "Connexion parfaite"
+  },
+  "Confeti de festa": {
+   "ca": "Confeti de festa",
+   "es": "Confeti de fiesta",
+   "en": "Festa Confetti",
+   "fr": "Confettis de fête",
+   "de": "Festa-Konfetti"
+  },
+  "Consigue 1.000 puntos o más en cualquier canción.": {
+   "en": "Score 1,000 points or more on any song.",
+   "fr": "Obtiens 1 000 points ou plus sur n'importe quelle chanson."
+  },
+  "Consigue 2.500 puntos en una canción.": {
+   "en": "Score 2,500 points in a song.",
+   "fr": "Obtiens 2.500 points dans une chanson."
+  },
+  "Consigue 5.000 puntos o más en una canción.": {
+   "en": "Score 5,000 points or more on a song.",
+   "fr": "Obtiens 5 000 points ou plus sur une chanson."
+  },
+  "Consigue 7.500 puntos en una canción.": {
+   "en": "Score 7,500 points in a song.",
+   "fr": "Obtiens 7.500 points dans une chanson."
+  },
+  "Consigue un combo máximo de 100.": {
+   "en": "Achieve a max combo of 100.",
+   "fr": "Obtiens un combo maximal de 100."
+  },
+  "Consigue un combo máximo de 200.": {
+   "fr": "Obtiens un combo maximal de 200."
+  },
+  "Consigue un combo máximo de 25.": {
+   "fr": "Obtiens un combo maximal de 25."
+  },
+  "Consigue un combo máximo de 50.": {
+   "en": "Achieve a max combo of 50.",
+   "fr": "Obtiens un combo maximal de 50."
+  },
+  "Cos de Drac": {
+   "ca": "Cos de Drac",
+   "es": "Cuerpo de Dragón",
+   "en": "Dragon body",
+   "fr": "Corps de dragon",
+   "de": "Drache-Körper"
+  },
+  "Cos de Gegant": {
+   "ca": "Cos de Gegant",
+   "es": "Cuerpo de Gigante",
+   "en": "Giant body",
+   "fr": "Corps de géant",
+   "de": "Riese-Körper"
+  },
+  "Cos de Geganta": {
+   "ca": "Cos de Geganta",
+   "es": "Cuerpo de Giganta",
+   "en": "Giantess body",
+   "fr": "Corps de géante",
+   "de": "Riesin-Körper"
+  },
+  "Cos de Momerota": {
+   "ca": "Cos de Momerota",
+   "es": "Cuerpo de Momerota",
+   "en": "Momerota body",
+   "fr": "Corps de momerota",
+   "de": "Momerota-Körper"
+  },
+  "Cos de Àliga": {
+   "ca": "Cos de Àliga",
+   "es": "Cuerpo de Águila",
+   "en": "Eagle body",
+   "fr": "Corps de aigle",
+   "de": "Adler-Körper"
+  },
+  "Cos escatat": {
+   "ca": "Cos escatat",
+   "en": "Scaled body",
+   "fr": "Corps écailleux"
+  },
+  "Cos verd del Drac de Mataró.": {
+   "ca": "Cos verd del Drac de Mataró.",
+   "en": "Green body of the Mataró Dragon.",
+   "fr": "Corps vert du Drac de Mataró."
+  },
+  "Crea tu cuenta y entra en la plataforma.": {
+   "fr": "Crée ton compte et entre sur la plateforme."
+  },
+  "Cuerpo Rogue": {
+   "en": "Rogue Body",
+   "fr": "Corps Rogue"
+  },
+  "Cuéntanos quién eres": {
+   "fr": "Dis-nous qui tu es"
+  },
+  "De la casa": {
+   "fr": "De la maison"
+  },
+  "Doble o nada": {
+   "en": "Double or nothing",
+   "fr": "Quitte ou double"
+  },
+  "Dolors de Munt · Canción": {
+   "ca": "Dolors de Munt · Cançó",
+   "es": "Dolors de Munt · Canción",
+   "en": "Dolors de Munt · Song",
+   "fr": "Dolors de Munt · Chanson",
+   "de": "Dolors de Munt · Song"
+  },
+  "Dona al tauler de Santes Tiles un estil verd inspirat en la natura.": {
+   "ca": "Dona al tauler de Santes Tiles un estil verd inspirat en la natura.",
+   "es": "Da al tablero de Santes Tiles un estilo verde inspirado en la naturaleza.",
+   "en": "Gives the Santes Tiles board a green, nature-inspired style.",
+   "fr": "Donne au plateau de Santes Tiles un style vert inspiré de la nature.",
+   "de": "Verleiht dem Spielfeld von Santes Tiles einen grünen, von der Natur inspirierten Stil."
+  },
+  "Drac de Mataró": {
+   "ca": "Drac de Mataró",
+   "es": "Dragón de Mataró",
+   "en": "Dragon of Mataró",
+   "fr": "Dragon de Mataró",
+   "de": "Drache von Mataró"
+  },
+  "Dragalio de Mataró": {
+   "ca": "Dragalio de Mataró",
+   "es": "Dragalio de Mataró",
+   "en": "Dragalio of Mataró",
+   "fr": "Dragalio de Mataró",
+   "de": "Dragalio von Mataró"
+  },
+  "Efecte visual per al teu perfil.": {
+   "ca": "Efecte visual per al teu perfil.",
+   "es": "Efecto visual para tu perfil.",
+   "en": "A visual effect for your profile.",
+   "fr": "Un effet visuel pour ton profil.",
+   "de": "Ein visueller Effekt für dein Profil."
+  },
+  "El Drac de Mataró per lluir-lo al teu perfil.": {
+   "ca": "El Drac de Mataró per lluir-lo al teu perfil.",
+   "es": "El Dragón de Mataró para lucirlo en tu perfil.",
+   "en": "The Dragon of Mataró, to show off on your profile.",
+   "fr": "Le Dragon de Mataró à afficher sur ton profil.",
+   "de": "Der Drache von Mataró zum Vorzeigen in deinem Profil."
+  },
+  "El Dragalio de Mataró per lluir-lo al teu perfil.": {
+   "ca": "El Dragalio de Mataró per lluir-lo al teu perfil.",
+   "es": "El Dragalio de Mataró para lucirlo en tu perfil.",
+   "en": "The Dragalio of Mataró, to show off on your profile.",
+   "fr": "Le Dragalio de Mataró à afficher sur ton profil.",
+   "de": "Der Dragalio von Mataró zum Vorzeigen in deinem Profil."
+  },
+  "El Dragalio de mataro": {
+   "ca": "El Dragalio de Mataró",
+   "es": "El Dragalio de Mataró",
+   "en": "The Dragalio of Mataró",
+   "fr": "Le Dragalio de Mataró",
+   "de": "Der Dragalio von Mataró"
+  },
+  "El Maneló de Mataró per lluir-la al teu perfil.": {
+   "ca": "El Maneló de Mataró per lluir-la al teu perfil.",
+   "es": "El Maneló de Mataró para lucirlo en tu perfil.",
+   "en": "The Maneló of Mataró, to show off on your profile.",
+   "fr": "Le Maneló de Mataró à afficher sur ton profil.",
+   "de": "Der Maneló von Mataró zum Vorzeigen in deinem Profil."
+  },
+  "El drac de mataro": {
+   "ca": "El drac de Mataró",
+   "es": "El dragón de Mataró",
+   "en": "The dragon of Mataró",
+   "fr": "Le dragon de Mataró",
+   "de": "Der Drache von Mataró"
+  },
+  "En ascenso": {
+   "fr": "En ascension"
+  },
+  "En marcha": {
+   "en": "Underway",
+   "fr": "En route"
+  },
+  "Escribe una biografía en tu perfil (mínimo 10 caracteres).": {
+   "fr": "Écris une biographie sur ton profil (10 caractères minimum)."
+  },
+  "Escríbenos desde la página de contacto.": {
+   "fr": "Écris-nous depuis la page de contact."
+  },
+  "Espurnes de festa": {
+   "ca": "Espurnes de festa",
+   "es": "Chispas de fiesta",
+   "en": "Festa Sparks",
+   "fr": "Étincelles de fête",
+   "de": "Festa-Funken"
+  },
+  "Espurnes de foc que pugen per la pantalla mentre navegues.": {
+   "ca": "Espurnes de foc que pugen per la pantalla mentre navegues.",
+   "es": "Chispas de fuego que suben por la pantalla mientras navegas.",
+   "en": "Fire sparks that rise across the screen while you browse.",
+   "fr": "Des étincelles de feu qui montent sur l'écran pendant que tu navigues.",
+   "de": "Feuerfunken, die beim Surfen über den Bildschirm aufsteigen."
+  },
+  "Estela d'estrelles": {
+   "ca": "Estela d'estrelles",
+   "es": "Estela de estrellas",
+   "en": "Star trail",
+   "fr": "Traînée d'étoiles",
+   "de": "Sternenspur"
+  },
+  "Explorador": {
+   "fr": "Explorateur"
+  },
+  "Habitual": {
+   "en": "Regular",
+   "fr": "Habitué"
+  },
+  "Haz 5 compras en la botiga.": {
+   "fr": "Fais 5 achats dans la botiga."
+  },
+  "Imparable": {
+   "en": "Unstoppable",
+   "fr": "Inarrêtable"
+  },
+  "Incombustible": {
+   "en": "Unstoppable",
+   "fr": "Incombustible"
+  },
+  "Juega a 3 juegos distintos.": {
+   "fr": "Joue à 3 jeux différents."
+  },
+  "Juega y guarda tu primera partida en cualquier juego.": {
+   "fr": "Joue et sauvegarde ta première partie dans n'importe quel jeu."
+  },
+  "Jugador de casa": {
+   "fr": "Joueur de la maison"
+  },
+  "Jugador experimentado": {
+   "fr": "Joueur expérimenté"
+  },
+  "L'Àliga de Mataró": {
+   "ca": "L'Àliga de Mataró",
+   "es": "El Águila de Mataró",
+   "en": "The Eagle of Mataró",
+   "fr": "L'Aigle de Mataró",
+   "de": "Der Adler von Mataró"
+  },
+  "L'Àliga de Mataró per lluir-la al teu perfil.": {
+   "ca": "L'Àliga de Mataró per lluir-la al teu perfil.",
+   "es": "El Águila de Mataró para lucirla en tu perfil.",
+   "en": "The Eagle of Mataró, to show off on your profile.",
+   "fr": "L'Aigle de Mataró à afficher sur ton profil.",
+   "de": "Der Adler von Mataró zum Vorzeigen in deinem Profil."
+  },
+  "La Geganta de Mataró": {
+   "ca": "La Geganta de Mataró",
+   "es": "La Giganta de Mataró",
+   "en": "The Giantess of Mataró",
+   "fr": "La Géante de Mataró",
+   "de": "Die Riesin von Mataró"
+  },
+  "La Geganta de Mataró per lluir-la al teu perfil.": {
+   "ca": "La Geganta de Mataró per lluir-la al teu perfil.",
+   "es": "La Giganta de Mataró para lucirla en tu perfil.",
+   "en": "The Giantess of Mataró, to show off on your profile.",
+   "fr": "La Géante de Mataró à afficher sur ton profil.",
+   "de": "Die Riesin von Mataró zum Vorzeigen in deinem Profil."
+  },
+  "La Momerota de Mataró per lluir-la al teu perfil.": {
+   "ca": "La Momerota de Mataró per lluir-la al teu perfil.",
+   "es": "La Momerota de Mataró para lucirla en tu perfil.",
+   "en": "The Momerota of Mataró, to show off on your profile.",
+   "fr": "La Momerota de Mataró à afficher sur ton profil.",
+   "de": "Die Momerota von Mataró zum Vorzeigen in deinem Profil."
+  },
+  "La Momerota de mataro": {
+   "ca": "La Momerota de Mataró",
+   "es": "La Momerota de Mataró",
+   "en": "The Momerota of Mataró",
+   "fr": "La Momerota de Mataró",
+   "de": "Die Momerota von Mataró"
+  },
+  "La Momeroteta de Mataró per lluir-la al teu perfil.": {
+   "ca": "La Momeroteta de Mataró per lluir-la al teu perfil.",
+   "es": "La Momeroteta de Mataró para lucirla en tu perfil.",
+   "en": "The Momeroteta of Mataró, to show off on your profile.",
+   "fr": "La Momeroteta de Mataró à afficher sur ton profil.",
+   "de": "Die Momeroteta von Mataró zum Vorzeigen in deinem Profil."
+  },
+  "La Toneta de Mataró": {
+   "ca": "La Toneta de Mataró",
+   "es": "La Toneta de Mataró",
+   "en": "Toneta of Mataró",
+   "fr": "La Toneta de Mataró",
+   "de": "Die Toneta von Mataró"
+  },
+  "La Toneta de Mataró per lluir-la al teu perfil.": {
+   "ca": "La Toneta de Mataró per lluir-la al teu perfil.",
+   "es": "La Toneta de Mataró para lucirla en tu perfil.",
+   "en": "The Toneta of Mataró, to show off on your profile.",
+   "fr": "La Toneta de Mataró à afficher sur ton profil.",
+   "de": "Die Toneta von Mataró zum Vorzeigen in deinem Profil."
+  },
+  "Leyenda de NEXORA": {
+   "fr": "Légende de NEXORA"
+  },
+  "Leyenda de Santes": {
+   "en": "Santes Legend",
+   "fr": "Légende de Santes"
+  },
+  "Lluernes": {
+   "ca": "Lluernes",
+   "es": "Luciérnagas",
+   "en": "Fireflies",
+   "fr": "Lucioles",
+   "de": "Glühwürmchen"
+  },
+  "Maestro EX": {
+   "en": "EX Master",
+   "fr": "Maître EX"
+  },
+  "Maneló de Mataró": {
+   "ca": "Maneló de Mataró",
+   "es": "Maneló de Mataró",
+   "en": "Maneló of Mataró",
+   "fr": "Maneló de Mataró",
+   "de": "Maneló von Mataró"
+  },
+  "Marc Arc de Sant Martí": {
+   "ca": "Marc Arc de Sant Martí",
+   "es": "Marco Arcoíris",
+   "en": "Rainbow Frame",
+   "fr": "Cadre Arc-en-ciel",
+   "de": "Regenbogenrahmen"
+  },
+  "Marc Daurat": {
+   "ca": "Marc Daurat",
+   "es": "Marco Dorado",
+   "en": "Golden Frame",
+   "fr": "Cadre Doré",
+   "de": "Goldener Rahmen"
+  },
+  "Marc Neon": {
+   "ca": "Marc Neon",
+   "es": "Marco Neón",
+   "en": "Neon Frame",
+   "fr": "Cadre Néon",
+   "de": "Neon-Rahmen"
+  },
+  "Marc de Foc": {
+   "ca": "Marc de Foc",
+   "es": "Marco de Fuego",
+   "en": "Fire Frame",
+   "fr": "Cadre de Feu",
+   "de": "Feuerrahmen"
+  },
+  "Melómano": {
+   "fr": "Mélomane"
+  },
+  "Momerota de Mataró": {
+   "ca": "Momerota de Mataró",
+   "es": "Momerota de Mataró",
+   "en": "Momerota of Mataró",
+   "fr": "Momerota de Mataró",
+   "de": "Momerota von Mataró"
+  },
+  "Momeroteta de Mataró": {
+   "ca": "Momeroteta de Mataró",
+   "es": "Momeroteta de Mataró",
+   "en": "Momeroteta of Mataró",
+   "fr": "Momeroteta de Mataró",
+   "de": "Momeroteta von Mataró"
+  },
+  "Máscara Phantom": {
+   "en": "Phantom Mask",
+   "fr": "Masque Phantom"
+  },
+  "Nivel 10 en Santes Tiles": {
+   "fr": "Niveau 10 dans Santes Tiles"
+  },
+  "Nivel 5 en Santes Tiles": {
+   "fr": "Niveau 5 dans Santes Tiles"
+  },
+  "Novato del ritmo": {
+   "en": "Rhythm Novice",
+   "fr": "Novice du rythme"
+  },
+  "Nueva canción premium para Santes Tiles.": {
+   "ca": "Nova cançó premium per a Santes Tiles.",
+   "es": "Nueva canción premium para Santes Tiles.",
+   "en": "New premium song for Santes Tiles.",
+   "fr": "Nouvelle chanson premium pour Santes Tiles.",
+   "de": "Neuer Premium-Song für Santes Tiles."
+  },
+  "Nuevo récord": {
+   "en": "New record",
+   "fr": "Nouveau record"
+  },
+  "Ojos Stellar": {
+   "en": "Stellar Eyes",
+   "fr": "Yeux Stellar"
+  },
+  "Ojos Void": {
+   "en": "Void Eyes",
+   "fr": "Yeux Void"
+  },
+  "Perfeccionista": {
+   "en": "Perfectionist",
+   "fr": "Perfectionniste"
+  },
+  "Petites llums que voleien suaument per tota la web.": {
+   "ca": "Petites llums que voleien suaument per tota la web.",
+   "es": "Pequeñas luces que flotan suavemente por toda la web.",
+   "en": "Tiny lights that drift gently across the whole site.",
+   "fr": "De petites lumières qui flottent doucement sur tout le site.",
+   "de": "Kleine Lichter, die sanft über die ganze Website schweben."
+  },
+  "Podio": {
+   "en": "Podium",
+   "fr": "Podium"
+  },
+  "Polca D'ours · Canción": {
+   "ca": "Polca D'ours · Cançó",
+   "es": "Polca D'ours · Canción",
+   "en": "Polca D'ours · Song",
+   "fr": "Polca D'ours · Chanson",
+   "de": "Polca D'ours · Song"
+  },
+  "Precisión absoluta": {
+   "fr": "Précision absolue"
+  },
+  "Precisión repetida": {
+   "en": "Repeated precision",
+   "fr": "Précision répétée"
+  },
+  "Preciso": {
+   "en": "Precise",
+   "fr": "Précis"
+  },
+  "Primer impulso": {
+   "en": "First boost",
+   "fr": "Premier élan"
+  },
+  "Primera compra": {
+   "fr": "Premier achat"
+  },
+  "Primera partida": {
+   "fr": "Première partie"
+  },
+  "Primeros pasos": {
+   "fr": "Premiers pas"
+  },
+  "Promesa": {
+   "en": "Promising",
+   "fr": "Promesse"
+  },
+  "Publica tu primer hilo en la comunidad.": {
+   "fr": "Publie ton premier fil sur la communauté."
+  },
+  "Puntuación de leyenda": {
+   "en": "Legendary score",
+   "fr": "Score de légende"
+  },
+  "Responde en 5 hilos de la comunidad.": {
+   "fr": "Réponds dans 5 fils de la communauté."
+  },
+  "Ritmo constante": {
+   "fr": "Rythme constant"
+  },
+  "Ritmo firme": {
+   "en": "Steady rhythm",
+   "fr": "Rythme assuré"
+  },
+  "Robafaves de Mataró": {
+   "ca": "Robafaves de Mataró",
+   "es": "Robafaves de Mataró",
+   "en": "Robafaves of Mataró",
+   "fr": "Robafaves de Mataró",
+   "de": "Robafaves von Mataró"
+  },
+  "Robafaves de Mataró per lluir-la al teu perfil.": {
+   "ca": "Robafaves de Mataró per lluir-la al teu perfil.",
+   "es": "Robafaves de Mataró para lucirlo en tu perfil.",
+   "en": "Robafaves of Mataró, to show off on your profile.",
+   "fr": "Robafaves de Mataró à afficher sur ton profil.",
+   "de": "Robafaves von Mataró zum Vorzeigen in deinem Profil."
+  },
+  "Rompe el hielo": {
+   "fr": "Brise la glace"
+  },
+  "Rompe tus límites": {
+   "en": "Push your limits",
+   "fr": "Repousse tes limites"
+  },
+  "Rompe-récords": {
+   "en": "Record breaker",
+   "fr": "Brise-records"
+  },
+  "Rostro Ember": {
+   "en": "Ember Face",
+   "fr": "Visage Ember"
+  },
+  "Siempre vuelve la música": {
+   "fr": "La musique revient toujours"
+  },
+  "Sin levantar el pie": {
+   "fr": "Sans lever le pied"
+  },
+  "Sin perder el compás": {
+   "en": "Without missing a beat",
+   "fr": "Sans perdre la cadence"
+  },
+  "Sin un solo fallo": {
+   "fr": "Sans une seule erreur"
+  },
+  "Skin Forest Tiles": {
+   "ca": "Skin Forest Tiles",
+   "es": "Skin Forest Tiles",
+   "en": "Skin Forest Tiles",
+   "fr": "Skin Forest Tiles",
+   "de": "Skin Forest Tiles"
+  },
+  "Skin Golden Tiles": {
+   "ca": "Skin Golden Tiles",
+   "es": "Skin Golden Tiles",
+   "en": "Skin Golden Tiles",
+   "fr": "Skin Golden Tiles",
+   "de": "Skin Golden Tiles"
+  },
+  "Sube la puntuación": {
+   "en": "Raise the score",
+   "fr": "Augmente le score"
+  },
+  "Subiendo de nivel": {
+   "fr": "Montée en niveau"
+  },
+  "Supera tu mejor puntuación anterior en una canción.": {
+   "en": "Beat your previous best score on a song.",
+   "fr": "Bats ton meilleur score précédent sur une chanson."
+  },
+  "Supera tu récord personal 3 veces.": {
+   "en": "Beat your personal best 3 times.",
+   "fr": "Bats ton record personnel 3 fois."
+  },
+  "Superador": {
+   "en": "Overcomer",
+   "fr": "Surpasseur"
+  },
+  "Tema Capvespre": {
+   "ca": "Tema Capvespre",
+   "es": "Tema Atardecer",
+   "en": "Sunset Theme",
+   "fr": "Thème Crépuscule",
+   "de": "Sonnenuntergang-Theme"
+  },
+  "Tema Matcha": {
+   "ca": "Tema Matcha",
+   "es": "Tema Matcha",
+   "en": "Matcha Theme",
+   "fr": "Thème Matcha",
+   "de": "Matcha-Theme"
+  },
+  "Tema Midnight": {
+   "ca": "Tema Midnight",
+   "es": "Tema Medianoche",
+   "en": "Midnight Theme",
+   "fr": "Thème Minuit",
+   "de": "Midnight-Theme"
+  },
+  "Tema Oceà": {
+   "ca": "Tema Oceà",
+   "es": "Tema Océano",
+   "en": "Ocean Theme",
+   "fr": "Thème Océan",
+   "de": "Ozean-Theme"
+  },
+  "Tema Sakura": {
+   "ca": "Tema Sakura",
+   "es": "Tema Sakura",
+   "en": "Sakura Theme",
+   "fr": "Thème Sakura",
+   "de": "Sakura-Theme"
+  },
+  "Termina 3 canciones sin fallos.": {
+   "en": "Finish 3 songs without misses.",
+   "fr": "Termine 3 chansons sans fautes."
+  },
+  "Termina una canción sin fallar ninguna nota.": {
+   "fr": "Termine une chanson sans rater aucune note."
+  },
+  "Tu opinión cuenta": {
+   "fr": "Ton avis compte"
+  },
+  "Turbo": {
+   "fr": "Turbo"
+  },
+  "Un acabat daurat per destacar.": {
+   "ca": "Un acabat daurat per destacar.",
+   "es": "Un acabado dorado para destacar.",
+   "en": "A golden finish to stand out.",
+   "fr": "Une finition dorée pour se démarquer.",
+   "de": "Eine goldene Oberfläche, die auffällt."
+  },
+  "Un acabat daurat per donar un toc exclusiu al teu perfil.": {
+   "ca": "Un acabat daurat per donar un toc exclusiu al teu perfil.",
+   "es": "Un acabado dorado para dar un toque exclusivo a tu perfil.",
+   "en": "A golden finish that gives your profile an exclusive touch.",
+   "fr": "Une finition dorée pour donner une touche exclusive à ton profil.",
+   "de": "Eine goldene Oberfläche, die deinem Profil eine exklusive Note verleiht."
+  },
+  "Un accesorio cosmético para tu avatar.": {
+   "en": "A cosmetic accessory for your avatar.",
+   "fr": "Un accessoire cosmétique pour ton avatar."
+  },
+  "Un conjunto oscuro de aventurero.": {
+   "en": "A dark adventurer outfit.",
+   "fr": "Une tenue d'aventurier sombre."
+  },
+  "Un efecte visual estel·lar per al teu perfil.": {
+   "ca": "Un efecte visual estel·lar per al teu perfil.",
+   "es": "Un efecto visual estelar para tu perfil.",
+   "en": "A stellar visual effect for your profile.",
+   "fr": "Un effet visuel stellaire pour ton profil.",
+   "de": "Ein sternenklarer visueller Effekt für dein Profil."
+  },
+  "Un estilo verde para el tablero de Santes Tiles.": {
+   "ca": "Un estil verd per al tauler de Santes Tiles.",
+   "es": "Un estilo verde para el tablero de Santes Tiles.",
+   "en": "A green style for the Santes Tiles board.",
+   "fr": "Un style vert pour le plateau de Santes Tiles.",
+   "de": "Ein grüner Stil für das Spielfeld von Santes Tiles."
+  },
+  "Un marc de colors que canvia sense parar.": {
+   "ca": "Un marc de colors que canvia sense parar.",
+   "es": "Un marco de colores que cambia sin parar.",
+   "en": "A frame of colours that never stops changing.",
+   "fr": "Un cadre de couleurs qui change sans cesse.",
+   "de": "Ein Rahmen aus Farben, die sich ständig ändern."
+  },
+  "Un marc de flames per a la teva foto de perfil.": {
+   "ca": "Un marc de flames per a la teva foto de perfil.",
+   "es": "Un marco de llamas para tu foto de perfil.",
+   "en": "A frame of flames for your profile picture.",
+   "fr": "Un cadre de flammes pour ta photo de profil.",
+   "de": "Ein Flammenrahmen für dein Profilbild."
+  },
+  "Un marc lluminós per al teu perfil.": {
+   "ca": "Un marc lluminós per al teu perfil.",
+   "es": "Un marco luminoso para tu perfil.",
+   "en": "A glowing frame for your profile.",
+   "fr": "Un cadre lumineux pour ton profil.",
+   "de": "Ein leuchtender Rahmen für dein Profil."
+  },
+  "Un marc lluminós per destacar el teu perfil.": {
+   "ca": "Un marc lluminós per destacar el teu perfil.",
+   "es": "Un marco luminoso para destacar tu perfil.",
+   "en": "A glowing frame to make your profile stand out.",
+   "fr": "Un cadre lumineux pour faire ressortir ton profil.",
+   "de": "Ein leuchtender Rahmen, der dein Profil hervorhebt."
+  },
+  "Un peinado con energía ardiente.": {
+   "en": "A hairstyle with fiery energy.",
+   "fr": "Une coiffure à l'énergie ardente."
+  },
+  "Un rostro con detalles cálidos.": {
+   "en": "A face with warm details.",
+   "fr": "Un visage aux détails chaleureux."
+  },
+  "Un tema blau marí que refresca tota la web amb tons turquesa.": {
+   "ca": "Un tema blau marí que refresca tota la web amb tons turquesa.",
+   "es": "Un tema azul marino que refresca toda la web con tonos turquesa.",
+   "en": "A deep-blue theme that refreshes the whole site with turquoise tones.",
+   "fr": "Un thème bleu marine qui rafraîchit tout le site avec des tons turquoise.",
+   "de": "Ein meerblaues Theme, das die ganze Website mit Türkistönen auffrischt."
+  },
+  "Un tema càlid de postes de sol que pinta tota la web de taronja i rosa.": {
+   "ca": "Un tema càlid de postes de sol que pinta tota la web de taronja i rosa.",
+   "es": "Un tema cálido de atardecer que pinta toda la web de naranja y rosa.",
+   "en": "A warm sunset theme that paints the whole site orange and pink.",
+   "fr": "Un thème chaud de coucher de soleil qui peint tout le site en orange et rose.",
+   "de": "Ein warmes Sonnenuntergangs-Theme, das die ganze Website in Orange und Rosa taucht."
+  },
+  "Un tema fosc exclusiu.": {
+   "ca": "Un tema fosc exclusiu.",
+   "es": "Un tema oscuro exclusivo.",
+   "en": "An exclusive dark theme.",
+   "fr": "Un thème sombre exclusif.",
+   "de": "Ein exklusives dunkles Theme."
+  },
+  "Un tema fosc i exclusiu per personalitzar la teva experiència.": {
+   "ca": "Un tema fosc i exclusiu per personalitzar la teva experiència.",
+   "es": "Un tema oscuro y exclusivo para personalizar tu experiencia.",
+   "en": "A dark, exclusive theme to personalise your experience.",
+   "fr": "Un thème sombre et exclusif pour personnaliser ton expérience.",
+   "de": "Ein dunkles, exklusives Theme, um dein Erlebnis zu personalisieren."
+  },
+  "Un tema rosat de flor de cirerer per a tota la web.": {
+   "ca": "Un tema rosat de flor de cirerer per a tota la web.",
+   "es": "Un tema rosado de flor de cerezo para toda la web.",
+   "en": "A cherry-blossom pink theme for the whole site.",
+   "fr": "Un thème rose fleur de cerisier pour tout le site.",
+   "de": "Ein kirschblütenrosa Theme für die ganze Website."
+  },
+  "Un tema verd suau i relaxant per a tota la web.": {
+   "ca": "Un tema verd suau i relaxant per a tota la web.",
+   "es": "Un tema verde suave y relajante para toda la web.",
+   "en": "A soft, relaxing green theme for the whole site.",
+   "fr": "Un thème vert doux et relaxant pour tout le site.",
+   "de": "Ein sanftes, entspannendes grünes Theme für die ganze Website."
+  },
+  "Una armadura de otro universo.": {
+   "en": "Armor from another universe.",
+   "fr": "Une armure venue d'un autre univers."
+  },
+  "Una capa que combina amb qualsevol figura.": {
+   "ca": "Una capa que combina amb qualsevol figura.",
+   "en": "A cape that matches any figure.",
+   "fr": "Une cape qui s'associe à n'importe quelle figurine."
+  },
+  "Una capucha para ocultar tu identidad.": {
+   "en": "A hood to hide your identity.",
+   "fr": "Une capuche pour cacher ton identité."
+  },
+  "Una capçalera inspirada en la Momerota.": {
+   "ca": "Una capçalera inspirada en la Momerota.",
+   "en": "A headpiece inspired by the Momerota.",
+   "fr": "Une tête inspirée de la Momerota."
+  },
+  "Una corona para destacar.": {
+   "en": "A crown to stand out.",
+   "fr": "Une couronne pour se démarquer."
+  },
+  "Una mirada oscura y misteriosa.": {
+   "en": "A dark and mysterious gaze.",
+   "fr": "Un regard sombre et mystérieux."
+  },
+  "Una más y lo dejo": {
+   "en": "Just one more and I'm done",
+   "fr": "Encore une et j'arrête"
+  },
+  "Una máscara exclusiva para tu personaje.": {
+   "en": "An exclusive mask for your character.",
+   "fr": "Un masque exclusif pour ton personnage."
+  },
+  "Unos ojos brillantes para tu avatar.": {
+   "en": "Bright eyes for your avatar.",
+   "fr": "Des yeux brillants pour ton avatar."
+  },
+  "Velocidad extrema": {
+   "en": "Extreme speed",
+   "fr": "Vitesse extrême"
+  },
+  "Vestit de foc per al teu gegant.": {
+   "ca": "Vestit de foc per al teu gegant.",
+   "en": "Fire suit for your gegant.",
+   "fr": "Costume de feu pour ton géant."
+  },
+  "Veterano": {
+   "fr": "Vétéran"
+  },
+  "Ya conoces el compás": {
+   "fr": "Tu connais déjà la mesure"
+  },
+  "Ya eres de la casa": {
+   "en": "You're one of us now",
+   "fr": "Tu fais déjà partie de la maison"
+  },
+  "Élite NEXORA": {
+   "fr": "Élite NEXORA"
+  }
+ }
+}

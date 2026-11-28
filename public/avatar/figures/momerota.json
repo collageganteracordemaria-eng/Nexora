@@ -1,0 +1,33 @@
+{
+  "id": "momerota",
+  "name": "Momerota",
+  "description": "Momerota: gorra vermella amb borla, nas rodó i gran somriure.",
+  "parts": [
+    {
+      "sku": "fig-body-momerota",
+      "slot": "body",
+      "name": "Cos de Momerota",
+      "free": true,
+      "z": 10,
+      "image": null,
+      "anchor": {
+        "x": 150,
+        "y": 172
+      },
+      "note": "Cos des del coll (y=172) fins a terra (y=460). Posa aquí la ruta del PNG, p. ex. /avatar/parts/fig-body-momerota.png"
+    },
+    {
+      "sku": "fig-head-momerota",
+      "slot": "head",
+      "name": "Cap de Momerota",
+      "free": true,
+      "z": 20,
+      "image": null,
+      "anchor": {
+        "x": 150,
+        "y": 122
+      },
+      "note": "Cap centrat a (150,122), radi ≈56. Posa aquí la ruta del PNG, p. ex. /avatar/parts/fig-head-momerota.png"
+    }
+  ]
+}

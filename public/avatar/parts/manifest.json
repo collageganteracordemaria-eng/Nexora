@@ -1,0 +1,1 @@
+{ "_comment": "Pon aquí los sku que tengan PNG propio en /public/avatar/parts/<sku>.png (lienzo 300x460, fondo transparente). Ejemplo: [\"fig-head-drac\"]", "parts": [] }

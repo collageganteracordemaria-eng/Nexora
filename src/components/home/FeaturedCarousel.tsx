@@ -1,0 +1,120 @@
+"use client";
+
+import Link from "next/link";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { GAMES } from "@/data/games";
+import { GameArt } from "@/components/ui/GameArt";
+import { ROUTES } from "@/lib/routes";
+import { useLanguage } from "@/context/LanguageContext";
+
+const INTERVAL = 6500;
+
+export function FeaturedCarousel() {
+  const { t, tr } = useLanguage();
+  const slides = GAMES.filter((game) => game.slug !== "coming-soon");
+  const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const touchX = useRef<number | null>(null);
+
+  const goTo = useCallback((next: number) => setIndex((next + slides.length) % slides.length), [slides.length]);
+
+  useEffect(() => {
+    if (paused || slides.length < 2) return;
+    const timer = window.setTimeout(() => setIndex((current) => (current + 1) % slides.length), INTERVAL);
+    return () => window.clearTimeout(timer);
+  }, [paused, slides.length, index]);
+
+  const active = slides[index];
+
+  return (
+    <section
+      aria-label={t("carousel.aria")}
+      aria-roledescription={t("carousel.word")}
+      tabIndex={0}
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setPaused(false); }}
+      onKeyDown={(event) => {
+        if (event.key === "ArrowLeft") goTo(index - 1);
+        if (event.key === "ArrowRight") goTo(index + 1);
+      }}
+      onTouchStart={(event) => { touchX.current = event.touches[0].clientX; }}
+      onTouchEnd={(event) => {
+        if (touchX.current === null) return;
+        const delta = event.changedTouches[0].clientX - touchX.current;
+        if (Math.abs(delta) > 50) goTo(index + (delta < 0 ? 1 : -1));
+        touchX.current = null;
+      }}
+      className="relative overflow-hidden rounded-md border-2 border-fg/90 bg-panel outline-none"
+    >
+      {/* escenario grande */}
+      <div className="relative aspect-[16/12] min-h-[460px] overflow-hidden sm:aspect-[16/10] sm:min-h-[560px] lg:aspect-auto lg:h-[min(82vh,880px)] lg:min-h-[680px]">
+        <div key={active.slug} className="absolute inset-0 animate-[fade-up_.45s_ease-out]">
+          <GameArt slug={active.slug} priority={index === 0} />
+        </div>
+        <div className="absolute inset-0 bg-gradient-to-t from-void via-void/30 to-transparent" />
+        <div aria-hidden className="absolute inset-0 bg-gradient-to-r from-void/50 via-transparent to-transparent" />
+
+        <span className="label absolute left-5 top-5 border border-white/30 bg-void/80 px-3 py-1 text-white/90 sm:left-7 sm:top-7">
+          {t("carousel.discover")}
+        </span>
+        <span className="tech absolute right-5 top-5 text-lg text-white/80 sm:right-7 sm:top-7 sm:text-xl">
+          {String(index + 1).padStart(2, "0")}<span className="text-white/40"> / {String(slides.length).padStart(2, "0")}</span>
+        </span>
+
+        <div className="absolute bottom-0 left-0 right-0 flex items-end justify-between gap-5 p-6 sm:p-9 lg:p-12">
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="tag tag-violet">{tr(`tag.${active.category}`, active.category)}</span>
+              {active.rating ? <span className="tag !text-neon-amber">★ {active.rating}</span> : null}
+              {active.comingSoon ? <span className="tag">{t("common.inDev")}</span> : null}
+            </div>
+            <h2 className="display mt-4 text-5xl sm:text-7xl lg:text-8xl xl:text-[9rem]">{active.title}</h2>
+            <p className="mt-3 line-clamp-3 max-w-2xl text-sm text-white/80 sm:text-base lg:text-lg">{tr(`game.${active.slug}.description`, active.description)}</p>
+            <Link href={ROUTES.game(active.slug)} className="btn btn-primary mt-6 hidden sm:inline-flex">
+              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden><path d="M7 4.5v15l13-7.5z" /></svg>
+              {active.comingSoon ? t("carousel.seeGame") : t("common.playNow")}
+            </Link>
+          </div>
+          <Link href={ROUTES.game(active.slug)} aria-label={t("carousel.playGame", { title: active.title })} className="grid h-14 w-14 shrink-0 place-items-center bg-neon-violet text-2xl text-white transition hover:-translate-y-1 sm:hidden">▶</Link>
+        </div>
+
+        {slides.length > 1 && (
+          <>
+            <button type="button" onClick={() => goTo(index - 1)} aria-label={t("carousel.prev")} className="absolute left-3 top-[38%] grid h-12 w-12 -translate-y-1/2 place-items-center border border-white/30 bg-void/80 text-2xl text-white transition hover:border-neon-violet hover:text-neon-violet sm:left-5 sm:h-14 sm:w-14">‹</button>
+            <button type="button" onClick={() => goTo(index + 1)} aria-label={t("carousel.next")} className="absolute right-3 top-[38%] grid h-12 w-12 -translate-y-1/2 place-items-center border border-white/30 bg-void/80 text-2xl text-white transition hover:border-neon-violet hover:text-neon-violet sm:right-5 sm:h-14 sm:w-14">›</button>
+          </>
+        )}
+      </div>
+
+      {/* barra de progreso del autoplay */}
+      <div aria-hidden className="h-[3px] w-full bg-white/10">
+        <div key={`${index}-${paused}`} className="h-full origin-left bg-neon-violet" style={paused ? { width: 0 } : { animation: `carousel-progress ${INTERVAL}ms linear forwards` }} />
+      </div>
+
+      {/* selector de juegos */}
+      <div className="flex flex-wrap items-stretch gap-px bg-line">
+        {slides.map((game, i) => (
+          <button
+            key={game.id}
+            type="button"
+            onClick={() => goTo(i)}
+            aria-current={i === index ? "true" : undefined}
+            aria-label={t("carousel.viewGame", { title: game.title })}
+            className={`group flex min-w-[8.5rem] flex-1 items-center gap-3 bg-panel px-4 py-3 text-left transition ${i === index ? "shadow-[inset_0_-3px_0_rgb(var(--violet))]" : "opacity-70 hover:opacity-100"}`}
+          >
+            <span className={`tech text-lg ${i === index ? "text-neon-violet" : "text-dim"}`}>{String(i + 1).padStart(2, "0")}</span>
+            <span className="min-w-0">
+              <span className="display block truncate text-lg leading-none">{game.title}</span>
+              <span className="label mt-1 block truncate text-[0.55rem] text-dim">{tr(`tag.${game.category}`, game.category)}</span>
+            </span>
+          </button>
+        ))}
+        <Link href={ROUTES.games} className="label flex items-center bg-panel px-5 text-neon-violet hover:underline">{t("carousel.all")}</Link>
+      </div>
+
+      <style>{`@keyframes carousel-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }`}</style>
+    </section>
+  );
+}

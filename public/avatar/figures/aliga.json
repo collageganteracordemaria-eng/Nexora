@@ -1,0 +1,33 @@
+{
+  "id": "aliga",
+  "name": "Àliga",
+  "description": "L'Àliga: cap de plomes amb cresta blanca i bec daurat.",
+  "parts": [
+    {
+      "sku": "fig-body-aliga",
+      "slot": "body",
+      "name": "Cos de Àliga",
+      "free": true,
+      "z": 10,
+      "image": null,
+      "anchor": {
+        "x": 150,
+        "y": 172
+      },
+      "note": "Cos des del coll (y=172) fins a terra (y=460). Posa aquí la ruta del PNG, p. ex. /avatar/parts/fig-body-aliga.png"
+    },
+    {
+      "sku": "fig-head-aliga",
+      "slot": "head",
+      "name": "Cap de Àliga",
+      "free": true,
+      "z": 20,
+      "image": null,
+      "anchor": {
+        "x": 150,
+        "y": 122
+      },
+      "note": "Cap centrat a (150,122), radi ≈56. Posa aquí la ruta del PNG, p. ex. /avatar/parts/fig-head-aliga.png"
+    }
+  ]
+}

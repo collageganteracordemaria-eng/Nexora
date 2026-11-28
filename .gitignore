@@ -1,0 +1,17 @@
+
+out/
+
+# Dependencias
+node_modules/
+
+# Builds
+dist/
+build/
+
+# Variables de entorno
+.env
+.env.local
+.env.*.local
+
+# Cachés
+.turbo/

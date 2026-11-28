@@ -1,0 +1,407 @@
+/*!***********************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/next/dist/build/webpack/loaders/css-loader/src/index.js??ruleSet[1].rules[13].oneOf[10].use[2]!./node_modules/next/dist/build/webpack/loaders/postcss-loader/src/index.js??ruleSet[1].rules[13].oneOf[10].use[3]!./src/components/games/SantesTiles/css/santes-tiles-dynamic.css ***!
+  \***********************************************************************************************************************************************************************************************************************************************************************************************************/
+.stFeedback {
+  position: absolute;
+  pointer-events: none;
+  z-index: 20;
+  font-family: 'Cinzel Decorative', cursive;
+  font-size: 18px;
+  letter-spacing: 2px;
+  animation: stFbAnim 0.55s ease-out forwards;
+}
+@keyframes stFbAnim {
+  0% { opacity: 1; transform: translateY(0) scale(1); }
+  100% { opacity: 0; transform: translateY(-60px) scale(1.3); }
+}
+.stHit { background: rgba(200,168,75,0.3) !important; border-color: rgba(200,168,75,0.5) !important; }
+.stMissFlash { background: rgba(180,20,20,0.25) !important; }
+.stPop { animation: stPopAnim 0.15s ease; }
+@keyframes stPopAnim { from { transform: scale(1.4); } to { transform: scale(1); } }
+/*!*******************************************************************************************************************************************************************************************************************************************************************************************************!*\
+  !*** css ./node_modules/next/dist/build/webpack/loaders/css-loader/src/index.js??ruleSet[1].rules[13].oneOf[5].use[2]!./node_modules/next/dist/build/webpack/loaders/postcss-loader/src/index.js??ruleSet[1].rules[13].oneOf[5].use[3]!./src/components/games/SantesTiles/css/SantesTiles.module.css ***!
+  \*******************************************************************************************************************************************************************************************************************************************************************************************************/
+@font-face { font-family: 'Cinzel'; font-weight: 400 600; font-style: normal; font-display: swap; src: url('/fonts/cinzel-400.woff2') format('woff2'); }
+@font-face { font-family: 'Cinzel'; font-weight: 700 900; font-style: normal; font-display: swap; src: url('/fonts/cinzel-700.woff2') format('woff2'); }
+@font-face { font-family: 'Cinzel Decorative'; font-weight: 700; font-style: normal; font-display: swap; src: url('/fonts/cinzel-decorative-700.woff2') format('woff2'); }
+@font-face { font-family: 'Cinzel Decorative'; font-weight: 800 900; font-style: normal; font-display: swap; src: url('/fonts/cinzel-decorative-900.woff2') format('woff2'); }
+
+.SantesTiles_gameContainer__fyKLo {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgba(139, 92, 246, 0.5);
+  box-shadow: 0 0 60px rgba(139, 92, 246, 0.22);
+  width: 100%;
+  height: min(85vh, 760px);
+  height: clamp(560px, calc(100dvh - 240px), 820px);
+  min-height: 560px;
+  border-radius: 16px;
+  overflow: hidden;
+  background: #000;
+  font-family: 'Titillium Web', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #fff;
+}
+
+/* FULLSCREEN
+   Todos los selectores incluyen una clase local (requisito de CSS Modules).
+   - Caso A: un PADRE de .gameContainer está en pantalla completa (tu caso).
+     El juego se fija a todo el viewport y tapa la cabecera del wrapper.
+   - Caso B: .gameContainer es el propio elemento en pantalla completa.
+   - .pseudoFullscreen: fallback iPhone/Safari (añadir la clase por JS). */
+:fullscreen .SantesTiles_gameContainer__fyKLo {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  min-height: 0 !important;
+  max-width: none !important;
+  max-height: none !important;
+  border-radius: 0 !important;
+  margin: 0 !important;
+  z-index: 99999;
+}
+
+.SantesTiles_gameContainer__fyKLo:fullscreen {
+  width: 100vw !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  min-height: 0 !important;
+  max-width: none !important;
+  max-height: none !important;
+  border-radius: 0 !important;
+  margin: 0 !important;
+}
+.SantesTiles_gameContainer__fyKLo:-webkit-full-screen {
+  width: 100vw !important;
+  height: 100vh !important;
+  min-height: 0 !important;
+  max-width: none !important;
+  max-height: none !important;
+  border-radius: 0 !important;
+  margin: 0 !important;
+}
+
+.SantesTiles_gameContainer__fyKLo.SantesTiles_pseudoFullscreen__Hi_wJ {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  height: 100dvh !important;
+  min-height: 0 !important;
+  max-width: none !important;
+  max-height: none !important;
+  border-radius: 0 !important;
+  margin: 0 !important;
+  z-index: 99999;
+}
+
+/* Márgenes seguros (notch / barras del móvil) */
+:fullscreen .SantesTiles_gameHud__Sw8HV,
+.SantesTiles_gameContainer__fyKLo.SantesTiles_pseudoFullscreen__Hi_wJ .SantesTiles_gameHud__Sw8HV {
+  padding-top: calc(10px + env(safe-area-inset-top, 0px));
+  padding-left: calc(18px + env(safe-area-inset-left, 0px));
+  padding-right: calc(18px + env(safe-area-inset-right, 0px));
+}
+:fullscreen .SantesTiles_laneBar__XfJAs,
+.SantesTiles_gameContainer__fyKLo.SantesTiles_pseudoFullscreen__Hi_wJ .SantesTiles_laneBar__XfJAs {
+  padding-bottom: calc(2px + env(safe-area-inset-bottom, 0px));
+  padding-left: calc(2px + env(safe-area-inset-left, 0px));
+  padding-right: calc(2px + env(safe-area-inset-right, 0px));
+}
+:fullscreen .SantesTiles_bottomNav__hctkK,
+.SantesTiles_gameContainer__fyKLo.SantesTiles_pseudoFullscreen__Hi_wJ .SantesTiles_bottomNav__hctkK {
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+  height: calc(64px + env(safe-area-inset-bottom, 0px));
+}
+
+.SantesTiles_screenTitle__jOxPK, .SantesTiles_screenSelect__fOFVl, .SantesTiles_screenConfig__vOsjT, .SantesTiles_screenGame__DIM6x, .SantesTiles_screenResult__Hzn6k {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+/* TITLE */
+.SantesTiles_screenTitle__jOxPK { align-items: center; justify-content: center; background: #000; overflow: hidden; }
+.SantesTiles_titleBg__1JPaO {
+  position: absolute; inset: 0;
+  background-image: url('/games/image-songs/joc1.png');
+  background-size: cover; background-position: center top;
+  filter: brightness(0.55) saturate(1.1);
+}
+.SantesTiles_titleParticles__MW_j5 { position: absolute; inset: 0; width: 100%; height: 100%; }
+.SantesTiles_titleContent__lDUjn { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 24px 20px; text-align: center; max-height: 100%; overflow-y: auto; scrollbar-width: none; }
+.SantesTiles_titleContent__lDUjn::-webkit-scrollbar { display: none; }
+.SantesTiles_titleFesta__iM6kd { font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 7px; color: rgba(255,255,255,0.85); text-transform: uppercase; }
+.SantesTiles_titleMain__FSlCZ { font-family: 'Cinzel Decorative', cursive; font-weight: 900; font-size: clamp(50px, 10vw, 84px); line-height: 0.88; letter-spacing: 5px; text-shadow: 0 0 50px rgba(200,168,75,0.5); }
+.SantesTiles_titleMain__FSlCZ span { color: #c8a84b; }
+.SantesTiles_titleSub__DeH5y { font-family: 'Cinzel', serif; font-size: 11px; color: rgba(255,255,255,0.4); letter-spacing: 6px; text-transform: uppercase; margin-top: 2px; }
+.SantesTiles_titleDivider__o7alF { display: flex; align-items: center; gap: 12px; margin: 14px 0; width: 200px; }
+.SantesTiles_titleDivider__o7alF::before, .SantesTiles_titleDivider__o7alF::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, #c8a84b); }
+.SantesTiles_titleDivider__o7alF span { color: #c8a84b; font-size: 14px; }
+.SantesTiles_titleKeys__Et2u1 { margin-top: 16px; display: flex; gap: 10px; }
+.SantesTiles_keyPill__0U8K0 { background: rgba(200,168,75,0.1); border: 1px solid rgba(200,168,75,0.3); border-radius: 4px; padding: 4px 10px; font-family: 'Cinzel', serif; font-size: 10px; color: #c8a84b; }
+
+.SantesTiles_btnPrimary__iF2qs {
+  background: linear-gradient(135deg, #c8a84b 0%, #e8c86a 50%, #c8a84b 100%);
+  color: #0a0805; border: none; font-family: 'Cinzel Decorative', cursive; font-weight: 700;
+  font-size: 15px; letter-spacing: 3px; padding: 12px 48px; border-radius: 2px; cursor: pointer;
+  margin-top: 6px; transition: transform 0.15s;
+}
+.SantesTiles_btnPrimary__iF2qs:hover { transform: scale(1.03); }
+.SantesTiles_btnSecondary__QNNmM {
+  background: none; border: 1px solid rgba(200,168,75,0.25); color: rgba(200,168,75,0.7);
+  font-family: 'Cinzel', serif; font-size: 12px; padding: 10px 22px; border-radius: 2px; cursor: pointer;
+}
+.SantesTiles_btnSecondary__QNNmM:hover { border-color: #c8a84b; color: #c8a84b; }
+
+/* SELECT */
+.SantesTiles_screenSelect__fOFVl { background: #080605; }
+.SantesTiles_selectHeader__FzfVV { padding: 20px 24px 12px; border-bottom: 1px solid rgba(200,168,75,0.15); display: flex; align-items: center; gap: 16px; flex-shrink: 0; }
+.SantesTiles_backBtn___Vogq { background: none; border: 1px solid rgba(200,168,75,0.3); color: #c8a84b; padding: 6px 14px; border-radius: 2px; cursor: pointer; font-family: 'Cinzel', serif; font-size: 11px; }
+.SantesTiles_selectTitle__s6pdV { font-family: 'Cinzel Decorative', cursive; font-weight: 700; font-size: 20px; color: #c8a84b; letter-spacing: 2px; }
+
+.SantesTiles_appPanels__qgl1S { flex: 1; min-height: 0; overflow: hidden; display: flex; }
+.SantesTiles_appPanel__sagcI { display: flex; flex-direction: column; flex: 1; min-height: 0; overflow-y: auto; padding-bottom: 8px; }
+
+.SantesTiles_panelToolbar__mc7DN { display: flex; flex-direction: column; gap: 12px; padding: 16px 20px 4px; }
+.SantesTiles_categorySelector__RAC6I { display: flex; gap: 10px; flex-wrap: wrap; }
+.SantesTiles_catBtn__sZx_H { padding: 8px 16px; border-radius: 4px; background: rgba(200,168,75,0.08); border: 1px solid rgba(200,168,75,0.25); font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,255,255,0.7); cursor: pointer; transition: all 0.2s; }
+.SantesTiles_catBtn__sZx_H:hover { border-color: #c8a84b; color: #fff; }
+.SantesTiles_catBtn__sZx_H.SantesTiles_active__I9sJA { background: linear-gradient(135deg, #c8a84b, #e8c86a); color: #0a0805; font-weight: 700; border-color: #e8c86a; }
+
+.SantesTiles_searchBar__x1CKy { display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.03); border: 1px solid rgba(200,168,75,0.2); border-radius: 6px; padding: 8px 12px; max-width: 320px; }
+.SantesTiles_searchInput__mAnJZ { background: none; border: none; color: #fff; font-family: 'Titillium Web', sans-serif; font-size: 13px; outline: none; width: 100%; }
+
+.SantesTiles_filterRow__5RQBE { display: flex; gap: 12px; flex-wrap: wrap; }
+.SantesTiles_cselTag__WYw1p { font-family: 'Cinzel', serif; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: rgba(200,168,75,0.5); display: block; margin-bottom: 4px; }
+.SantesTiles_cselNative2__NIHQv select { background: #14100a; border: 1px solid rgba(200,168,75,0.3); color: #e8c86a; font-family: 'Cinzel', serif; font-size: 12px; padding: 8px 12px; border-radius: 6px; cursor: pointer; }
+
+.SantesTiles_songsGrid__QtgbY { flex: 1; overflow-y: auto; align-content: start; padding: 20px 24px 34px; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px; }
+.SantesTiles_songCard__J4TYC { width: 100%; aspect-ratio: 4 / 3; min-height: 200px; position: relative; border-radius: 12px; overflow: hidden; cursor: pointer; background: #0e0c0a; border: 1px solid rgba(200,168,75,.18); transition: transform .25s, border-color .25s; }
+.SantesTiles_songCard__J4TYC:hover { transform: translateY(-4px); border-color: rgba(200,168,75,0.55); }
+.SantesTiles_songCardBg__1sgPx { position: absolute; inset: 0; background-size: cover; background-position: center; filter: brightness(0.68) saturate(1.1); transform: scale(1.05); }
+.SantesTiles_songCardOverlay__X9RkL { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,0.92) 0%, rgba(0,0,0,0.5) 42%, rgba(0,0,0,0.02) 68%); }
+.SantesTiles_songCardInfo__SNYPX { position: absolute; bottom: 0; left: 0; right: 0; padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 4px; }
+.SantesTiles_songCardTitle__QNwpK { font-family: 'Cinzel', serif; font-size: 15px; font-weight: 700; color: #fff; }
+.SantesTiles_songCardMeta___iJ84 { font-size: 9px; color: rgba(255,255,255,0.55); letter-spacing: 1px; text-transform: uppercase; font-family: 'Cinzel', serif; }
+.SantesTiles_songCardDifficulty__ino0d { font-family: 'Cinzel', serif; font-size: 9px; font-weight: 700; color: #c8a84b; letter-spacing: 1.5px; text-transform: uppercase; }
+.SantesTiles_songCardCategory__yu6H9 { display: inline-flex; align-self: flex-start; margin-top: 6px; padding: 3px 10px; border-radius: 20px; background: rgba(200,168,75,0.14); border: 1px solid rgba(200,168,75,0.4); font-family: 'Cinzel', serif; font-size: 8px; letter-spacing: 1.2px; text-transform: uppercase; color: #f0d484; }
+.SantesTiles_songStars__pSwvO { position: absolute; top: 10px; right: 10px; display: flex; gap: 2px; padding: 4px 8px; border-radius: 20px; background: rgba(0,0,0,0.45); border: 1px solid rgba(200,168,75,0.25); }
+.SantesTiles_star__BZzSL { font-size: 12px; }
+.SantesTiles_star__BZzSL.SantesTiles_filled__GtqUO { color: #e8c86a; }
+.SantesTiles_star__BZzSL.SantesTiles_empty__dFXGU { color: rgba(255,255,255,0.15); }
+.SantesTiles_badgeEx__xUfOs { position: absolute; top: 10px; left: 10px; background: linear-gradient(135deg, #c8a84b, #e8c86a); color: #0a0805; font-family: 'Cinzel', serif; font-weight: 700; font-size: 9px; letter-spacing: 1.5px; padding: 3px 9px; border-radius: 20px; }
+
+.SantesTiles_bottomNav__hctkK { display: flex; height: 64px; background: rgba(200,168,75,0.05); border-top: 1px solid rgba(200,168,75,0.15); flex-shrink: 0; }
+.SantesTiles_navItem__2uaXV { flex: 1; border: none; background: none; color: #9d9d9d; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; cursor: pointer; font-family: 'Cinzel', serif; font-size: 10px; }
+.SantesTiles_navItem__2uaXV span:first-child { font-size: 18px; }
+.SantesTiles_navItem__2uaXV.SantesTiles_active__I9sJA { color: #ffbf00; }
+.SantesTiles_navItem__2uaXV:hover { color: #fff; }
+
+/* MODE OVERLAY */
+.SantesTiles_modeOverlay__G_TNH { position: absolute; inset: 0; background: rgba(0,0,0,0.85); display: flex; align-items: center; justify-content: center; z-index: 50; }
+.SantesTiles_modeBox__DjvFB { background: linear-gradient(145deg, #0e0c0a, #060504); border: 1px solid rgba(200,168,75,0.25); border-radius: 10px; padding: 28px 32px; text-align: center; }
+.SantesTiles_modeTitle__K0zrp { font-family: 'Cinzel Decorative', cursive; font-size: 16px; color: #c8a84b; margin-bottom: 16px; }
+.SantesTiles_modeBtn__NH9V3 { display: block; width: 220px; margin: 10px auto; padding: 11px; border-radius: 4px; cursor: pointer; font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: 2px; border: 1px solid rgba(200,168,75,0.3); background: rgba(200,168,75,0.08); color: #c8a84b; }
+.SantesTiles_modeBtn__NH9V3.SantesTiles_ex__cb6Kd { border-color: rgba(200,80,80,0.6); color: #ff4d4d; background: rgba(200,40,40,0.08); }
+.SantesTiles_modeCancel__OxSnh { margin-top: 10px; background: none; border: none; font-family: 'Cinzel', serif; font-size: 11px; color: rgba(255,255,255,0.4); cursor: pointer; }
+
+/* CONFIG */
+.SantesTiles_screenConfig__vOsjT { background: #080605; }
+.SantesTiles_configBody__KW4uw { flex: 1; overflow-y: auto; padding: 20px 24px 24px; display: flex; flex-direction: column; gap: 16px; }
+.SantesTiles_configIntro__7D4hD { font-family: 'Cinzel', serif; font-size: 11px; color: rgba(255,255,255,0.45); text-align: center; padding: 10px 16px; background: rgba(200,168,75,0.04); border: 1px solid rgba(200,168,75,0.1); border-radius: 6px; }
+.SantesTiles_configLanesPreview__ZixOk { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.SantesTiles_configLanePreview__dWnMo { border: 1px solid; border-radius: 6px; padding: 8px 10px; display: flex; align-items: center; gap: 6px; font-family: 'Cinzel', serif; font-size: 10px; color: rgba(255,255,255,0.6); }
+.SantesTiles_configTableHeader__TH8qP { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; padding: 0 4px; font-family: 'Cinzel', serif; font-size: 9px; letter-spacing: 2px; color: rgba(200,168,75,0.5); text-transform: uppercase; }
+.SantesTiles_configRow__sCmfk { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; align-items: center; background: rgba(255,255,255,0.02); border: 1px solid rgba(200,168,75,0.08); border-radius: 6px; padding: 10px 14px; margin-top: 8px; }
+.SantesTiles_configLaneLabel__GFo4h { font-family: 'Cinzel', serif; font-size: 11px; color: rgba(255,255,255,0.7); }
+.SantesTiles_configKeyBtn___rED1 { background: rgba(200,168,75,0.07); border: 1px solid rgba(200,168,75,0.2); color: #c8a84b; font-family: 'Cinzel', serif; font-size: 12px; font-weight: 600; padding: 8px 10px; border-radius: 4px; cursor: pointer; }
+.SantesTiles_configKeyBtn___rED1.SantesTiles_listening__8B_1S { background: rgba(200,168,75,0.2); border-color: #c8a84b; color: #fff; }
+.SantesTiles_configFooter__3TboN { display: flex; justify-content: center; padding-top: 4px; }
+
+/* GAME */
+.SantesTiles_screenGame__DIM6x { background: #000; }
+.SantesTiles_gameVideoBg__evOa_ { position: absolute; inset: 0; width: 100%; height: 100%; -o-object-fit: cover; object-fit: cover; opacity: 0.55; z-index: 0; }
+.SantesTiles_gameOverlay___U9o9 { position: absolute; inset: 0; background: linear-gradient(to bottom, rgba(0,0,0,0.7) 0%, rgba(0,0,0,0.3) 20%, rgba(0,0,0,0.3) 80%, rgba(0,0,0,0.75) 100%); z-index: 1; pointer-events: none; }
+.SantesTiles_gameUi__qQeug { position: relative; z-index: 2; display: flex; flex-direction: column; height: 100%; }
+.SantesTiles_gameHud__Sw8HV { display: flex; align-items: center; justify-content: space-between; padding: 10px 18px 8px; background: linear-gradient(to bottom, rgba(0,0,0,0.8), transparent); }
+.SantesTiles_hudLeft__lxSZL { display: flex; flex-direction: column; }
+.SantesTiles_hudSong__xBwCX { font-family: 'Cinzel', serif; font-size: 10px; color: #c8a84b; letter-spacing: 3px; text-transform: uppercase; }
+.SantesTiles_hudScore__NWDxZ { font-family: 'Cinzel Decorative', cursive; font-size: 28px; color: #fff; line-height: 1; }
+.SantesTiles_hudRight__iS9ap { text-align: right; }
+.SantesTiles_hudCombo__3X3t6 { font-family: 'Cinzel Decorative', cursive; font-size: 22px; color: #c8a84b; line-height: 1; }
+.SantesTiles_hudAccuracy__YJbIO { font-family: 'Cinzel', serif; font-size: 10px; color: rgba(255,255,255,0.4); }
+.SantesTiles_hudLives__EIZXm { font-size: 15px; letter-spacing: 3px; color: #cc2020; margin-bottom: 2px; }
+.SantesTiles_hudControls__6JBlV { display: flex; gap: 8px; }
+.SantesTiles_hudControls__6JBlV button { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2); color: #fff; border-radius: 8px; padding: 4px 12px; font-size: 1rem; cursor: pointer; }
+
+.SantesTiles_progressBar__MUzXV { height: 3px; background: rgba(200,168,75,0.1); }
+.SantesTiles_progressFill__ltzoj { height: 100%; background: linear-gradient(90deg, #8b0000, #c8a84b); width: 0%; }
+
+.SantesTiles_canvasArea__pe9TU { flex: 1; position: relative; overflow: hidden; }
+.SantesTiles_gameCanvas__Yc7kr { position: absolute; inset: 0; width: 100%; height: 100%; }
+.SantesTiles_feedbackHost__Dw8bc { position: absolute; inset: 0; pointer-events: none; }
+
+.SantesTiles_pauseOverlay__hUTdS { display: none; position: absolute; inset: 0; background: rgba(0,0,0,0.72); z-index: 50; flex-direction: column; align-items: center; justify-content: center; gap: 18px; }
+.SantesTiles_pauseOverlay__hUTdS.SantesTiles_active__I9sJA { display: flex; }
+.SantesTiles_pauseOverlay__hUTdS h2 { font-family: 'Cinzel Decorative', serif; color: #c8a84b; font-size: 1.6rem; margin: 0; }
+.SantesTiles_pauseOverlay__hUTdS button { background: rgba(255,255,255,0.08); border: 1px solid rgba(200,168,75,0.4); color: #fff; border-radius: 10px; padding: 10px 32px; font-family: 'Cinzel', serif; font-size: 1rem; cursor: pointer; min-width: 180px; }
+
+.SantesTiles_laneBar__XfJAs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2px; padding: 2px; background: rgba(0,0,0,0.92); }
+.SantesTiles_laneTap__x7RJF { height: 60px; display: flex; align-items: center; justify-content: center; border-radius: 3px; cursor: pointer; background: rgba(200,168,75,0.04); border: 1px solid rgba(200,168,75,0.06); -webkit-tap-highlight-color: transparent; }
+.SantesTiles_kt__b7_6k { font-family: 'Cinzel', serif; font-size: 10px; color: rgba(200,168,75,0.6); }
+
+/* RESULT */
+.SantesTiles_screenResult__Hzn6k { align-items: center; justify-content: center; background: #060504; }
+.SantesTiles_resultContent__I_AF3 { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 36px 20px; text-align: center; width: 100%; max-width: 400px; }
+.SantesTiles_resultLabel__U8tLC { font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 6px; color: #c8a84b; text-transform: uppercase; }
+.SantesTiles_resultSong__j1Aou { font-family: 'Cinzel Decorative', cursive; font-weight: 700; font-size: 24px; color: #fff; }
+.SantesTiles_resultStars__KBj95 { display: flex; gap: 8px; font-size: 30px; margin: 6px 0; }
+.SantesTiles_resultScore__DGJ2h { font-family: 'Cinzel Decorative', cursive; font-size: 50px; color: #c8a84b; line-height: 1; }
+.SantesTiles_resultScoreLabel__iasOs { font-family: 'Cinzel', serif; font-size: 11px; color: rgba(255,255,255,0.25); letter-spacing: 4px; }
+.SantesTiles_resultStats__ARtkt { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; background: #0e0c0a; border-radius: 6px; padding: 14px; border: 1px solid rgba(200,168,75,0.12); }
+.SantesTiles_rstat__BA7oh { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.SantesTiles_rstatVal__F7R21 { font-family: 'Cinzel', serif; font-size: 18px; font-weight: 700; color: #fff; }
+.SantesTiles_rstatLbl__xGqJv { font-family: 'Cinzel', serif; font-size: 9px; color: rgba(255,255,255,0.3); letter-spacing: 2px; text-transform: uppercase; }
+.SantesTiles_resultBtns__dLoYd { display: flex; gap: 10px; margin-top: 6px; }
+.SantesTiles_unlockBanner__b2Lwd { background: linear-gradient(135deg, rgba(200,168,75,0.08), rgba(200,168,75,0.04)); border: 1px solid #c8a84b; border-radius: 4px; padding: 10px 18px; font-family: 'Cinzel', serif; font-size: 12px; color: #c8a84b; text-align: center; display: none; }
+.SantesTiles_unlockBanner__b2Lwd.SantesTiles_show__3V3gx { display: block; }
+.SantesTiles_show__3V3gx { /* flag utilitaria usada junto a otras clases */ }
+.SantesTiles_active__I9sJA { /* flag utilitaria usada junto a otras clases */ }
+.SantesTiles_locked__TnWcR { opacity: 0.75; }
+.SantesTiles_normal__Rwt76 {}
+.SantesTiles_ex__cb6Kd {}
+.SantesTiles_listening__8B_1S {}
+.SantesTiles_rank1__veugX .SantesTiles_lbRank__oRQPj { color: #e8c86a; }
+.SantesTiles_rank2__kcGUE .SantesTiles_lbRank__oRQPj { color: #d5d5d5; }
+.SantesTiles_rank3__x2W0W .SantesTiles_lbRank__oRQPj { color: #c98a4b; }
+
+/* LEADERBOARD */
+.SantesTiles_leaderboardWrap__wcugx { margin: 12px 20px 20px; background: linear-gradient(145deg, #0e0c0a, #060504); border-radius: 10px; padding: 8px; }
+.SantesTiles_leaderboardHead__pCBs6, .SantesTiles_lbRow__1VbZO { display: grid; grid-template-columns: 40px 1fr 110px 90px; gap: 10px; align-items: center; padding: 10px 12px; }
+.SantesTiles_leaderboardHead__pCBs6 { font-family: 'Cinzel', serif; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: rgba(200,168,75,0.5); border-bottom: 1px solid rgba(200,168,75,0.1); }
+.SantesTiles_lbRow__1VbZO { font-family: 'Cinzel', serif; font-size: 12px; color: rgba(255,255,255,0.8); border-radius: 6px; }
+.SantesTiles_lbRank__oRQPj { font-weight: 700; color: rgba(255,255,255,0.4); }
+.SantesTiles_lbSong__F5Kci { color: #fff; }
+.SantesTiles_lbScore__c_kFV { font-weight: 700; color: #c8a84b; }
+.SantesTiles_lbStars__xdFMr { color: #c8a84b; font-size: 11px; }
+.SantesTiles_leaderboardEmpty__QVBbs { display: none; flex-direction: column; align-items: center; gap: 6px; padding: 40px 20px; text-align: center; }
+.SantesTiles_leaderboardEmpty__QVBbs.SantesTiles_show__3V3gx { display: flex; }
+.SantesTiles_lbEmptyMark__gLYP5 { font-size: 22px; color: rgba(200,168,75,0.5); }
+.SantesTiles_lbEmptySub__V8zeV { font-size: 10px !important; color: rgba(255,255,255,0.3) !important; }
+
+/* PROFILE */
+.SantesTiles_profileCard__qZ1KP { display: flex; align-items: center; gap: 18px; margin: 24px 20px 6px; padding: 18px 20px; background: linear-gradient(145deg, #0e0c0a, #060504); border-radius: 10px; }
+.SantesTiles_profileSeal__MgEBm { width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #c8a84b, #8b6b1f); border: 2px solid #e8c86a; font-family: 'Cinzel Decorative', cursive; font-size: 24px; font-weight: 700; color: #0a0805; flex-shrink: 0; }
+.SantesTiles_profileId__hf1_7 { display: flex; flex-direction: column; gap: 6px; flex: 1; min-width: 0; }
+.SantesTiles_profileNameInput__kBx16 { background: none; border: none; border-bottom: 1px solid rgba(200,168,75,0.3); font-family: 'Cinzel Decorative', cursive; font-size: 18px; color: #fff; padding: 2px 0; max-width: 100%; }
+.SantesTiles_profileSince__poiVj { font-family: 'Cinzel', serif; font-size: 10px; color: rgba(255,255,255,0.35); }
+.SantesTiles_profileStats__kS03r { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 16px 20px; }
+.SantesTiles_pstat__DDFct { background: rgba(255,255,255,0.02); border: 1px solid rgba(200,168,75,0.1); border-radius: 8px; padding: 12px 8px; text-align: center; }
+.SantesTiles_pstatVal__XvZTS { font-family: 'Cinzel', serif; font-size: 17px; font-weight: 700; color: #c8a84b; }
+.SantesTiles_pstatLbl__v6BIs { font-family: 'Cinzel', serif; font-size: 8px; letter-spacing: 1px; text-transform: uppercase; color: rgba(255,255,255,0.35); margin-top: 3px; }
+.SantesTiles_profileFavorite__cnEWh { display: flex; justify-content: space-between; align-items: center; margin: 0 20px 16px; padding: 12px 16px; background: rgba(200,168,75,0.05); border: 1px solid rgba(200,168,75,0.15); border-radius: 8px; }
+.SantesTiles_pfavLbl__ASus8 { font-family: 'Cinzel', serif; font-size: 10px; color: rgba(255,255,255,0.4); text-transform: uppercase; }
+.SantesTiles_pfavVal__TzyT4 { font-family: 'Cinzel', serif; font-size: 13px; color: #e8c86a; font-weight: 600; }
+.SantesTiles_profileFooter__HIjHX { display: flex; justify-content: center; margin: 8px 20px 20px; }
+
+/* SHOP */
+.SantesTiles_shopHero__ykgBP { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; margin: 24px 20px 6px; padding: 24px 20px; background: linear-gradient(145deg, #0e0c0a, #060504); border-radius: 10px; }
+.SantesTiles_shopHeroIcon__EzIk8 { width: 52px; height: 52px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, #c8a84b, #8b6b1f); border: 2px solid #e8c86a; font-size: 18px; margin-bottom: 4px; }
+.SantesTiles_shopGrid__iv4eT { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin: 16px 20px 20px; }
+.SantesTiles_shopItem__P74H_ { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; padding: 20px 12px; background: rgba(255,255,255,0.02); border: 1px solid rgba(200,168,75,0.12); border-radius: 8px; }
+.SantesTiles_shopItemIcon__bPivK { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: rgba(200,168,75,0.08); border: 1px solid rgba(200,168,75,0.25); color: #c8a84b; font-size: 15px; }
+.SantesTiles_shopItemName__jYiqA { font-family: 'Cinzel', serif; font-size: 11px; color: rgba(255,255,255,0.75); }
+.SantesTiles_shopItemLock__tqynN { font-family: 'Cinzel', serif; font-size: 8px; letter-spacing: 1px; text-transform: uppercase; color: rgba(255,255,255,0.3); }
+
+/* ================= MARCO + MENÚ INFERIOR (como el index.html original) ================= */
+.SantesTiles_stage__0TzpK { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; }
+
+.SantesTiles_navBar__ocMhM { position: relative; z-index: 30; flex: 0 0 auto; display: flex; height: 70px; background: #0b0907 linear-gradient(to bottom, rgba(200,168,75,0.07), transparent); border-top: 1px solid rgba(200,168,75,0.28); }
+.SantesTiles_navItem__2uaXV { flex: 1; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border: none; background: none; color: #9d9d9d; font-family: 'Titillium Web', 'Segoe UI', Tahoma, sans-serif; cursor: pointer; transition: color .25s, background .25s; -webkit-tap-highlight-color: transparent; }
+.SantesTiles_navItem__2uaXV svg { width: 22px; height: 22px; }
+.SantesTiles_navItem__2uaXV span { font-size: 12px; }
+.SantesTiles_navItem__2uaXV:hover { color: #fff; background: rgba(200,168,75,0.05); }
+.SantesTiles_navItem__2uaXV.SantesTiles_active__I9sJA { color: #ffbf00; box-shadow: inset 0 3px 0 #ffbf00; }
+
+.SantesTiles_floatCtl__fal54 { position: absolute; top: 10px; right: 12px; z-index: 25; display: flex; align-items: center; gap: 8px; }
+.SantesTiles_navChip__41n2Y { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border: 1px solid rgba(200,168,75,0.45); border-radius: 99px; background: rgba(11,9,7,0.85); color: #e8c86a; font-family: 'Cinzel', serif; font-size: 10.5px; font-weight: 700; letter-spacing: 1px; white-space: nowrap; text-decoration: none; cursor: pointer; }
+.SantesTiles_navChip__41n2Y:hover { background: rgba(200,168,75,0.18); }
+.SantesTiles_navDot__bDbrh { width: 7px; height: 7px; border-radius: 50%; background: #3ddc84; }
+.SantesTiles_navIconBtn__QVWDi { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; border: 1px solid rgba(200,168,75,0.45); background: rgba(11,9,7,0.85); color: #c8a84b; cursor: pointer; }
+.SantesTiles_navIconBtn__QVWDi:hover { background: rgba(200,168,75,0.18); }
+.SantesTiles_navIconBtn__QVWDi svg { width: 16px; height: 16px; }
+@media (max-width: 520px) { .SantesTiles_navItem__2uaXV span { font-size: 10.5px; } .SantesTiles_navChipName__c3pu6 { display: none; } }
+
+/* ================= PANELES (rànquing, perfil, botiga) ================= */
+.SantesTiles_panelScreen__2ed6q { position: absolute; inset: 0; overflow-y: auto; background: #080605; padding: 22px clamp(14px, 3vw, 34px) 44px; -webkit-overflow-scrolling: touch; }
+.SantesTiles_pTitle__SGCn3 { margin: 0; font-family: 'Cinzel Decorative', cursive; font-weight: 900; font-size: clamp(22px, 4vw, 30px); letter-spacing: 2px; color: #c8a84b; }
+.SantesTiles_pSub__59Wvf { margin-top: 4px; font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: rgba(255,255,255,0.42); }
+.SantesTiles_pTabs__fvCyf { display: flex; gap: 8px; margin: 16px 0 6px; }
+.SantesTiles_pTab__owBKH { padding: 8px 16px; border-radius: 6px; border: 1px solid rgba(200,168,75,0.3); background: rgba(200,168,75,0.07); color: rgba(255,255,255,0.7); font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer; }
+.SantesTiles_pTab__owBKH.SantesTiles_active__I9sJA { background: linear-gradient(135deg, #c8a84b, #e8c86a); color: #0a0805; font-weight: 700; border-color: #e8c86a; }
+.SantesTiles_lbRowMe__PVyKi { background: rgba(200,168,75,0.14); outline: 1px solid rgba(200,168,75,0.5); }
+.SantesTiles_lbRowGlobal__gPgTa { grid-template-columns: 40px 1fr 110px 80px; }
+.SantesTiles_pGrid__vXHGC { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; margin-top: 18px; }
+.SantesTiles_pCard__0LO4r { display: flex; flex-direction: column; gap: 10px; padding: 16px; background: rgba(255,255,255,0.03); border: 1px solid rgba(200,168,75,0.18); border-radius: 12px; }
+.SantesTiles_pCardIcon__S6FrC { display: grid; place-items: center; height: 86px; background: radial-gradient(circle at 50% 40%, rgba(139, 92, 246, 0.25), rgba(255, 255, 255, 0.04) 70%); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 10px; }
+.SantesTiles_pCardName__VZ_E6 { font-family: 'Cinzel', serif; font-weight: 700; font-size: 14px; color: #fff; }
+.SantesTiles_pCardDesc__FsdKx { font-size: 12px; line-height: 1.4; color: rgba(255,255,255,0.5); min-height: 34px; }
+.SantesTiles_pBuyRow__B3Dl6 { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: auto; }
+.SantesTiles_pPrice___8OrZ { font-family: 'Cinzel', serif; font-weight: 700; color: #e8c86a; }
+.SantesTiles_pBuy__MErCh { padding: 8px 14px; border-radius: 6px; border: none; background: linear-gradient(135deg, #c8a84b, #e8c86a); color: #0a0805; font-family: 'Cinzel', serif; font-weight: 700; font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; cursor: pointer; }
+.SantesTiles_pBuy__MErCh:disabled { opacity: 0.5; cursor: not-allowed; }
+.SantesTiles_pMsg__enKl6 { margin-top: 14px; padding: 10px 14px; border-radius: 8px; font-family: 'Cinzel', serif; font-size: 12px; border: 1px solid rgba(200,168,75,0.3); background: rgba(200,168,75,0.1); color: #e8c86a; }
+.SantesTiles_pMsgErr__hhEiE { border-color: rgba(229,49,29,0.5); background: rgba(229,49,29,0.12); color: #ff9b8f; }
+.SantesTiles_pBalance__J6F5I { display: inline-flex; align-items: center; gap: 8px; margin-top: 12px; padding: 7px 14px; border-radius: 99px; border: 1px solid rgba(200,168,75,0.4); color: #e8c86a; font-family: 'Cinzel', serif; font-weight: 700; font-size: 13px; }
+.SantesTiles_pSkel__vzZeZ { height: 54px; margin-top: 8px; border-radius: 8px; background: rgba(255,255,255,0.05); animation: SantesTiles_stPulse____7Hr 1.1s ease-in-out infinite; }
+.SantesTiles_pSkelCard__L_UXu { height: 220px; border-radius: 12px; background: rgba(255,255,255,0.05); animation: SantesTiles_stPulse____7Hr 1.1s ease-in-out infinite; }
+@keyframes SantesTiles_stPulse____7Hr { 50% { opacity: 0.45; } }
+.SantesTiles_pGate__llFL9 { display: flex; flex-direction: column; align-items: center; gap: 12px; margin: 40px auto; max-width: 420px; padding: 30px 24px; text-align: center; background: linear-gradient(145deg, #0e0c0a, #060504); border: 1px solid rgba(200,168,75,0.25); border-radius: 12px; }
+.SantesTiles_pGate__llFL9 p { margin: 0; color: rgba(255,255,255,0.65); font-size: 14px; line-height: 1.5; }
+.SantesTiles_pGateBtn__IADgk { display: inline-flex; padding: 11px 22px; border-radius: 8px; background: linear-gradient(135deg, #c8a84b, #e8c86a); color: #0a0805; font-family: 'Cinzel', serif; font-weight: 700; font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; text-decoration: none; }
+.SantesTiles_invWrap__J_6aP { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.SantesTiles_invChip__b3tlK { padding: 7px 12px; border-radius: 6px; background: rgba(255,255,255,0.05); border: 1px solid rgba(200,168,75,0.15); font-size: 13px; color: #e6e0d0; }
+.SantesTiles_pSection__3U9Nx { margin-top: 18px; padding: 16px 18px; background: rgba(255,255,255,0.02); border: 1px solid rgba(200,168,75,0.12); border-radius: 10px; }
+.SantesTiles_pSection__3U9Nx h3 { margin: 0; font-family: 'Cinzel', serif; font-size: 13px; letter-spacing: 2px; text-transform: uppercase; color: #c8a84b; }
+.SantesTiles_pNote__aljM_ { margin: 14px auto 0; max-width: 520px; padding: 12px 16px; border-radius: 10px; text-align: center; font-size: 13px; line-height: 1.5; color: rgba(255,255,255,0.7); border: 1px solid rgba(200,168,75,0.25); background: rgba(200,168,75,0.06); position: relative; z-index: 2; }
+.SantesTiles_pNote__aljM_ a { color: #e8c86a; font-weight: 700; }
+
+
+/* Skins desbloqueables desde la tienda NEXORA */
+.SantesTiles_themeGold__9AZaP { --santes-accent: #d6aa45; --santes-accent-soft: rgba(214,170,69,.22); }
+.SantesTiles_themeForest__tJe7n { --santes-accent: #77b78b; --santes-accent-soft: rgba(119,183,139,.2); }
+.SantesTiles_themeGold__9AZaP .SantesTiles_navBar__ocMhM, .SantesTiles_themeForest__tJe7n .SantesTiles_navBar__ocMhM { border-color: var(--santes-accent); }
+.SantesTiles_themeGold__9AZaP .SantesTiles_active__I9sJA, .SantesTiles_themeForest__tJe7n .SantesTiles_active__I9sJA { border-color: var(--santes-accent); box-shadow: 0 0 18px var(--santes-accent-soft); }
+
+
+/* Daily quest card on the Santes Tiles start screen */
+.SantesTiles_dailyMissionButton__nTui3 { width: min(100%, 390px); margin: 16px auto 0; padding: 13px 16px; display: flex; flex-direction: column; gap: 8px; text-align: left; color: #f5edda; background: linear-gradient(135deg,rgba(25,34,54,.94),rgba(12,17,29,.96)); border: 1px solid rgba(200,168,75,.42); border-radius: 13px; box-shadow: 0 12px 35px rgba(0,0,0,.28); cursor: pointer; transition: transform .2s,border-color .2s,box-shadow .2s; }
+.SantesTiles_dailyMissionButton__nTui3:hover { transform: translateY(-2px); border-color: rgba(232,201,112,.8); box-shadow: 0 14px 38px rgba(0,0,0,.38); }
+.SantesTiles_dailyMissionTop__2CPz0,.SantesTiles_dailyMissionRow__AtROa { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.SantesTiles_dailyMissionTop__2CPz0 { color:#d8bd70; font:700 9px 'Cinzel',serif; letter-spacing:1.7px; }
+.SantesTiles_dailyMissionTop__2CPz0 span:last-child { color:#91a4c2; font-size:8px; }
+.SantesTiles_dailyMissionRow__AtROa { border-top:1px solid rgba(255,255,255,.07); padding-top:7px; }
+.SantesTiles_dailyMissionName__jWIUU { font-size:11px; font-weight:700; }
+.SantesTiles_dailyMissionReward__Qpb49 { color:#e6c76f; font-size:10px; white-space:nowrap; }
+.SantesTiles_dailyMissionHint__AKPxl { color:#aab5c8; font-size:11px; }
+.SantesTiles_dailyMissionFooter__IBLDt { color:#9bb9d8; font-size:9px; font-weight:800; letter-spacing:1.4px; margin-top:2px; }
+.SantesTiles_songProfileHeader__GdXvE { display:flex; justify-content:space-between; align-items:end; gap:12px; }
+.SantesTiles_songProfileHeader__GdXvE p { margin:6px 0 0; color:rgba(255,255,255,.48); font-size:11px; }
+.SantesTiles_songProfileHeader__GdXvE > span { color:#d8bd70; font-size:9px; letter-spacing:1.5px; white-space:nowrap; }
+.SantesTiles_profileSongsGrid__ezP5C { display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); gap:12px; margin-top:14px; }
+.SantesTiles_profileSongCard__AFfSf { min-width:0; overflow:hidden; border:1px solid rgba(200,168,75,.16); border-radius:11px; background:rgba(0,0,0,.22); }
+.SantesTiles_profileSongCover__vcftq { min-height:138px; padding:12px; display:flex; flex-direction:column; justify-content:flex-end; align-items:flex-start; gap:5px; background-size:cover; background-position:center; position:relative; }
+.SantesTiles_profileSongCover__vcftq strong { color:#fff; font:700 14px 'Cinzel',serif; text-shadow:0 2px 8px #000; }
+.SantesTiles_profileSongStars__2I0Rd { position:absolute; top:10px; left:11px; display:flex; gap:3px; font-size:14px; }
+.SantesTiles_profileSongStarOn__yBdfD { color:#e9c45e; text-shadow:0 0 8px rgba(233,196,94,.45); }
+.SantesTiles_profileSongStarOff__ofV9N { color:rgba(255,255,255,.36); }
+.SantesTiles_profileSongEx__t7Dh6 { position:absolute; top:10px; right:10px; border:1px solid rgba(111,205,255,.5); border-radius:20px; padding:3px 7px; color:#a7e4ff; background:rgba(8,30,48,.75); font-size:8px; font-weight:900; letter-spacing:1px; }
+.SantesTiles_profileSongMeta__jsteB { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:9px 11px; }
+.SantesTiles_profileSongMeta__jsteB span { color:rgba(255,255,255,.42); font-size:8px; letter-spacing:1px; }
+.SantesTiles_profileSongMeta__jsteB strong { color:#f0d484; font-size:11px; white-space:nowrap; }
+@media (max-width:520px) { .SantesTiles_profileSongsGrid__ezP5C { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; } .SantesTiles_profileSongCover__vcftq { min-height:118px; padding:9px; } .SantesTiles_profileSongMeta__jsteB { align-items:flex-start; flex-direction:column; gap:3px; } }
+

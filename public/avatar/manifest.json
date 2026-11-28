@@ -1,0 +1,48 @@
+{
+  "_help": "Catàleg del personatge. Cada figura té el seu fitxer a /avatar/figures/<id>.json amb les seves peces. Per usar un PNG propi en una peça, posa la seva ruta al camp \"image\" (p. ex. \"/avatar/parts/fig-head-drac.png\"). Amb \"image\": null es dibuixa la versió vectorial.",
+  "canvas": {
+    "width": 300,
+    "height": 460
+  },
+  "layers": {
+    "body": 10,
+    "head": 20,
+    "face": 30,
+    "eyes": 40,
+    "hair": 50,
+    "accessory": 60
+  },
+  "defaults": {
+    "head": "fig-head-gegant",
+    "body": "fig-body-gegant"
+  },
+  "figures": [
+    {
+      "id": "gegant",
+      "name": "Gegant",
+      "file": "/avatar/figures/gegant.json"
+    },
+    {
+      "id": "geganta",
+      "name": "Geganta",
+      "file": "/avatar/figures/geganta.json"
+    },
+    {
+      "id": "drac",
+      "name": "Drac",
+      "file": "/avatar/figures/drac.json"
+    },
+    {
+      "id": "momerota",
+      "name": "Momerota",
+      "file": "/avatar/figures/momerota.json"
+    },
+    {
+      "id": "aliga",
+      "name": "Àliga",
+      "file": "/avatar/figures/aliga.json"
+    }
+  ],
+  "storeParts": "Les peces de la botiga (ulls, rostres, cabells, accessoris) es defineixen al backend (SEED_PRODUCTS). Per posar-los PNG propi afegeix-los a \"extraImages\".",
+  "extraImages": {}
+}

@@ -1,0 +1,9 @@
+{
+  "/icon.svg/route": "app/icon.svg/route.js",
+  "/_not-found/page": "app/_not-found/page.js",
+  "/shop/page": "app/shop/page.js",
+  "/community/page": "app/community/page.js",
+  "/games/page": "app/games/page.js",
+  "/page": "app/page.js",
+  "/games/[slug]/page": "app/games/[slug]/page.js"
+}

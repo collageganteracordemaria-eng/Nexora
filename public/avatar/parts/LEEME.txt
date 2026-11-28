@@ -1,0 +1,3 @@
+Guarda aquí los PNG de las piezas (lienzo 300x460 o 600x920, fondo transparente).
+Luego pon su ruta en el campo "image" de la pieza en /public/avatar/figures/<figura>.json,
+o, para objetos de la botiga, en "extraImages" de /public/avatar/manifest.json: {"avatar-head-crown": "/avatar/parts/avatar-head-crown.png"}

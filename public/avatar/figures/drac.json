@@ -1,0 +1,33 @@
+{
+  "id": "drac",
+  "name": "Drac",
+  "description": "El Drac: cap verd amb banyes, musell i dents; cos amb ales i cua.",
+  "parts": [
+    {
+      "sku": "fig-body-drac",
+      "slot": "body",
+      "name": "Cos de Drac",
+      "free": true,
+      "z": 10,
+      "image": null,
+      "anchor": {
+        "x": 150,
+        "y": 172
+      },
+      "note": "Cos des del coll (y=172) fins a terra (y=460). Posa aquí la ruta del PNG, p. ex. /avatar/parts/fig-body-drac.png"
+    },
+    {
+      "sku": "fig-head-drac",
+      "slot": "head",
+      "name": "Cap de Drac",
+      "free": true,
+      "z": 20,
+      "image": null,
+      "anchor": {
+        "x": 150,
+        "y": 122
+      },
+      "note": "Cap centrat a (150,122), radi ≈56. Posa aquí la ruta del PNG, p. ex. /avatar/parts/fig-head-drac.png"
+    }
+  ]
+}

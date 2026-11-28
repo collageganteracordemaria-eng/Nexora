@@ -1,0 +1,90 @@
+/* ============================================================
+   Cosmètics de la botiga. S'activen amb atributs a <html>:
+     data-nx-theme="midnight|sunset|ocean|matcha|sakura"
+     data-nx-frame="neon|gold|fire|rainbow"
+     data-nx-effect="stars|sparks|confetti|fireflies"   (els efectes els dibuixa FxLayer.tsx)
+   Els temes només sobreescriuen les variables de color de globals.css,
+   per això canvien TOTA la web (Tailwind i el CSS propi llegeixen aquestes variables).
+   ============================================================ */
+
+/* ---------- TEMES ---------- */
+html[data-nx-theme="midnight"] {
+  --bg: 6 8 20; --bg-2: 10 13 30; --surface: 14 18 40; --surface-2: 22 28 58;
+  --muted: 140 150 185;
+  --violet: 99 102 241; --pink: 167 139 250; --cyan: 56 189 248; --blue: 224 231 255;
+  --line: rgb(180 190 255 / 0.12); --line-2: rgb(180 190 255 / 0.26);
+}
+html[data-nx-theme="sunset"] {
+  --bg: 18 8 14; --bg-2: 26 12 18; --surface: 34 16 24; --surface-2: 48 22 32;
+  --muted: 176 142 140;
+  --violet: 255 98 52; --pink: 255 79 140; --cyan: 255 190 90; --blue: 255 232 214;
+  --line: rgb(255 190 160 / 0.12); --line-2: rgb(255 190 160 / 0.26);
+}
+html[data-nx-theme="ocean"] {
+  --bg: 5 14 20; --bg-2: 8 20 29; --surface: 11 28 40; --surface-2: 16 40 56;
+  --muted: 130 165 180;
+  --violet: 20 184 166; --pink: 56 189 248; --cyan: 125 211 252; --blue: 218 240 250;
+  --line: rgb(150 220 240 / 0.12); --line-2: rgb(150 220 240 / 0.26);
+}
+html[data-nx-theme="matcha"] {
+  --bg: 8 15 10; --bg-2: 12 22 15; --surface: 17 30 21; --surface-2: 25 44 31;
+  --muted: 140 168 142;
+  --violet: 132 204 22; --pink: 190 242 100; --cyan: 52 211 153; --blue: 230 245 220;
+  --on-accent: 12 22 8;
+  --line: rgb(180 240 160 / 0.12); --line-2: rgb(180 240 160 / 0.26);
+}
+html[data-nx-theme="sakura"] {
+  --bg: 20 10 18; --bg-2: 28 14 25; --surface: 38 18 34; --surface-2: 54 26 48;
+  --muted: 178 142 164;
+  --violet: 244 114 182; --pink: 251 182 206; --cyan: 250 204 120; --blue: 255 232 242;
+  --line: rgb(255 190 225 / 0.12); --line-2: rgb(255 190 225 / 0.26);
+}
+html[data-nx-theme] body { transition: background-color 0.4s; }
+
+/* ---------- MARCS DE PERFIL ----------
+   .nx-avatar  → la foto de perfil real (navbar, perfil…) agafa el marc actiu de <html>
+   .nx-frame[data-frame] → la previsualització de la botiga (no depèn de <html>) */
+.nx-avatar, .nx-frame { transition: box-shadow 0.3s; }
+
+html[data-nx-frame="neon"] .nx-avatar, .nx-frame[data-frame="neon"] {
+  box-shadow: 0 0 0 2px rgb(139 92 246), 0 0 12px 2px rgb(139 92 246 / 0.85), 0 0 26px 6px rgb(34 211 238 / 0.45);
+}
+html[data-nx-frame="gold"] .nx-avatar, .nx-frame[data-frame="gold"] {
+  box-shadow: 0 0 0 2px rgb(245 190 75), 0 0 0 4px rgb(110 72 8), 0 0 18px 2px rgb(245 190 75 / 0.55);
+}
+html[data-nx-frame="fire"] .nx-avatar, .nx-frame[data-frame="fire"] {
+  animation: nx-fire 0.9s ease-in-out infinite alternate;
+}
+html[data-nx-frame="rainbow"] .nx-avatar, .nx-frame[data-frame="rainbow"] {
+  animation: nx-rainbow 3.5s linear infinite;
+}
+@keyframes nx-fire {
+  from { box-shadow: 0 0 0 2px rgb(255 120 30), 0 0 10px 2px rgb(255 80 20 / 0.8), 0 -6px 18px 2px rgb(255 190 40 / 0.55); }
+  to   { box-shadow: 0 0 0 2px rgb(255 190 40), 0 0 18px 4px rgb(255 60 20 / 0.9), 0 -10px 26px 4px rgb(255 120 30 / 0.65); }
+}
+@keyframes nx-rainbow {
+  0%   { box-shadow: 0 0 0 2px hsl(0 95% 60%),   0 0 14px 2px hsl(0 95% 60% / 0.7); }
+  17%  { box-shadow: 0 0 0 2px hsl(60 95% 55%),  0 0 14px 2px hsl(60 95% 55% / 0.7); }
+  33%  { box-shadow: 0 0 0 2px hsl(120 80% 50%), 0 0 14px 2px hsl(120 80% 50% / 0.7); }
+  50%  { box-shadow: 0 0 0 2px hsl(180 90% 55%), 0 0 14px 2px hsl(180 90% 55% / 0.7); }
+  67%  { box-shadow: 0 0 0 2px hsl(240 90% 65%), 0 0 14px 2px hsl(240 90% 65% / 0.7); }
+  83%  { box-shadow: 0 0 0 2px hsl(300 90% 62%), 0 0 14px 2px hsl(300 90% 62% / 0.7); }
+  100% { box-shadow: 0 0 0 2px hsl(360 95% 60%), 0 0 14px 2px hsl(360 95% 60% / 0.7); }
+}
+
+/* ---------- CAPA D'EFECTES ---------- */
+.nx-fx-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 99; pointer-events: none; }
+
+/* ---------- PREVISUALITZACIÓ A LA BOTIGA ---------- */
+.nx-effect-demo span {
+  position: absolute; bottom: 12%; width: 6px; height: 6px; border-radius: 50%;
+  background: rgb(var(--amber)); opacity: 0;
+  animation: nx-demo-rise 2.4s ease-in infinite;
+}
+@keyframes nx-demo-rise { 0% { transform: translateY(0) scale(1); opacity: 0; } 15% { opacity: 1; } 100% { transform: translateY(-120px) scale(0.2); opacity: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-nx-frame="fire"] .nx-avatar, .nx-frame[data-frame="fire"],
+  html[data-nx-frame="rainbow"] .nx-avatar, .nx-frame[data-frame="rainbow"],
+  .nx-effect-demo span { animation: none; }
+}

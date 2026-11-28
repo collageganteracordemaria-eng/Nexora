@@ -1,0 +1,33 @@
+{
+  "id": "geganta",
+  "name": "Geganta",
+  "description": "Geganta: cabells llargs, diadema i vestit blau amb coll blanc.",
+  "parts": [
+    {
+      "sku": "fig-body-geganta",
+      "slot": "body",
+      "name": "Cos de Geganta",
+      "free": true,
+      "z": 10,
+      "image": null,
+      "anchor": {
+        "x": 150,
+        "y": 172
+      },
+      "note": "Cos des del coll (y=172) fins a terra (y=460). Posa aquí la ruta del PNG, p. ex. /avatar/parts/fig-body-geganta.png"
+    },
+    {
+      "sku": "fig-head-geganta",
+      "slot": "head",
+      "name": "Cap de Geganta",
+      "free": true,
+      "z": 20,
+      "image": null,
+      "anchor": {
+        "x": 150,
+        "y": 122
+      },
+      "note": "Cap centrat a (150,122), radi ≈56. Posa aquí la ruta del PNG, p. ex. /avatar/parts/fig-head-geganta.png"
+    }
+  ]
+}
