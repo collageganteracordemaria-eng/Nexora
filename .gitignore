@@ -15,3 +15,6 @@ build/
 
 # Cachés
 .turbo/
+
+# Vídeos pesados
+public/videos/*.mp4
