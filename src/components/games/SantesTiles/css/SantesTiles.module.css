@@ -484,3 +484,23 @@
 .screenGame .gameCanvas {
   -webkit-user-drag: none;
 }
+
+/* Refuerzo: todo lo que hay dentro de la pantalla de juego es no seleccionable
+   y el vídeo de fondo nunca recibe toques (en Android un long-press sobre un
+   <video> abre su propio menú). */
+.screenGame,
+.screenGame * {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.screenGame .gameVideoBg {
+  pointer-events: none;
+}
+
+.screenGame {
+  touch-action: none;
+  overscroll-behavior: none;
+}

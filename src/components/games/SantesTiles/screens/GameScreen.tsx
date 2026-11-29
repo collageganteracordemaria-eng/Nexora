@@ -29,6 +29,7 @@ function formatKeyLabel(key: string) {
 }
 
 export function GameScreen({ song, isEx, speed, playbackSpeed = 1, onExit, onFinish }: GameScreenProps) {
+  const rootRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const scoreRef = useRef<HTMLDivElement>(null);
@@ -56,6 +57,66 @@ export function GameScreen({ song, isEx, speed, playbackSpeed = 1, onExit, onFin
         keys.filter(Boolean).map(formatKeyLabel).join(' / ')
       )
     );
+  }, []);
+
+  // ANTI-SELECCIÓN / MENÚ "Copiar, Seleccionar todo" EN MÓVIL.
+  // El CSS (user-select: none) no basta: al mantener el dedo (nota larga) el navegador
+  // dispara su long-press nativo (selección + menú contextual) y además cancela el
+  // puntero (pointercancel), soltando la nota. e.preventDefault() en pointerdown NO lo
+  // evita en táctil; hay que cortar touchstart (no pasivo), contextmenu y selectstart.
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    const body = document.body;
+    const html = document.documentElement;
+
+    const props: Array<[HTMLElement, string, string]> = [
+      [body, 'user-select', 'none'],
+      [body, '-webkit-user-select', 'none'],
+      [body, '-webkit-touch-callout', 'none'],
+      [body, 'overscroll-behavior', 'none'],
+      [html, 'overscroll-behavior', 'none'],
+    ];
+    const prev = props.map(([el, k]) => el.style.getPropertyValue(k));
+    props.forEach(([el, k, v]) => el.style.setProperty(k, v));
+
+    const clearSelection = () => {
+      const sel = window.getSelection?.();
+      if (sel && !sel.isCollapsed) sel.removeAllRanges();
+    };
+    clearSelection();
+
+    const block = (e: Event) => { e.preventDefault(); };
+
+    // Solo bloqueamos el touch sobre la zona de juego y los carriles; los botones
+    // normales (pausa, salir, continuar) siguen recibiendo su click.
+    const onTouchStart = (e: TouchEvent) => {
+      const target = e.target as HTMLElement | null;
+      if (!target) return;
+      const inPlayZone = target.closest('[data-play-zone]');
+      if (!inPlayZone) return;
+      const btn = target.closest('button');
+      if (btn && !btn.hasAttribute('data-lane')) return;
+      if (e.cancelable) e.preventDefault();
+    };
+
+    root.addEventListener('contextmenu', block);
+    root.addEventListener('selectstart', block);
+    root.addEventListener('dragstart', block);
+    root.addEventListener('touchstart', onTouchStart, { passive: false });
+    document.addEventListener('selectionchange', clearSelection);
+
+    return () => {
+      root.removeEventListener('contextmenu', block);
+      root.removeEventListener('selectstart', block);
+      root.removeEventListener('dragstart', block);
+      root.removeEventListener('touchstart', onTouchStart);
+      document.removeEventListener('selectionchange', clearSelection);
+      props.forEach(([el, k], i) => {
+        if (prev[i]) el.style.setProperty(k, prev[i]);
+        else el.style.removeProperty(k);
+      });
+    };
   }, []);
 
   const handleExit = useCallback(() => {
@@ -219,8 +280,8 @@ export function GameScreen({ song, isEx, speed, playbackSpeed = 1, onExit, onFin
   };
 
   return (
-    <div className={styles.screenGame}>
-      <video ref={videoRef} className={styles.gameVideoBg} muted loop playsInline />
+    <div ref={rootRef} className={styles.screenGame}>
+      <video ref={videoRef} className={styles.gameVideoBg} muted loop playsInline disablePictureInPicture controlsList="nodownload noplaybackrate noremoteplayback" />
       <div className={styles.gameOverlay} />
       <div className={styles.gameUi}>
         <div className={styles.gameHud}>
@@ -243,7 +304,8 @@ export function GameScreen({ song, isEx, speed, playbackSpeed = 1, onExit, onFin
 
         <div
           className={styles.canvasArea}
-          style={{ touchAction: 'none', userSelect: 'none' }}
+          data-play-zone
+          style={{ touchAction: 'none', userSelect: 'none', WebkitUserSelect: 'none', WebkitTouchCallout: 'none' }}
           onPointerDown={onBoardPointerDown}
           onPointerUp={onBoardPointerUp}
           onPointerCancel={onBoardPointerUp}
@@ -279,13 +341,14 @@ export function GameScreen({ song, isEx, speed, playbackSpeed = 1, onExit, onFin
           )}
         </div>
 
-        <div className={styles.laneBar}>
+        <div className={styles.laneBar} data-play-zone>
           {[0, 1, 2, 3].map((lane) => (
             <button
               key={lane}
               ref={(el) => { laneRefs.current[lane] = el; }}
               className={styles.laneTap}
-              style={{ touchAction: 'none' }}
+              data-lane
+              style={{ touchAction: 'none', userSelect: 'none', WebkitUserSelect: 'none', WebkitTouchCallout: 'none' }}
               onPointerDown={(e) => {
                 e.preventDefault();
                 try { e.currentTarget.setPointerCapture(e.pointerId); } catch {}
