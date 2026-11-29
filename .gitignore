@@ -1,20 +1,11 @@
-
+# Next.js
+.next/
 out/
-
-# Dependencias
-node_modules/
-
-# Builds
-dist/
-build/
 
 # Variables de entorno
 .env
-.env.local
-.env.*.local
+.env.*
+!.env.example
 
-# Cachés
-.turbo/
-
-# Vídeos pesados
-public/videos/*.mp4
+# Dependencias
+node_modules/
