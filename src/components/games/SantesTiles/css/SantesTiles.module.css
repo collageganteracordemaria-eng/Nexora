@@ -504,3 +504,134 @@
   touch-action: none;
   overscroll-behavior: none;
 }
+
+/* ================================================================
+   MISSIONS · mismo estilo dorado/Cinzel que el resto del juego
+   ================================================================ */
+.mWrap { width: 100%; max-width: 980px; margin: 0 auto; }
+.mHeader { display: flex; align-items: flex-end; justify-content: space-between; gap: 14px; flex-wrap: wrap; }
+.mHeaderText { min-width: 0; flex: 1 1 220px; }
+.mLevel { display: flex; flex-direction: column; align-items: center; gap: 2px; min-width: 120px; padding: 10px 18px; background: linear-gradient(145deg, #0e0c0a, #060504); border: 1px solid rgba(200,168,75,0.3); border-radius: 10px; }
+.mLevelLbl { font-family: 'Cinzel', serif; font-size: 9px; letter-spacing: 3px; color: rgba(200,168,75,0.6); }
+.mLevelVal { font-family: 'Cinzel Decorative', cursive; font-size: 30px; line-height: 1; color: #e8c86a; }
+.mLevelSub { font-family: 'Cinzel', serif; font-size: 9px; color: rgba(255,255,255,0.4); }
+.mStats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 16px 0 4px; }
+.mGroup { margin-top: 22px; }
+.mGroupTitle { margin: 0 0 10px; font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: 2.5px; text-transform: uppercase; color: #c8a84b; padding-bottom: 6px; border-bottom: 1px solid rgba(200,168,75,0.15); }
+.mGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.mCard { min-width: 0; padding: 14px; background: rgba(255,255,255,0.025); border: 1px solid rgba(200,168,75,0.16); border-radius: 12px; }
+.mCardDone { background: linear-gradient(145deg, rgba(200,168,75,0.1), rgba(200,168,75,0.03)); border-color: rgba(232,200,106,0.55); }
+.mTop { display: flex; align-items: flex-start; gap: 11px; }
+.mIcon { flex: 0 0 42px; width: 42px; height: 42px; display: grid; place-items: center; font-size: 21px; border-radius: 50%; background: rgba(200,168,75,0.08); border: 1px solid rgba(200,168,75,0.3); }
+.mBody { flex: 1; min-width: 0; }
+.mName { font-family: 'Cinzel', serif; font-weight: 700; font-size: 13px; line-height: 1.3; color: #fff; overflow-wrap: anywhere; }
+.mDesc { margin-top: 4px; font-size: 12px; line-height: 1.45; color: rgba(255,255,255,0.5); overflow-wrap: anywhere; }
+.mCheck { flex: 0 0 auto; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: #c8a84b; color: #0a0805; font-size: 12px; font-weight: 900; }
+.mBar { height: 5px; margin: 13px 0 8px; border-radius: 8px; background: rgba(255,255,255,0.08); overflow: hidden; }
+.mBarFill { height: 100%; border-radius: 8px; background: linear-gradient(90deg, #8b0000, #c8a84b, #e8c86a); }
+.mFoot { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-family: 'Cinzel', serif; font-size: 10px; color: rgba(255,255,255,0.45); }
+.mReward { color: #e8c86a; white-space: nowrap; }
+.mTitleReward { margin-top: 8px; font-family: 'Cinzel', serif; font-size: 10px; color: #f0d484; }
+.mEmpty { font-size: 12px; color: rgba(255,255,255,0.4); }
+
+/* ================================================================
+   MÓVIL · tamaño correcto sin pantalla completa
+   ================================================================ */
+@media (max-width: 767px) {
+  /* El marco ocupa casi toda la pantalla útil en vez de un alto fijo de escritorio */
+  .gameContainer {
+    height: calc(100dvh - 110px);
+    min-height: 560px;
+    max-height: 900px;
+    border-radius: 14px;
+  }
+
+  /* Controles flotantes (Entrar / pantalla completa): ninguna pantalla debe quedar tapada */
+  .floatCtl { top: 8px; right: 8px; gap: 6px; }
+  .navChip { padding: 4px 10px; font-size: 10px; }
+  .navIconBtn { width: 30px; height: 30px; }
+
+  /* TRIA UNA CANÇÓ / Configuració: botón a la izquierda, título en su propia línea */
+  .selectHeader { flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 8px 12px 10px; }
+  .backBtn { min-height: 30px; padding: 5px 12px; }
+  .selectTitle { flex: 1 0 100%; font-size: 17px; letter-spacing: 1.5px; line-height: 1.2; }
+  .panelToolbar { padding: 12px 14px 2px; }
+  .catBtn { padding: 7px 12px; }
+  .searchBar { max-width: none; }
+
+  /* Pantalla de título y paneles: dejan hueco arriba para los controles flotantes */
+  .titleContent { padding: 52px 18px 20px; }
+  .panelScreen { padding: 48px 14px 28px; }
+
+  /* RESULTADO: desplazable, compacto y sin solaparse con el aviso de invitado */
+  .screenResult { justify-content: flex-start; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+  .resultContent { margin: auto; padding: 52px 16px 20px; gap: 8px; max-width: 420px; box-sizing: border-box; }
+  .resultSong { font-size: 20px; line-height: 1.15; overflow-wrap: anywhere; }
+  .resultStars { font-size: 26px; margin: 2px 0; }
+  .resultScore { font-size: 42px; }
+  .resultStats { padding: 10px; gap: 6px; box-sizing: border-box; }
+  .resultBtns { width: 100%; flex-direction: column-reverse; gap: 8px; }
+  .resultBtns .btnPrimary,
+  .resultBtns .btnSecondary { width: 100%; margin: 0; padding: 12px 14px; font-size: 13px; letter-spacing: 1.5px; box-sizing: border-box; }
+  .resultContent .pNote { margin-top: 6px; padding: 10px 12px; font-size: 12px; }
+
+  /* PARTIDA */
+  .gameHud { padding: 8px 12px 6px; gap: 8px; }
+  .hudLeft { min-width: 0; flex: 1; }
+  .hudSong { font-size: 9px; letter-spacing: 1.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 38vw; }
+  .hudScore { font-size: 22px; }
+  .hudCombo { font-size: 18px; }
+  .hudControls button { padding: 4px 10px; }
+  .laneTap { height: 64px; }
+
+  /* MENÚ INFERIOR: 6 pestañas en una sola línea */
+  .navBar { height: 62px; }
+  .navItem { min-width: 0; gap: 3px; padding: 0 1px; }
+  .navItem svg { width: 20px; height: 20px; }
+  .navItem span { max-width: 100%; font-size: 9.5px; letter-spacing: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+  /* RÀNQUING / PERFIL / BOTIGA */
+  .leaderboardWrap { padding: 4px; }
+  .leaderboardHead, .lbRow { grid-template-columns: 26px minmax(0, 1fr) 76px 52px; gap: 6px; padding: 9px 8px; }
+  .lbRowGlobal { grid-template-columns: 26px minmax(0, 1fr) 76px 52px; }
+  .lbRow { font-size: 11px; }
+  .lbSong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .profileCard { margin: 14px 0 6px; padding: 14px; gap: 12px; }
+  .profileStats { grid-template-columns: repeat(2, 1fr); margin: 12px 0; }
+  .profileFavorite { margin: 0 0 14px; }
+  .shopGrid { margin: 14px 0; }
+  .pGrid { grid-template-columns: minmax(0, 1fr); }
+  .pTabs { flex-wrap: wrap; }
+
+  /* MISSIONS */
+  .mHeader { align-items: stretch; }
+  .mLevel { flex-direction: row; justify-content: space-between; width: 100%; padding: 10px 14px; box-sizing: border-box; }
+  .mLevelVal { font-size: 26px; }
+  .mStats { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .mGrid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 380px) {
+  .navItem span { font-size: 9px; }
+  .resultScore { font-size: 38px; }
+}
+
+/* Pantalla completa en móvil: respetar notch y barras del sistema */
+:global(:fullscreen) .floatCtl,
+.gameContainer.pseudoFullscreen .floatCtl {
+  top: calc(8px + env(safe-area-inset-top, 0px));
+  right: calc(8px + env(safe-area-inset-right, 0px));
+}
+@media (max-width: 767px) {
+  :global(:fullscreen) .selectHeader,
+  .gameContainer.pseudoFullscreen .selectHeader { padding-top: calc(8px + env(safe-area-inset-top, 0px)); }
+  :global(:fullscreen) .titleContent,
+  .gameContainer.pseudoFullscreen .titleContent,
+  :global(:fullscreen) .panelScreen,
+  .gameContainer.pseudoFullscreen .panelScreen,
+  :global(:fullscreen) .resultContent,
+  .gameContainer.pseudoFullscreen .resultContent { padding-top: calc(52px + env(safe-area-inset-top, 0px)); }
+  :global(:fullscreen) .navBar,
+  .gameContainer.pseudoFullscreen .navBar { padding-bottom: env(safe-area-inset-bottom, 0px); height: calc(62px + env(safe-area-inset-bottom, 0px)); }
+  .gameContainer:fullscreen, .gameContainer.pseudoFullscreen { max-height: none; }
+}

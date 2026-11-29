@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import type { ReactNode } from "react";
 import styles from "../css/SantesTiles.module.css";
 import type { EngineResult } from "../engine/engine";
 import { getSongProgress, setSongProgress, incrementPlays } from "../storage/storage";
@@ -12,9 +13,11 @@ interface ResultScreenProps {
   onMenu: () => void;
   onRetry: (playbackSpeed: number) => void;
   missionRewards?: { id: string; title: string; rewardCoins: number; trophy: string; titleReward?: string }[];
+  /** Contenido extra bajo los botones (p. ej. aviso para invitados). Va dentro del flujo, no flotando. */
+  footer?: ReactNode;
 }
 
-export function ResultScreen({ result, onMenu, onRetry, missionRewards = [] }: ResultScreenProps) {
+export function ResultScreen({ result, onMenu, onRetry, missionRewards = [], footer }: ResultScreenProps) {
   const { language } = useLanguage();
   const tr = (value: string) => gameText(value, language);
   const [newSpeedUnlocked, setNewSpeedUnlocked] = useState<number | null>(null);
@@ -63,7 +66,7 @@ export function ResultScreen({ result, onMenu, onRetry, missionRewards = [] }: R
           <div className={styles.rstat}><div className={styles.rstatVal}>{result.missCount}</div><div className={styles.rstatLbl}>{tr("Fallo")}</div></div>
         </div>
         {newSpeedUnlocked && <div className={`${styles.unlockBanner} ${styles.show}`}>✦ {tr("Has desbloquejat la velocitat")} {newSpeedUnlocked}×!</div>}
-        {missionRewards.length > 0 && <div style={{ margin: "12px auto", padding: "12px 14px", maxWidth: 420, border: "1px solid rgba(200,168,75,.45)", borderRadius: 12, background: "rgba(200,168,75,.08)", color: "#f3e5b5", textAlign: "left" }}><strong style={{ display: "block", marginBottom: 7 }}>🏆 ¡Misión completada!</strong>{missionRewards.map(m => <div key={m.id} style={{ fontSize: 12, padding: "3px 0" }}>{m.trophy} {m.title} · +{m.rewardCoins} NC{m.titleReward ? ` · Título: ${m.titleReward}` : ""}</div>)}</div>}
+        {missionRewards.length > 0 && <div style={{ margin: "12px auto", padding: "12px 14px", width: "100%", maxWidth: 420, boxSizing: "border-box", border: "1px solid rgba(200,168,75,.45)", borderRadius: 12, background: "rgba(200,168,75,.08)", color: "#f3e5b5", textAlign: "left" }}><strong style={{ display: "block", marginBottom: 7 }}>🏆 ¡Misión completada!</strong>{missionRewards.map(m => <div key={m.id} style={{ fontSize: 12, padding: "3px 0" }}>{m.trophy} {m.title} · +{m.rewardCoins} NC{m.titleReward ? ` · Título: ${m.titleReward}` : ""}</div>)}</div>}
         <div className={styles.resultBtns}>
           <button className={styles.btnSecondary} onClick={onMenu}>{tr("Menú")}</button>
           <button className={newSpeedUnlocked ? styles.btnSecondary : styles.btnPrimary} onClick={() => onRetry(result.playbackMultiplier || 1)}>
@@ -75,6 +78,7 @@ export function ResultScreen({ result, onMenu, onRetry, missionRewards = [] }: R
             </button>
           )}
         </div>
+        {footer}
       </div>
     </div>
   );

@@ -175,14 +175,17 @@ export default function SantesTiles() {
         {screen === "shop" && <div className={styles.panelScreen}><ShopPanel /></div>}
         {screen === "missions" && <div className={styles.panelScreen}><MissionsPanel /></div>}
         {screen === "result" && result && (
-          <>
-            <ResultScreen result={result} missionRewards={missionRewards} onMenu={() => setScreen("select")} onRetry={(tier) => handlePlay(result.song as SantesSong, result.isEx, speed, tier)} />
-            {!user && (
-              <p className={styles.pNote} style={{ position: "absolute", left: "50%", bottom: 14, transform: "translateX(-50%)", width: "calc(100% - 28px)" }}>
+          <ResultScreen
+            result={result}
+            missionRewards={missionRewards}
+            onMenu={() => setScreen("select")}
+            onRetry={(tier) => handlePlay(result.song as SantesSong, result.isEx, speed, tier)}
+            footer={!user ? (
+              <p className={styles.pNote}>
                 Vols guardar rècords i aparèixer al rànquing? <Link href="/register?next=/games/santes-tiles">Crea el teu compte gratis</Link>.
               </p>
-            )}
-          </>
+            ) : null}
+          />
         )}
       </div>
 

@@ -252,40 +252,44 @@ export function StoreView() {
       {(message || equipMessage) && <p role="status" className="mt-5 rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-sm text-white/85">{equipMessage || message?.text}</p>}
       {!user && <p className="mt-5 rounded-xl border border-white/10 bg-white/5 p-4 text-white/70">{t("shop.login1")}<Link href="/login?next=/shop" className="text-violet-300 underline">{t("shop.login2")}</Link>.</p>}
 
-      {/* barra de filtros */}
-      <div className="sticky top-[68px] z-20 -mx-5 mt-6 border-y border-white/10 bg-[#0c0c11]/92 px-5 py-4 backdrop-blur sm:-mx-8 sm:px-8 lg:-mx-10 lg:px-10">
-        <div className="flex gap-2 overflow-x-auto pb-1" role="group" aria-label={t("shop.categories")}>
+      {/* Categorías: única parte fija. Ocupa una sola fila, fondo sólido y no tapa los productos. */}
+      <div className="sticky top-[68px] z-20 -mx-5 mt-6 border-y border-white/10 bg-[#0c0c11] px-5 py-2.5 shadow-[0_8px_18px_rgba(0,0,0,.45)] sm:-mx-8 sm:px-8 lg:-mx-10 lg:px-10">
+        <div className="flex gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" role="group" aria-label={t("shop.categories")}>
           {chip("all", t("shop.all"))}
           {GROUPS.filter((g) => counts[g.id]).map((g) => chip(g.id, t(`shop.group.${g.id}.short`)))}
         </div>
-        <div className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-[1fr_1fr_auto_auto_auto]">
-          <label className="block">
-            <span className="mb-1 block text-[10px] font-black uppercase tracking-[.2em] text-white/45">{t("shop.sortBy")}</span>
+      </div>
+
+      {/* Filtros: panel normal (no fijo). Se desplaza con la página y nunca cubre las tarjetas. */}
+      <div className="mt-4 border border-white/10 bg-[#111116] p-4 sm:p-5">
+        <div className="grid grid-cols-2 gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_9rem_9rem_auto]">
+          <label className="col-span-2 block min-w-0 lg:col-span-1">
+            <span className="mb-1.5 block text-[10px] font-black uppercase tracking-[.2em] text-white/50">{t("shop.sortBy")}</span>
             <select value={sort} onChange={(event) => setSort(event.target.value as Sort)} className={selectClass}>
               {SORTS.map((id) => <option key={id} value={id}>{t(`shop.sort.${id}`)}</option>)}
             </select>
           </label>
-          <label className="block">
-            <span className="mb-1 block text-[10px] font-black uppercase tracking-[.2em] text-white/45">{t("shop.show")}</span>
+          <label className="col-span-2 block min-w-0 lg:col-span-1">
+            <span className="mb-1.5 block text-[10px] font-black uppercase tracking-[.2em] text-white/50">{t("shop.show")}</span>
             <select value={ownership} onChange={(event) => setOwnership(event.target.value as Ownership)} className={selectClass} disabled={!user}>
               <option value="all">{t("shop.showAll")}</option>
               <option value="unowned">{t("shop.showUnowned")}</option>
               <option value="owned">{t("shop.showOwned")}</option>
             </select>
           </label>
-          <label className="block">
-            <span className="mb-1 block text-[10px] font-black uppercase tracking-[.2em] text-white/45">{t("shop.priceMin")}</span>
-            <input type="number" inputMode="numeric" min={0} value={minPrice} onChange={(event) => setMinPrice(event.target.value)} placeholder={String(priceBounds.min)} className={`${selectClass} lg:w-36`} />
+          <label className="block min-w-0">
+            <span className="mb-1.5 block text-[10px] font-black uppercase tracking-[.2em] text-white/50">{t("shop.priceMin")}</span>
+            <input type="number" inputMode="numeric" min={0} value={minPrice} onChange={(event) => setMinPrice(event.target.value)} placeholder={String(priceBounds.min)} className={`${selectClass} w-full`} />
           </label>
-          <label className="block">
-            <span className="mb-1 block text-[10px] font-black uppercase tracking-[.2em] text-white/45">{t("shop.priceMax")}</span>
-            <input type="number" inputMode="numeric" min={0} value={maxPrice} onChange={(event) => setMaxPrice(event.target.value)} placeholder={String(priceBounds.max)} className={`${selectClass} lg:w-36`} />
+          <label className="block min-w-0">
+            <span className="mb-1.5 block text-[10px] font-black uppercase tracking-[.2em] text-white/50">{t("shop.priceMax")}</span>
+            <input type="number" inputMode="numeric" min={0} value={maxPrice} onChange={(event) => setMaxPrice(event.target.value)} placeholder={String(priceBounds.max)} className={`${selectClass} w-full`} />
           </label>
-          <div className="flex items-end">
-            <button type="button" onClick={clearFilters} disabled={!filtersActive} className="w-full border border-white/20 px-4 py-3 text-xs font-black uppercase tracking-widest text-white/80 transition hover:border-white/50 hover:text-white disabled:cursor-not-allowed disabled:opacity-35 lg:w-auto">{t("shop.reset")}</button>
+          <div className="col-span-2 flex items-end lg:col-span-1">
+            <button type="button" onClick={clearFilters} disabled={!filtersActive} className="w-full border border-white/20 px-5 py-3 text-xs font-black uppercase tracking-widest text-white/80 transition hover:border-white/50 hover:text-white disabled:cursor-not-allowed disabled:opacity-35 lg:w-auto">{t("shop.reset")}</button>
           </div>
         </div>
-        {!loading && <p className="mt-3 text-xs text-white/50" aria-live="polite">{filtered.length} {t(filtered.length === 1 ? "shop.countOne" : "shop.countMany")}{filtersActive ? t("shop.countOf", { total: products.length }) : ""}</p>}
+        {!loading && <p className="mt-3 text-xs text-white/55" aria-live="polite">{filtered.length} {t(filtered.length === 1 ? "shop.countOne" : "shop.countMany")}{filtersActive ? t("shop.countOf", { total: products.length }) : ""}</p>}
       </div>
 
       {loading ? <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">{[0, 1, 2, 3].map((i) => <Skeleton key={i} className="h-72" />)}</div> : filtered.length === 0 ? (
@@ -300,7 +304,7 @@ export function StoreView() {
             const items = filtered.filter((p) => p.category === group.id);
             if (!items.length) return null;
             return (
-              <section key={group.id}>
+              <section key={group.id} className="scroll-mt-32">
                 <div className="mb-7 flex flex-wrap items-end justify-between gap-3 border-b border-white/15 pb-4">
                   <div><p className="text-xs font-black tracking-[.24em] text-amber-300">{t(`shop.group.${group.id}.title`)}</p><p className="mt-1 text-sm text-dim">{t(`shop.group.${group.id}.subtitle`)}</p></div>
                   <span className="tech text-sm text-white/40">{items.length}</span>
