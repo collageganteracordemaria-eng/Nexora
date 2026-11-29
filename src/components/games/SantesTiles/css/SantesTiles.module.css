@@ -450,3 +450,37 @@
   .songCard { min-height: 248px; }
   .songCardInfo { padding: 16px 14px 18px; }
 }
+
+/* ================================================================
+   MOBILE GAMEPLAY · evitar selección, menú copiar/pegar y gestos
+   durante la partida. Se limita a la pantalla de juego para no
+   afectar a formularios, menús ni textos del resto de la web.
+   ================================================================ */
+.screenGame,
+.screenGame .gameUi,
+.screenGame .canvasArea,
+.screenGame .gameCanvas,
+.screenGame .feedbackHost,
+.screenGame .laneBar,
+.screenGame .laneTap,
+.screenGame .laneTap * {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.screenGame .canvasArea,
+.screenGame .gameCanvas,
+.screenGame .laneBar,
+.screenGame .laneTap {
+  touch-action: none;
+  overscroll-behavior: contain;
+}
+
+.screenGame .laneTap {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.screenGame .gameCanvas {
+  -webkit-user-drag: none;
+}
