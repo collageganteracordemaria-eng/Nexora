@@ -393,3 +393,60 @@
 .profileSongMeta span { color:rgba(255,255,255,.42); font-size:8px; letter-spacing:1px; }
 .profileSongMeta strong { color:#f0d484; font-size:11px; white-space:nowrap; }
 @media (max-width:520px) { .profileSongsGrid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; } .profileSongCover { min-height:118px; padding:9px; } .profileSongMeta { align-items:flex-start; flex-direction:column; gap:3px; } }
+
+/* ================================================================
+   MOBILE POLISH · tarjetas de canciones
+   Más separación real entre tarjetas y espacio para que la información
+   no quede apretada ni recortada en pantallas estrechas.
+   ================================================================ */
+@media (max-width: 767px) {
+  .songsGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+    row-gap: 22px;
+    padding: 18px 16px 30px;
+  }
+
+  .songCard {
+    aspect-ratio: auto;
+    min-height: 238px;
+    border-radius: 14px;
+  }
+
+  .songCardInfo {
+    gap: 6px;
+    padding: 16px 16px 17px;
+  }
+
+  .songCardTitle {
+    font-size: 16px;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+
+  .songCardMeta {
+    font-size: 9px;
+    line-height: 1.45;
+    letter-spacing: .8px;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .songCardDifficulty { line-height: 1.35; }
+  .songCardCategory {
+    max-width: 100%;
+    white-space: normal;
+    line-height: 1.35;
+    margin-top: 5px;
+    padding: 4px 10px;
+  }
+
+  .songStars { top: 11px; right: 11px; padding: 5px 9px; }
+  .badgeEx { top: 11px; left: 11px; }
+}
+
+@media (max-width: 380px) {
+  .songsGrid { gap: 24px; row-gap: 24px; padding-inline: 13px; }
+  .songCard { min-height: 248px; }
+  .songCardInfo { padding: 16px 14px 18px; }
+}
