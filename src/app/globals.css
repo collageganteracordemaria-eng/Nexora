@@ -482,3 +482,181 @@ html[data-nexora-cosmetic="santes-gold"] .card { border-color: rgba(245,190,75,.
 html[data-nexora-cosmetic="star-trail"] a:hover,
 html[data-nexora-cosmetic="star-trail"] button:hover { filter: drop-shadow(0 0 8px rgba(255,220,120,.55)); }
 html[data-nexora-cosmetic="night-theme"] body { background-color: #080914; }
+
+/* =====================================================================
+   NEXORA RESPONSIVE EXPERIENCE · mobile-first refinements
+   Archivo único: globals.css. No altera componentes ni comportamiento.
+   ===================================================================== */
+:root {
+  --page-gutter: clamp(16px, 4vw, 64px);
+  --content-width: 1440px;
+  --mobile-radius: 12px;
+}
+
+html { scroll-padding-top: 84px; }
+body { min-width: 320px; text-rendering: optimizeLegibility; }
+main { width: 100%; min-width: 0; overflow: clip; }
+main > * { min-width: 0; }
+
+/* Medios y contenido largo: evita que una sola pieza rompa el viewport. */
+img, video, canvas, iframe, svg { max-width: 100%; }
+pre, code { max-width: 100%; overflow-x: auto; }
+pre { white-space: pre; }
+:is(p, li, a, button, label, small, strong, span) { overflow-wrap: anywhere; }
+input, select, textarea, button { max-width: 100%; }
+textarea { resize: vertical; }
+
+/* Consistencia de superficies y microinteracciones. */
+.panel, .card, .card-glow, .glow-card { min-width: 0; }
+.panel, .card, .card-glow { overflow-wrap: anywhere; }
+.glow-card { transition: transform .22s var(--ease-out), border-color .22s, background .22s; }
+.btn, button, a { -webkit-tap-highlight-color: transparent; }
+.btn { min-height: 44px; }
+.field { min-height: 46px; }
+:where(button, a, input, select, textarea) { scroll-margin-block: 90px; }
+
+/* Contenido editorial y secciones: ancho legible en escritorio. */
+main section { min-width: 0; }
+main section > :where(.mx-auto, .container) { width: min(100% - (var(--page-gutter) * 2), var(--content-width)); }
+main :where(.max-w-7xl, .max-w-6xl, .max-w-5xl, .max-w-4xl, .max-w-3xl) { margin-inline: auto; }
+main :where(.grid) { min-width: 0; }
+main :where(.grid > *, .flex > *) { min-width: 0; }
+
+/* Tablet y portátiles compactos. */
+@media (max-width: 1279px) {
+  :root { --page-gutter: clamp(20px, 3.2vw, 40px); }
+  main :where(.max-w-7xl, .max-w-6xl, .max-w-5xl) { max-width: calc(100% - 2 * var(--page-gutter)); }
+  .ticker-word { font-size: clamp(2.4rem, 7vw, 5rem); }
+}
+
+@media (max-width: 1023px) {
+  :root { --page-gutter: 24px; }
+  main { overflow-x: clip; }
+  main :where(.grid-cols-4) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  main :where(.grid-cols-3) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  main :where(.gap-10, .gap-12) { gap: 2rem; }
+  .splash-center { gap: 3rem; }
+}
+
+/* MÓVIL GRANDE / TABLET VERTICAL */
+@media (max-width: 767px) {
+  :root { --page-gutter: 18px; }
+  html { scroll-padding-top: 76px; }
+  body { font-size: 15px; line-height: 1.58; }
+  main { padding-bottom: env(safe-area-inset-bottom); }
+  main :where(.mx-auto.max-w-\[1800px\], .max-w-7xl, .max-w-6xl, .max-w-5xl, .max-w-4xl, .max-w-3xl) {
+    width: calc(100% - 2 * var(--page-gutter));
+    max-width: 100%;
+  }
+  main :where(.px-5, .px-6, .px-8, .px-10, .px-12) { padding-inline: var(--page-gutter); }
+  main :where(.py-20, .py-24, .py-28, .py-32) { padding-block: 3.75rem; }
+  main :where(.pt-24, .pt-28, .pt-32) { padding-top: 3.5rem; }
+  main :where(.pb-24, .pb-28, .pb-32) { padding-bottom: 3.5rem; }
+  main :where(.mb-16, .mb-20, .mb-24) { margin-bottom: 2.5rem; }
+  main :where(.gap-10, .gap-12) { gap: 1.5rem; }
+  main :where(.gap-8) { gap: 1.25rem; }
+
+  /* Titulares más expresivos, pero sin cortar palabras. */
+  h1 { font-size: clamp(2.45rem, 11vw, 4.7rem); line-height: .91; letter-spacing: -.025em; }
+  h2 { font-size: clamp(1.9rem, 8vw, 3.2rem); line-height: .98; }
+  h3 { font-size: clamp(1.35rem, 5.5vw, 2rem); line-height: 1.05; }
+  .display { overflow-wrap: normal; }
+  .kicker, .eyebrow { font-size: .64rem; letter-spacing: .16em; gap: .55rem; }
+  .kicker::before, .eyebrow::before { width: 22px; }
+  .label { font-size: .64rem; letter-spacing: .14em; }
+  .ticker-word { font-size: clamp(2.2rem, 12vw, 4rem); padding-inline: .75rem; }
+
+  /* Navegación móvil: barra compacta y menú respirable. */
+  header.sticky { padding-top: env(safe-area-inset-top); }
+  header.sticky > div:first-of-type { height: 64px; gap: 12px; padding-inline: var(--page-gutter); }
+  header.sticky a[aria-label*="NEXORA"] { gap: 8px; }
+  header.sticky a[aria-label*="NEXORA"] svg { width: 36px; height: 36px; }
+  header.sticky button[aria-label="Obrir menú"],
+  header.sticky button[aria-label="Tancar menú"] { width: 44px; height: 44px; border-radius: 10px; }
+  header.sticky > div.border-t { padding: 14px var(--page-gutter) calc(20px + env(safe-area-inset-bottom)); max-height: calc(100dvh - 64px); overflow-y: auto; }
+  header.sticky nav[aria-label="Menú mòbil"] { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
+  header.sticky nav[aria-label="Menú mòbil"] a { display: flex; align-items: center; min-height: 48px; padding: 11px 13px; font-size: 1.05rem; line-height: 1.1; }
+  header.sticky nav[aria-label="Menú mòbil"] a:first-child { grid-column: 1 / -1; }
+  header.sticky .border-t .mt-5 { gap: 10px; }
+
+  /* Rejillas de todas las páginas: tarjetas consistentes. */
+  main :where(.grid-cols-4, .grid-cols-3) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  main :where(.grid-cols-2) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  main :where(.grid) { column-gap: 12px; row-gap: 14px; }
+  main :where(.panel, .card, .card-glow, .glow-card) { border-radius: var(--mobile-radius); }
+  main :where(.p-8, .p-10, .p-12) { padding: 18px; }
+  main :where(.p-6) { padding: 16px; }
+  main :where(.rounded-2xl, .rounded-3xl) { border-radius: 12px !important; }
+  main :where(.h-80, .h-96, .h-72) { height: auto; min-height: 220px; }
+  main :where(.aspect-\[16\/12\], .aspect-\[5\/4\]) { height: auto; }
+
+  /* Acciones y controles táctiles. */
+  .btn { min-height: 46px; padding: .82rem 1.1rem; font-size: 1rem; letter-spacing: .07em; white-space: normal; text-align: center; }
+  .btn-sm { min-height: 40px; padding: .65rem .85rem; font-size: .88rem; }
+  .link-arrow { font-size: 1.05rem; }
+  .field { min-height: 48px; padding: .82rem .9rem; font-size: 16px; }
+  input, select, textarea { font-size: 16px; }
+  .tag { font-size: .61rem; letter-spacing: .1em; }
+  .hscroll { gap: 12px; margin-inline: calc(var(--page-gutter) * -1); padding: 0 var(--page-gutter) 12px; scroll-padding-inline: var(--page-gutter); }
+  .hscroll > * { scroll-snap-align: start; }
+
+  /* Autenticación, formularios, perfil y paneles. */
+  main form { min-width: 0; }
+  main form :where(.grid-cols-2, .grid-cols-3) { grid-template-columns: minmax(0, 1fr); }
+  main form :where(button[type="submit"], .btn-block) { width: 100%; }
+  main :where(table) { display: block; max-width: 100%; overflow-x: auto; white-space: nowrap; -webkit-overflow-scrolling: touch; }
+  main :where(.overflow-x-auto) { -webkit-overflow-scrolling: touch; }
+
+  /* Pantallas de juegos: conserva la zona jugable y reduce decoración. */
+  .splash { padding: max(14px, env(safe-area-inset-top)) 14px max(16px, env(safe-area-inset-bottom)); }
+  .splash-meta { padding-inline: 8px; font-size: .57rem; letter-spacing: .12em; }
+  .splash-center { gap: 2rem; }
+  .splash-bottom { padding-inline: 8px; gap: 12px; }
+  .splash-log { font-size: .58rem; letter-spacing: .07em; }
+  .splash-count { font-size: clamp(2.8rem, 15vw, 5rem); }
+  .splash-bar { margin-inline: 8px; }
+  .bw { font-size: clamp(3.2rem, 17vw, 7rem); }
+  .fallers { opacity: .35; }
+  .hud::before, .hud::after { width: 14px; height: 14px; }
+  .panel::before, .panel::after { width: 9px; height: 9px; }
+
+  /* Pie de página: columnas naturales y lectura cómoda. */
+  footer :where(.grid-cols-4, .grid-cols-3) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  footer :where(.gap-10, .gap-12) { gap: 1.5rem; }
+}
+
+/* MÓVIL PEQUEÑO: 320–420 px */
+@media (max-width: 420px) {
+  :root { --page-gutter: 14px; }
+  body { font-size: 14px; }
+  h1 { font-size: clamp(2.2rem, 12vw, 3.25rem); }
+  h2 { font-size: clamp(1.75rem, 9vw, 2.5rem); }
+  main :where(.grid-cols-4, .grid-cols-3) { grid-template-columns: minmax(0, 1fr); }
+  main :where(.grid-cols-2) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  main :where(.p-8, .p-10, .p-12) { padding: 15px; }
+  .btn { padding-inline: .85rem; font-size: .92rem; }
+  .ticker-word { font-size: 2.15rem; }
+  header.sticky nav[aria-label="Menú mòbil"] a { font-size: .96rem; padding: 10px; }
+  .splash-meta { font-size: .5rem; }
+  .splash-log { display: none; }
+  .splash-bottom { justify-content: flex-end; }
+}
+
+/* Escritorio amplio: ritmo visual, límites de lectura y hover solo preciso. */
+@media (min-width: 1280px) {
+  :root { --page-gutter: clamp(40px, 5vw, 88px); }
+  main section { scroll-margin-top: 90px; }
+  main :where(.max-w-7xl, .max-w-6xl) { max-width: min(100% - 2 * var(--page-gutter), var(--content-width)); }
+  .panel, .card, .card-glow { transition: border-color .22s ease, transform .22s var(--ease-out), background .22s ease; }
+  .glow-card:hover { transform: translateY(-4px); }
+}
+
+@media (hover: none) {
+  .glow-card:hover, .hud:hover::before, .hud:hover::after { transform: none; }
+  .btn:hover { transform: none; }
+  .marquee:hover .marquee-track { animation-play-state: running; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
