@@ -36,27 +36,28 @@ const body = localFont({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://nexora.example.com"),
+  metadataBase: new URL("https://nexoraplatform-alpha.vercel.app"),
   title: {
-    default: "NEXORA — Plataforma de videojocs",
+    default: "NEXORA | Jocs en línia gratuïts de Mataró",
     template: "%s · NEXORA",
   },
   description:
-    "NEXORA és la plataforma de videojocs de Mataró: Santes Tiles, Gegants Runner i més. Juga gratis, guarda els teus rècords i puja al rànquing.",
-  keywords: ["juegos online", "arcade", "Santes Tiles", "Gegants Runner", "Mataró", "nexora"],
+    "Descobreix NEXORA, una plataforma de videojocs en línia de Mataró: Santes Tiles, jocs d'arcade i reptes gratuïts per jugar des del navegador.",
+  keywords: ["Nexora", "juegos online gratis", "jocs en línia gratuïts", "videojocs arcade", "Santes Tiles", "Mataró"],
   authors: [{ name: "Nexora" }],
   creator: "Nexora",
   openGraph: {
-    title: "NEXORA — Plataforma de videojocs",
-    description: "Jocs fets a Mataró: ritme, gegants i molta festa. Gratis, sense instal·lar res.",
+    title: "NEXORA | Jocs en línia gratuïts de Mataró",
+    description: "Juga gratis des del navegador a Santes Tiles i descobreix els videojocs de NEXORA, creats a Mataró.",
     type: "website",
     locale: "es_ES",
     siteName: "NEXORA",
+    url: "/",
   },
   twitter: {
     card: "summary_large_image",
-    title: "NEXORA — Plataforma de videojocs",
-    description: "Jocs fets a Mataró: ritme, gegants i molta festa.",
+    title: "NEXORA | Jocs en línia gratuïts de Mataró",
+    description: "Juga gratis des del navegador a Santes Tiles i descobreix els videojocs de NEXORA, creats a Mataró.",
   },
   robots: { index: true, follow: true },
 };
