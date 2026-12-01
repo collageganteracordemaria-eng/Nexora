@@ -1,6 +1,7 @@
 import { Legal } from "@/components/ui/Legal";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata = { title: "Termes d'ús" };
+export const metadata = createPageMetadata({ title: "Termes d'ús", description: "Condicions d'ús de NEXORA, els seus videojocs, comptes, contingut i funcions de la plataforma.", pathname: "/terms" });
 
 export default function TermsPage() {
   return (

@@ -1,6 +1,7 @@
 import { Legal } from "@/components/ui/Legal";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata = { title: "Privacitat" };
+export const metadata = createPageMetadata({ title: "Política de privacitat", description: "Consulta com NEXORA tracta les dades del compte, el progrés dels jocs, les compres i els missatges.", pathname: "/privacy" });
 
 export default function PrivacyPage() {
   return (

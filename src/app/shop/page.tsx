@@ -1,8 +1,8 @@
 import { RequireAuth } from "@/components/shared/RequireAuth";
-import type { Metadata } from "next";
 import { StoreView } from "@/views/shop/StoreView";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Botiga", description: "Marcs de perfil, efectes i temes de NEXORA." };
+export const metadata = createPageMetadata({ title: "Botiga de NEXORA", description: "Descobreix els elements cosmètics i les opcions de personalització de NEXORA.", pathname: "/shop", index: false });
 
 export default function ShopPage() {
   return <RequireAuth what="la botiga"><StoreView /></RequireAuth>;

@@ -1,4 +1,8 @@
 import Link from "next/link";
+import { createPageMetadata } from "@/lib/seo";
+
+export const metadata = createPageMetadata({ title: "La teva biblioteca", description: "Accés ràpid als jocs explorats i a les partides recents de NEXORA.", pathname: "/library", index: false });
+
 export default function Page() {
  return <main className="mx-auto min-h-[75vh] max-w-[1800px] px-6 py-16 md:px-12 lg:py-24">
   <p className="mb-4 text-xs font-bold uppercase tracking-[.22em] text-[#b8f34a]">NEXORA / LIBRARY</p>

@@ -224,6 +224,28 @@ function Catalog() {
   );
 }
 
+function NexoraAbout() {
+  const { t } = useLanguage();
+  return (
+    <section className="border-b border-line-2" aria-labelledby="nexora-about-title">
+      <div className="mx-auto max-w-[1500px] px-5 py-20 sm:px-10 lg:py-28 xl:px-16">
+        <p className="kicker mb-5">{t("home.manifest.kicker")}</p>
+        <h2 id="nexora-about-title" className="display max-w-5xl text-[clamp(2.6rem,6vw,5.5rem)] leading-[0.98]">
+          {t("home.seo.title")}
+        </h2>
+        <div className="mt-8 grid gap-6 text-lg leading-relaxed text-dim md:grid-cols-2">
+          <p>{t("home.seo.text")}</p>
+          <p>{t("home.seo.santes")}</p>
+        </div>
+        <div className="mt-8 flex flex-wrap gap-4">
+          <Link href={ROUTES.games} className="btn btn-primary">{t("home.s02.cta")}</Link>
+          <Link href="/about" className="btn">{t("home.seo.about")}</Link>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /* ------------------------------------------------------------ PROVA-HO */
 function TryIt() {
   const { t } = useLanguage();
@@ -492,6 +514,7 @@ export function HomeView() {
       <Manifest />
       <TopGames />
       <Catalog />
+      <NexoraAbout />
       <SongsSlider />
       <TryIt />
       <AuthOnly><MissionsTeaser /></AuthOnly>

@@ -1,6 +1,7 @@
 import Link from "next/link";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata = { title: "Nexora Studio", description: "L'estudi creatiu darrere de NEXORA." };
+export const metadata = createPageMetadata({ title: "NEXORA Studio", description: "L'estudi independent de NEXORA: disseny i desenvolupament de videojocs des de Mataró.", pathname: "/studio" });
 
 const PRINCIPLES = [
   { n: "01", t: "Disseny amb identitat", d: "Cada joc té el seu univers, les seves mecàniques i el seu llenguatge visual. Res de plantilles.", c: "text-neon-violet hover:border-neon-violet/60" },

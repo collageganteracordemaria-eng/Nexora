@@ -1,11 +1,7 @@
-import type { Metadata } from "next";
 import { GamesView } from "@/views/games/GamesView";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Juegos",
-  description:
-    "Explora el catálogo completo de juegos disponibles a NEXORA: puzzles, arcade, acción y mucho más.",
-};
+export const metadata = createPageMetadata({ title: "Jocs gratuïts en línia", description: "Explora el catàleg de NEXORA: Santes Tiles i nous videojocs d'arcade inspirats en Mataró.", pathname: "/games" });
 
 export default function GamesPage() {
   return <GamesView />;

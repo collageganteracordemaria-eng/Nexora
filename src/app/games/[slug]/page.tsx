@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { GAMES, getGameBySlug } from "@/data/games";
 import { GameView } from "@/views/game/GameView";
+import { createPageMetadata } from "@/lib/seo";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -15,17 +16,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const game = getGameBySlug(slug);
 
   if (!game) {
-    return { title: "Juego no encontrado" };
+    return { title: "Joc no trobat", robots: { index: false, follow: true } };
   }
 
-  return {
+  return createPageMetadata({
     title: game.title,
     description: game.description,
-    openGraph: {
-      title: `${game.title} · NEXORA`,
-      description: game.description,
-    },
-  };
+    pathname: `/games/${slug}`,
+    index: !game.comingSoon && game.slug !== "coming-soon",
+  });
 }
 
 export default async function GameDetailPage({ params }: PageProps) {

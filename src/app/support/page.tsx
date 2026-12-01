@@ -1,9 +1,9 @@
 import Link from "next/link";
-import type { Metadata } from "next";
 import { PageHero } from "@/components/ui/PageHero";
 import { ROUTES } from "@/lib/routes";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Ajuda", description: "Preguntes freqüents i ajuda de NEXORA." };
+export const metadata = createPageMetadata({ title: "Ajuda i preguntes freqüents", description: "Troba respostes sobre com jugar a NEXORA, els comptes, els rècords, les missions i l'assistència.", pathname: "/support" });
 
 const FAQ = [
   ["Com recupero la meva contrasenya?", "A la pàgina d'entrada, prem «Has oblidat la contrasenya?». T'enviarem un enllaç per correu que caduca en 1 hora."],

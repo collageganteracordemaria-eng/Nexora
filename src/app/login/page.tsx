@@ -1,10 +1,7 @@
-import type { Metadata } from "next";
 import { LoginView } from "@/views/auth/LoginView";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Iniciar sesión",
-  description: "Accede a tu cuenta de NEXORA para seguir jugando y guardar tu progreso.",
-};
+export const metadata = createPageMetadata({ title: "Iniciar sessió", description: "Accedeix al teu compte de NEXORA per jugar i desar el teu progrés.", pathname: "/login", index: false });
 
 export default function LoginPage() {
   return <LoginView />;

@@ -1,10 +1,7 @@
-import type { Metadata } from "next";
 import { TeamView } from "@/views/team/TeamView";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Equip i crèdits",
-  description: "Qui ha dissenyat i desenvolupat NEXORA: l'equip, els projectes i què hi ha dins de la plataforma.",
-};
+export const metadata = createPageMetadata({ title: "Equip i desenvolupament de NEXORA", description: "Coneix Aniol, el desenvolupador de NEXORA, i descobreix els projectes i les eines que fan possible la plataforma.", pathname: "/team" });
 
 export default function TeamPage() {
   return <TeamView />;

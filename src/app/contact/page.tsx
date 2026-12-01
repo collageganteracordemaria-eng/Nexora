@@ -1,7 +1,7 @@
-import type { Metadata } from "next";
 import { ContactView } from "@/views/contact/ContactView";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = { title: "Contacte", description: "Escriu a l'equip de NEXORA: suport, compres, errors i idees." };
+export const metadata = createPageMetadata({ title: "Contacte", description: "Contacta amb l'equip de NEXORA per a ajuda, incidències, idees o preguntes sobre els videojocs.", pathname: "/contact" });
 
 export default function ContactPage() {
   return <ContactView />;

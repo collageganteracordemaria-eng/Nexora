@@ -1,10 +1,7 @@
-import type { Metadata } from "next";
 import { RegisterView } from "@/views/auth/RegisterView";
+import { createPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Crear cuenta",
-  description: "Regístrate gratis a NEXORA y empieza a jugar en segundos.",
-};
+export const metadata = createPageMetadata({ title: "Crear un compte", description: "Crea el teu compte gratuït de NEXORA per desar rècords, missions i progrés.", pathname: "/register", index: false });
 
 export default function RegisterPage() {
   return <RegisterView />;
