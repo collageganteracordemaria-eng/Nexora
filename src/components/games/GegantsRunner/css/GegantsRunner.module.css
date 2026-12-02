@@ -4,7 +4,7 @@
   height: 100%;
   min-height: 520px;
   overflow: hidden;
-  background: linear-gradient(135deg, #1a0a2e, #0d1a0a);
+  background: radial-gradient(ellipse at 50% 12%, rgba(233, 147, 90, 0.34), transparent 43%), linear-gradient(145deg, #151926 0%, #352336 55%, #17271f 100%);
   color: #fff;
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
   user-select: none;
@@ -264,6 +264,13 @@
 
 .hudScore {
   font-size: 1.5rem;
+}
+
+.hudPower {
+  margin-top: 4px;
+  color: #8fe8ef;
+  font-size: 0.78rem;
+  font-weight: 800;
 }
 
 .hearts {

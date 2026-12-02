@@ -134,7 +134,7 @@ export default function GameScreen({ gigant, recorregut, onGameOver, onExit }: P
 
   return (
     <div className={s.canvasWrap} onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
-      <canvas ref={canvasRef} className={s.canvas} />
+      <canvas ref={canvasRef} className={s.canvas} aria-label="Gegants Runner, joc 3D" />
 
       <div className={s.hud}>
         <div className={s.hudBox}>
@@ -147,7 +147,8 @@ export default function GameScreen({ gigant, recorregut, onGameOver, onExit }: P
           <div className={s.hearts} aria-label={`${hud.vides} vides`}>
             {Array.from({ length: hud.videsMax }, (_, i) => (i < hud.vides ? "❤️" : "🖤")).join("")}
           </div>
-          <div className={s.hudSmall}>Caramels: {hud.monedes}</div>
+          <div className={s.hudSmall}>🪙 Monedes: {hud.monedes}</div>
+          {hud.poders && <div className={s.hudPower}>{hud.poders}</div>}
         </div>
         <button className={s.pauseBtn} onClick={alternarPausa} aria-label="Pausa">
           ❚❚

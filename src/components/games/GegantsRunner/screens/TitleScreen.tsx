@@ -12,8 +12,9 @@ export default function TitleScreen({ onPlay, onExit }: Props) {
     <div className={s.screen}>
       <h1 className={s.title}>Gegants Runner</h1>
       <p className={s.subtitle}>
-        Corre pels carrers de Mataró, esquiva les carrosses i recull tots els caramels que puguis.
+        La Riera de Mataró és teva. Esquiva les carrosses, salta les tanques i recull monedes, gralles i tabals.
       </p>
+      <p className={s.hint}>Una cursa 3D per les Santes · Tria el teu gegant i surt a córrer</p>
       <div className={s.btnRow}>
         <button className={s.btn} onClick={onPlay} autoFocus>
           Jugar

@@ -38,19 +38,19 @@ const body = localFont({
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  applicationName: SITE_NAME,
+  applicationName: "NEXORA Platform",
   title: {
-    default: "NEXORA | Videojocs gratuïts en línia de Mataró",
-    template: "%s | NEXORA",
+    default: "NEXORA Platform | Jocs gratuïts en línia de Mataró",
+    template: "%s | NEXORA Platform",
   },
   description:
-    "NEXORA és una plataforma de videojocs gratuïts en línia creada a Mataró. Juga a Santes Tiles des del navegador i descobreix jocs inspirats en la cultura popular catalana.",
-  keywords: ["NEXORA", "videojocs gratuïts", "jocs en línia", "jocs de navegador", "videojocs de Mataró", "Santes Tiles", "Les Santes"],
+    "NEXORA Platform és una plataforma de videojocs gratuïts en línia creada a Mataró. Juga des del navegador i descobreix jocs inspirats en la cultura popular catalana.",
+  keywords: ["NEXORA", "Nexora Platform", "videojocs gratuïts", "jocs en línia", "jocs de navegador", "videojocs de Mataró", "Santes Tiles", "Les Santes"],
   authors: [{ name: "Nexora" }],
   creator: "Nexora",
   openGraph: {
-    title: "NEXORA | Videojocs gratuïts en línia de Mataró",
-    description: "Juga a Santes Tiles des del navegador i descobreix els jocs gratuïts de NEXORA, creats a Mataró.",
+    title: "NEXORA Platform | Jocs gratuïts en línia de Mataró",
+    description: "Descobreix NEXORA Platform: jocs gratuïts per jugar des del navegador, creats a Mataró i inspirats en la cultura catalana.",
     type: "website",
     locale: "ca_ES",
     siteName: SITE_NAME,
@@ -59,8 +59,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "NEXORA | Videojocs gratuïts en línia de Mataró",
-    description: "Juga a Santes Tiles des del navegador i descobreix els jocs gratuïts de NEXORA, creats a Mataró.",
+    title: "NEXORA Platform | Jocs gratuïts en línia de Mataró",
+    description: "Descobreix NEXORA Platform: jocs gratuïts per jugar des del navegador, creats a Mataró i inspirats en la cultura catalana.",
     images: ["/opengraph-image"],
   },
   robots: {
@@ -92,6 +92,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
                   "@id": `${SITE_URL}/#website`,
                   url: SITE_URL,
                   name: SITE_NAME,
+                  alternateName: ["Nexora Platform", "Nexora"],
                   description: "Plataforma de videojocs gratuïts en línia creada a Mataró.",
                   inLanguage: "ca-ES",
                   publisher: { "@id": `${SITE_URL}/#organization` },
@@ -100,6 +101,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
                   "@type": "Organization",
                   "@id": `${SITE_URL}/#organization`,
                   name: SITE_NAME,
+                  alternateName: ["Nexora Platform", "Nexora"],
                   url: SITE_URL,
                   description: "Projecte independent de videojocs creats a Mataró.",
                   logo: `${SITE_URL}/nexora-logo.svg`,
