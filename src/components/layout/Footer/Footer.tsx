@@ -91,7 +91,41 @@ export function Footer() {
             <p className="mt-5 max-w-sm text-dim">
               {t("footer.about")}
             </p>
-            <div className="mt-6"><StatusPill /></div>
+            <div className="mt-6">
+            <StatusPill />
+          </div>
+
+          {/* Redes sociales */}
+          <div className="mt-6 flex items-center gap-3">
+            <a
+              href="https://www.instagram.com/nexora._platform/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Síguenos en Instagram"
+              title="Instagram de NEXORA"
+              className="group inline-flex h-11 w-11 items-center justify-center
+                border border-line-2 bg-panel text-fg/70
+                transition-all duration-300
+                hover:-translate-y-1 hover:border-neon-violet
+                hover:text-neon-violet hover:shadow-hard"
+            >
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="h-5 w-5 transition-transform duration-300 group-hover:scale-110"
+                aria-hidden="true"
+              >
+                <rect x="3" y="3" width="18" height="18" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none" />
+              </svg>
+            </a>
+          </div>
           </div>
           <Col n="01" title={t("footer.col.platform")} items={PLATFORM} />
           <Col n="02" title={t("footer.col.games")} items={games} />
