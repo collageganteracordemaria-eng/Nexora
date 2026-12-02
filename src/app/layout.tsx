@@ -65,15 +65,16 @@ export const metadata: Metadata = {
   creator: "NEXORA",
   publisher: "NEXORA",
 
-  // Iconos de la marca para Google y dispositivos
+  // Iconos de la marca para Google y dispositivos.
+  // Google pide un favicon cuadrado, múltiplo de 48px, y rastreable.
   icons: {
     icon: [
-      {
-        url: "/icon.png",
-        type: "image/png",
-        sizes: "512x512",
-      },
+      { url: "/favicon.ico", sizes: "any" },
+      { url: "/icon-48.png", type: "image/png", sizes: "48x48" },
+      { url: "/icon-96.png", type: "image/png", sizes: "96x96" },
+      { url: "/icon-192.png", type: "image/png", sizes: "192x192" },
     ],
+    shortcut: "/favicon.ico",
     apple: "/apple-icon.png",
   },
 
@@ -151,8 +152,13 @@ const structuredData = {
         "Projecte independent de videojocs creats a Mataró.",
       logo: {
         "@type": "ImageObject",
-        url: `${SITE_URL}/nexora-logo.svg`,
+        url: `${SITE_URL}/icon.png`,
+        width: 512,
+        height: 512,
       },
+      image: `${SITE_URL}/icon.png`,
+      // Añade aquí tus perfiles oficiales (Instagram, etc.) para reforzar la marca:
+      // sameAs: ["https://www.instagram.com/TU_USUARIO"],
       foundingLocation: {
         "@type": "Place",
         name: "Mataró, Catalunya, Espanya",
