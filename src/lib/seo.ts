@@ -2,8 +2,8 @@
 import type { Metadata } from "next";
 
 export const SITE_URL = "https://nexoraplatform-alpha.vercel.app";
-export const SITE_NAME = "NEXORA";
-export const SITE_ALTERNATE_NAME = "NEXORA Platform";
+export const SITE_NAME = "NEXORA Platform";
+export const SITE_ALTERNATE_NAME = "NEXORA";
 
 export const SOCIAL_IMAGE = "/opengraph-image";
 
@@ -24,7 +24,7 @@ export function createPageMetadata({
 }: PageMetadataInput): Metadata {
   const displayTitle = absoluteTitle
     ? title
-    : `${title} | ${SITE_ALTERNATE_NAME}`;
+    : `${title} | ${SITE_NAME}`;
 
   return {
     title: absoluteTitle ? { absolute: title } : title,

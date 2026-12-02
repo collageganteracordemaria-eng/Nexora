@@ -134,8 +134,8 @@ const structuredData = {
       "@type": "WebSite",
       "@id": `${SITE_URL}/#website`,
       url: SITE_URL,
-      name: "NEXORA",
-      alternateName: "NEXORA Platform",
+      name: "NEXORA Platform",
+      alternateName: "NEXORA",
       description,
       inLanguage: "ca-ES",
       publisher: {
