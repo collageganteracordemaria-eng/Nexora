@@ -41,7 +41,7 @@ export async function POST(request: Request) {
       body: JSON.stringify({
         host: HOST,
         key: API_KEY,
-        keyLocation: `https://${HOST}/${API_KEY}.txt`,
+        keyLocation: `https://${HOST}/IndexNow.txt`,
         urlList: urls,
       }),
     });
