@@ -2,7 +2,7 @@
 import { NextResponse } from "next/server";
 
 const API_KEY = "40a6082d045f425291541ebdb93975a1";
-const HOST = "https://nexoraplatform-alpha.vercel.app/";
+const HOST = "nexoraplatform-alpha.vercel.app";
 
 export async function POST(request: Request) {
   try {
@@ -12,11 +12,20 @@ export async function POST(request: Request) {
       !Array.isArray(urls) ||
       urls.length === 0 ||
       urls.length > 10000 ||
-      !urls.every(
-        (url) =>
-          typeof url === "string" &&
-          url.startsWith(`https://${HOST}/`)
-      )
+      !urls.every((url) => {
+        if (typeof url !== "string") return false;
+
+        try {
+          const parsed = new URL(url);
+
+          return (
+            parsed.protocol === "https:" &&
+            parsed.hostname === HOST
+          );
+        } catch {
+          return false;
+        }
+      })
     ) {
       return NextResponse.json(
         { error: "Lista de URLs no válida" },
