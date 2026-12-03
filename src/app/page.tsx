@@ -1,9 +1,11 @@
+
 import { HomeView } from "@/views/home/HomeView";
 import { createPageMetadata } from "@/lib/seo";
 
 export const metadata = createPageMetadata({
-  title: "NEXORA Platform | Jocs gratuïts en línia de Mataró",
-  description: "NEXORA Platform és una plataforma independent de videojocs gratuïts creada a Mataró. Juga a Santes Tiles i descobreix jocs catalans des del navegador.",
+  title: "NEXORA Platform | Videojocs gratuïts en línia",
+  description:
+    "Descobreix NEXORA Platform, una plataforma independent de videojocs gratuïts creada a Mataró. Juga des del navegador, descobreix jocs originals i viu l'experiència NEXORA.",
   pathname: "/",
   absoluteTitle: true,
 });

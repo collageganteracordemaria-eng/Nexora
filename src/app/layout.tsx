@@ -6,9 +6,8 @@ import { AuthProvider } from "@/context/AuthContext";
 import { LanguageProvider } from "@/context/LanguageContext";
 import { MainLayout } from "@/components/layout/Main/MainLayout";
 import { CosmeticBootstrap } from "@/components/layout/Main/CosmeticBootstrap";
-import { SITE_NAME, SITE_URL } from "@/lib/seo";
+import { SITE_NAME, SITE_URL, SITE_ALTERNATE_NAME } from "@/lib/seo";
 
-// Fuentes propias
 const display = localFont({
   src: [
     { path: "./fonts/rajdhani-600.woff2", weight: "600", style: "normal" },
@@ -35,38 +34,24 @@ const body = localFont({
 });
 
 const description =
-  "NEXORA és una plataforma de videojocs gratuïts en línia creada a Mataró. Juga des del navegador i descobreix jocs inspirats en la cultura popular catalana.";
+  "NEXORA Platform és una plataforma independent de videojocs gratuïts en línia creada a Mataró. Descobreix jocs originals, juga des del navegador i viu l'experiència NEXORA.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
 
-  applicationName: "NEXORA Platform",
+  applicationName: SITE_NAME,
 
   title: {
-    default: "NEXORA Platform | Jocs gratuïts en línia de Mataró",
+    default: "NEXORA Platform | Videojocs gratuïts en línia",
     template: "%s | NEXORA Platform",
   },
 
   description,
 
-  keywords: [
-    "NEXORA",
-    "NEXORA Platform",
-    "Nexora videojuegos",
-    "videojocs gratuïts",
-    "jocs en línia",
-    "jocs de navegador",
-    "videojocs de Mataró",
-    "Santes Tiles",
-    "Les Santes",
-  ],
+  authors: [{ name: "NEXORA Platform" }],
+  creator: "NEXORA Platform",
+  publisher: "NEXORA Platform",
 
-  authors: [{ name: "NEXORA" }],
-  creator: "NEXORA",
-  publisher: "NEXORA",
-
-  // Iconos de la marca para Google y dispositivos.
-  // Google pide un favicon cuadrado, múltiplo de 48px, y rastreable.
   icons: {
     icon: [
       { url: "/favicon.ico", sizes: "any" },
@@ -83,9 +68,8 @@ export const metadata: Metadata = {
   },
 
   openGraph: {
-    title: "NEXORA Platform | Jocs gratuïts en línia de Mataró",
-    description:
-      "Descobreix NEXORA Platform: jocs gratuïts per jugar des del navegador, creats a Mataró i inspirats en la cultura catalana.",
+    title: "NEXORA Platform | Videojocs gratuïts en línia",
+    description,
     type: "website",
     locale: "ca_ES",
     siteName: SITE_NAME,
@@ -95,14 +79,14 @@ export const metadata: Metadata = {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "NEXORA, videojocs gratuïts en línia creats a Mataró",
+        alt: "NEXORA Platform - Videojocs gratuïts en línia",
       },
     ],
   },
 
   twitter: {
     card: "summary_large_image",
-    title: "NEXORA Platform | Jocs gratuïts en línia de Mataró",
+    title: "NEXORA Platform | Videojocs gratuïts en línia",
     description,
     images: ["/opengraph-image"],
   },
@@ -133,9 +117,12 @@ const structuredData = {
     {
       "@type": "WebSite",
       "@id": `${SITE_URL}/#website`,
-      url: SITE_URL,
-      name: "NEXORA Platform",
-      alternateName: "NEXORA",
+      url: `${SITE_URL}/`,
+      name: SITE_NAME,
+      alternateName: [
+        SITE_ALTERNATE_NAME,
+        "Nexora",
+      ],
       description,
       inLanguage: "ca-ES",
       publisher: {
@@ -145,20 +132,18 @@ const structuredData = {
     {
       "@type": "Organization",
       "@id": `${SITE_URL}/#organization`,
-      name: "NEXORA",
-      alternateName: "NEXORA Platform",
-      url: SITE_URL,
+      name: SITE_NAME,
+      alternateName: "NEXORA",
+      url: `${SITE_URL}/`,
       description:
-        "Projecte independent de videojocs creats a Mataró.",
+        "Plataforma independent de videojocs gratuïts en línia creada a Mataró, Catalunya.",
       logo: {
         "@type": "ImageObject",
-        url: `${SITE_URL}/icon.png`,
-        width: 512,
-        height: 512,
+        url: `${SITE_URL}/icon-192.png`,
+        width: 192,
+        height: 192,
       },
-      image: `${SITE_URL}/icon.png`,
-      // Añade aquí tus perfiles oficiales (Instagram, etc.) para reforzar la marca:
-      // sameAs: ["https://www.instagram.com/TU_USUARIO"],
+      image: `${SITE_URL}/icon-192.png`,
       foundingLocation: {
         "@type": "Place",
         name: "Mataró, Catalunya, Espanya",

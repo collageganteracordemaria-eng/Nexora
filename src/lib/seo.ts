@@ -2,10 +2,13 @@
 import type { Metadata } from "next";
 
 export const SITE_URL = "https://nexoraplatform-alpha.vercel.app";
-export const SITE_NAME = "NEXORA Platform";
-export const SITE_ALTERNATE_NAME = "NEXORA";
+export const SITE_NAME = "NEXORA";
+export const SITE_ALTERNATE_NAME = "NEXORA Platform";
 
 export const SOCIAL_IMAGE = "/opengraph-image";
+
+const DEFAULT_DESCRIPTION =
+  "NEXORA Platform és una plataforma independent de videojocs gratuïts en línia creada a Mataró. Descobreix jocs originals i juga directament des del navegador.";
 
 type PageMetadataInput = {
   title: string;
@@ -22,12 +25,10 @@ export function createPageMetadata({
   absoluteTitle = false,
   index = true,
 }: PageMetadataInput): Metadata {
-  const displayTitle = absoluteTitle
-    ? title
-    : `${title} | ${SITE_NAME}`;
-
   return {
-    title: absoluteTitle ? { absolute: title } : title,
+    title: absoluteTitle
+      ? { absolute: title }
+      : title,
 
     description,
 
@@ -39,7 +40,9 @@ export function createPageMetadata({
       type: "website",
       locale: "ca_ES",
       siteName: SITE_NAME,
-      title: displayTitle,
+      title: absoluteTitle
+        ? title
+        : `${title} | NEXORA Platform`,
       description,
       url: pathname,
       images: [
@@ -47,14 +50,16 @@ export function createPageMetadata({
           url: SOCIAL_IMAGE,
           width: 1200,
           height: 630,
-          alt: "NEXORA, videojocs gratuïts en línia creats a Mataró",
+          alt: "NEXORA Platform, videojocs gratuïts en línia",
         },
       ],
     },
 
     twitter: {
       card: "summary_large_image",
-      title: displayTitle,
+      title: absoluteTitle
+        ? title
+        : `${title} | NEXORA Platform`,
       description,
       images: [SOCIAL_IMAGE],
     },
