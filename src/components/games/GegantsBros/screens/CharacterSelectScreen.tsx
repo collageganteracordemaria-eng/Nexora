@@ -10,7 +10,8 @@ import styles from "../css/GegantsBros.module.css";
 type CharacterId = "robafaves" | "geganta" | "manelo" | "toneta";
 
 // URL pública de los recursos del juego en producción.
-const ASSET_BASE = "https://nexoraplatform-alpha.vercel.app";
+// Rutas relativas: funcionan en local y en cualquier dominio de producción.
+const ASSET_BASE = "";
 
 type Product = {
   sku: string;
@@ -46,6 +47,7 @@ const CHARACTERS: Character[] = [
     history: "Cap de la Família Robafaves i figura històrica de Mataró.",
     ability: "Torbellí Gegant: crea un remolí que colpeja tots els enemics propers.",
     sprite: "p-idle",
+    image: `${ASSET_BASE}/games/gegants-bros/rovafabes.png`,
   },
   {
     id: "geganta",
@@ -63,6 +65,7 @@ const CHARACTERS: Character[] = [
     history: "La Toneta es va casar amb en Maneló l'any 1950. La figura està vinculada a Terrassa.",
     ability: "Pas de Gegant: una embranzida que travessa i colpeja els enemics.",
     sprite: "characters/manelo-idle",
+    image: `${ASSET_BASE}/games/gegants-bros/manelo.png`,
   },
   {
     id: "toneta",
@@ -71,6 +74,7 @@ const CHARACTERS: Character[] = [
     history: "Documentada com a filla dels gegants en la recuperació de 1853.",
     ability: "Giravolta de Flors: un gir que danya els enemics del voltant.",
     sprite: "characters/toneta-idle",
+    image: `${ASSET_BASE}/games/gegants-bros/toneta.png`,
   },
 ];
 
@@ -315,10 +319,29 @@ export function CharacterSelectScreen({
                       `${ASSET_BASE}/chars/${character.sprite}.webp`
                     }
                     alt={character.name}
+                    data-fallback-index={product?.imageUrl ? -1 : 0}
                     onError={(event) => {
-                      event.currentTarget.onerror = null;
-                      event.currentTarget.src =
-                        `${ASSET_BASE}/chars/p-idle.webp`;
+                      const img = event.currentTarget;
+                      const characterImage =
+                        character.image ||
+                        `${ASSET_BASE}/chars/${character.sprite}.webp`;
+                      const fallbackImages = Array.from(
+                        new Set([
+                          characterImage,
+                          `${ASSET_BASE}/chars/${character.sprite}.webp`,
+                          `${ASSET_BASE}/chars/p-idle.webp`,
+                        ])
+                      );
+                      const nextIndex =
+                        Number(img.dataset.fallbackIndex ?? -1) + 1;
+
+                      if (nextIndex < fallbackImages.length) {
+                        img.dataset.fallbackIndex = String(nextIndex);
+                        img.src = fallbackImages[nextIndex];
+                      } else {
+                        // Evita un bucle infinito si tampoco existe el fallback.
+                        img.onerror = null;
+                      }
                     }}
                   />
 
