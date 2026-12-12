@@ -36,9 +36,10 @@ type Character = {
   history: string;
   ability: string;
   sprite: string;
-  image?: string;
+  image: string;
 };
 
+// Los archivos deben estar dentro de public/games/gegants-bros/
 const CHARACTERS: Character[] = [
   {
     id: "robafaves",
@@ -47,25 +48,25 @@ const CHARACTERS: Character[] = [
     history: "Cap de la Família Robafaves i figura històrica de Mataró.",
     ability: "Torbellí Gegant: crea un remolí que colpeja tots els enemics propers.",
     sprite: "p-idle",
-    image: `${ASSET_BASE}/games/gegants-bros/rovafabes.png`,
+    image: "/games/gegants-bros/robafaves.png",
   },
   {
     id: "geganta",
     name: "La Geganta",
     role: "La reina de la família",
-    history: "Parella d'en Robafaves i mare de la Toneta. La figura conserva la corona, el vel i el ram de flors.",
+    history: "Parella d'en Robafaves i mare de la Toneta.",
     ability: "Mantell de Flors: activa un escut floral temporal.",
     sprite: "p-idle",
-    image: `${ASSET_BASE}/games/gegants-bros/geganta.png`,
+    image: "/games/gegants-bros/geganta.png",
   },
   {
     id: "manelo",
     name: "En Maneló",
     role: "El company de la Toneta",
-    history: "La Toneta es va casar amb en Maneló l'any 1950. La figura està vinculada a Terrassa.",
+    history: "La Toneta es va casar amb en Maneló l'any 1950.",
     ability: "Pas de Gegant: una embranzida que travessa i colpeja els enemics.",
     sprite: "characters/manelo-idle",
-    image: `${ASSET_BASE}/games/gegants-bros/manelo.png`,
+    image: "/games/gegants-bros/manelo.png",
   },
   {
     id: "toneta",
@@ -74,10 +75,9 @@ const CHARACTERS: Character[] = [
     history: "Documentada com a filla dels gegants en la recuperació de 1853.",
     ability: "Giravolta de Flors: un gir que danya els enemics del voltant.",
     sprite: "characters/toneta-idle",
-    image: `${ASSET_BASE}/games/gegants-bros/toneta.png`,
+    image: "/games/gegants-bros/toneta.png",
   },
 ];
-
 export function CharacterSelectScreen({
   levelIndex,
   onBack,
@@ -311,47 +311,50 @@ export function CharacterSelectScreen({
                     : ""
                 }`}
               >
-                <div className={styles.characterArt}>
-                  <img
-                    src={
-                      product?.imageUrl ||
-                      character.image ||
-                      `${ASSET_BASE}/chars/${character.sprite}.webp`
-                    }
-                    alt={character.name}
-                    data-fallback-index={product?.imageUrl ? -1 : 0}
-                    onError={(event) => {
-                      const img = event.currentTarget;
-                      const characterImage =
-                        character.image ||
-                        `${ASSET_BASE}/chars/${character.sprite}.webp`;
-                      const fallbackImages = Array.from(
-                        new Set([
-                          characterImage,
-                          `${ASSET_BASE}/chars/${character.sprite}.webp`,
-                          `${ASSET_BASE}/chars/p-idle.webp`,
-                        ])
-                      );
-                      const nextIndex =
-                        Number(img.dataset.fallbackIndex ?? -1) + 1;
+              <div className={styles.characterArt}>
+              <img
+                src={character.image}
+                alt={character.name}
+                loading="eager"
+                onLoad={(event) => {
+                  console.info(
+                    `[CHARACTER OK] ${character.name}`,
+                    event.currentTarget.currentSrc
+                  );
+                }}
+                onError={(event) => {
+                  const img = event.currentTarget;
 
-                      if (nextIndex < fallbackImages.length) {
-                        img.dataset.fallbackIndex = String(nextIndex);
-                        img.src = fallbackImages[nextIndex];
-                      } else {
-                        // Evita un bucle infinito si tampoco existe el fallback.
-                        img.onerror = null;
-                      }
-                    }}
-                  />
+                  console.error(
+                    `[CHARACTER ERROR] ${character.name}`,
+                    img.src
+                  );
 
-                  {!isOwned && (
-                    <span className={styles.characterLock}>
-                      🔒
-                    </span>
-                  )}
-                </div>
+                  img.style.display = "none";
 
+                  const fallback = img.nextElementSibling as HTMLElement | null;
+
+                  if (fallback) {
+                    fallback.style.display = "flex";
+                  }
+                }}
+              />
+
+              <div
+                className={styles.characterImageFallback}
+                style={{ display: "none" }}
+              >
+                <span>✦</span>
+                <strong>{character.name}</strong>
+                <small>Imatge no disponible</small>
+              </div>
+
+              {!isOwned && (
+                <span className={styles.characterLock}>
+                  🔒
+                </span>
+              )}
+            </div>
                 <div className={styles.characterInfo}>
                   <span className={styles.characterRole}>
                     {character.role}
