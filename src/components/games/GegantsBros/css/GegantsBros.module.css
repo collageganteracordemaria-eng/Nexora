@@ -1,0 +1,187 @@
+@font-face { font-family: 'Cinzel'; font-weight: 400 600; font-style: normal; font-display: swap; src: url('/fonts/cinzel-400.woff2') format('woff2'); }
+@font-face { font-family: 'Cinzel'; font-weight: 700 900; font-style: normal; font-display: swap; src: url('/fonts/cinzel-700.woff2') format('woff2'); }
+@font-face { font-family: 'Cinzel Decorative'; font-weight: 700; font-style: normal; font-display: swap; src: url('/fonts/cinzel-decorative-700.woff2') format('woff2'); }
+@font-face { font-family: 'Cinzel Decorative'; font-weight: 800 900; font-style: normal; font-display: swap; src: url('/fonts/cinzel-decorative-900.woff2') format('woff2'); }
+
+.gameContainer {
+  position: relative; display: flex; flex-direction: column; width: 100%;
+  height: clamp(560px, calc(100dvh - 240px), 820px); min-height: 560px;
+  border: 1px solid rgba(139, 92, 246, 0.5); box-shadow: 0 0 60px rgba(139, 92, 246, 0.22);
+  border-radius: 16px; overflow: hidden; background: #000; color: #fff;
+  font-family: 'Titillium Web', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; user-select: none; -webkit-user-select: none;
+}
+:global(:fullscreen) .gameContainer, :global(:-webkit-full-screen) .gameContainer, .gameContainer:fullscreen, .gameContainer:-webkit-full-screen, .gameContainer.pseudoFullscreen {
+  position: fixed !important; inset: 0 !important; width: 100vw !important; height: 100vh !important; height: 100dvh !important;
+  min-height: 0 !important; max-width: none !important; max-height: none !important; border-radius: 0 !important; margin: 0 !important; z-index: 99999;
+}
+.stage { position: relative; flex: 1 1 auto; min-height: 0; overflow: hidden; background: #000; }
+.screen { position: absolute; inset: 0; display: flex; flex-direction: column; }
+
+/* ---------- barra superior flotante ---------- */
+.floatCtl { position: absolute; top: 10px; right: 12px; z-index: 40; display: flex; align-items: center; gap: 8px; }
+.navChip { display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border: 1px solid rgba(200,168,75,0.45); border-radius: 99px; background: rgba(11,9,7,0.85); color: #e8c86a; font-family: 'Cinzel', serif; font-size: 10.5px; font-weight: 700; letter-spacing: 1px; white-space: nowrap; text-decoration: none; cursor: pointer; }
+.navChip:hover { background: rgba(200,168,75,0.18); }
+.navDot { width: 7px; height: 7px; border-radius: 50%; background: #3ddc84; }
+.navIconBtn { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; border: 1px solid rgba(200,168,75,0.45); background: rgba(11,9,7,0.85); color: #c8a84b; cursor: pointer; }
+.navIconBtn:hover { background: rgba(200,168,75,0.18); }
+.navIconBtn svg { width: 16px; height: 16px; }
+@media (max-width: 520px) { .navChipName { display: none; } }
+
+/* ---------- títol ---------- */
+.title { align-items: center; justify-content: center; overflow: hidden; background: #0a1a3a; }
+.tSky, .tCity, .tCity2 { position: absolute; left: 0; right: 0; background-repeat: repeat-x; pointer-events: none; }
+.tSky { inset: 0; background-size: cover; background-position: center; animation: skyDrift 90s linear infinite; }
+.tCity { bottom: 14%; height: 52%; background-size: auto 100%; background-position: 0 100%; animation: cityDrift 70s linear infinite; opacity: .95; }
+.tCity2 { bottom: 15%; height: 36%; background-size: auto 100%; background-position: 0 100%; opacity: .5; animation: cityDrift 140s linear infinite; }
+.tGround { position: absolute; left: 0; right: 0; bottom: 0; height: 16%; background-size: auto 100%; background-repeat: repeat-x; animation: cityDrift 20s linear infinite; box-shadow: 0 -6px 0 rgba(0,0,0,.4); }
+@keyframes skyDrift { from { background-position: 0 center; } to { background-position: -1600px center; } }
+@keyframes cityDrift { from { background-position-x: 0; } to { background-position-x: -2400px; } }
+.tHero { position: absolute; left: 4%; bottom: 13%; height: 62%; max-height: 520px; filter: drop-shadow(0 12px 14px rgba(0,0,0,.5)); animation: heroBob 3.2s ease-in-out infinite; pointer-events: none; }
+@keyframes heroBob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+.tDragon { position: absolute; top: 12%; right: -30%; width: 26%; max-width: 320px; animation: dragonFly 16s linear infinite; pointer-events: none; filter: drop-shadow(0 8px 10px rgba(0,0,0,.4)); }
+@keyframes dragonFly { 0% { transform: translate(0, 0); } 50% { transform: translate(-260%, 30px); } 100% { transform: translate(-520%, -10px); } }
+.tDevil { position: absolute; right: 7%; bottom: 14%; height: 30%; max-height: 240px; pointer-events: none; animation: heroBob 2.4s ease-in-out infinite; }
+.titleContent { position: relative; z-index: 3; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 24px 20px; text-align: center; max-height: 100%; overflow-y: auto; scrollbar-width: none; margin-left: 20%; }
+.titleContent::-webkit-scrollbar { display: none; }
+@media (max-width: 760px) { .titleContent { margin-left: 0; } .tHero { opacity: .35; } .tDevil, .tDragon { display: none; } }
+.titleFesta { font-family: 'Cinzel', serif; font-size: 11px; letter-spacing: 7px; color: rgba(255,255,255,0.92); text-transform: uppercase; text-shadow: 0 2px 6px #000; }
+.titleMain { font-family: 'Cinzel Decorative', cursive; font-weight: 900; font-size: clamp(44px, 8.5vw, 90px); line-height: 0.9; letter-spacing: 4px; color: #fff; text-shadow: 0 4px 0 #3a2200, 0 0 40px rgba(255,200,80,.55), 0 0 4px #000; }
+.titleMain span { display: block; background: linear-gradient(180deg, #fff3b0 0%, #e8c86a 45%, #b07a18 100%); -webkit-background-clip: text; background-clip: text; color: transparent; filter: drop-shadow(0 3px 0 rgba(60,30,0,.9)); }
+.titleSub { font-family: 'Cinzel', serif; font-size: 11px; color: rgba(255,255,255,0.8); letter-spacing: 6px; text-transform: uppercase; margin-top: 2px; text-shadow: 0 2px 6px #000; }
+.titleDivider { display: flex; align-items: center; gap: 12px; margin: 12px 0; width: 220px; }
+.titleDivider::before, .titleDivider::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, #e8c86a); }
+.titleDivider span { color: #e8c86a; font-size: 14px; }
+.titleKeys { margin-top: 14px; display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.keyPill { background: rgba(10,6,2,0.55); border: 1px solid rgba(232,200,106,0.5); border-radius: 4px; padding: 4px 10px; font-family: 'Cinzel', serif; font-size: 10px; color: #e8c86a; }
+
+.btnPrimary { background: linear-gradient(135deg, #c8a84b 0%, #f0d484 50%, #c8a84b 100%); color: #0a0805; border: none; font-family: 'Cinzel Decorative', cursive; font-weight: 700; font-size: 15px; letter-spacing: 3px; padding: 12px 48px; border-radius: 2px; cursor: pointer; margin-top: 6px; min-width: 250px; transition: transform .15s, box-shadow .15s; box-shadow: 0 4px 0 #6d5110, 0 8px 18px rgba(0,0,0,.45); }
+.btnPrimary:hover { transform: translateY(-2px) scale(1.03); box-shadow: 0 6px 0 #6d5110, 0 12px 22px rgba(0,0,0,.5); }
+.btnPrimary:active { transform: translateY(2px); box-shadow: 0 1px 0 #6d5110; }
+.btnPrimary:disabled { opacity: .45; cursor: not-allowed; }
+.btnSecondary { background: rgba(10,6,2,.6); border: 1px solid rgba(200,168,75,0.45); color: #e8c86a; font-family: 'Cinzel', serif; font-size: 12px; padding: 10px 22px; border-radius: 2px; cursor: pointer; }
+.btnSecondary:hover { border-color: #e8c86a; background: rgba(200,168,75,.15); }
+.btnDanger { border-color: rgba(220,80,80,.55); color: #ff8a8a; }
+
+/* ---------- pantallas con cabecera ---------- */
+.panel { background: #080605; }
+.selectHeader { padding: 18px 24px 12px; border-bottom: 1px solid rgba(200,168,75,0.15); display: flex; align-items: center; gap: 16px; flex-shrink: 0; }
+.backBtn { background: none; border: 1px solid rgba(200,168,75,0.3); color: #c8a84b; padding: 6px 14px; border-radius: 2px; cursor: pointer; font-family: 'Cinzel', serif; font-size: 11px; }
+.backBtn:hover { background: rgba(200,168,75,.12); }
+.selectTitle { font-family: 'Cinzel Decorative', cursive; font-weight: 700; font-size: 20px; color: #c8a84b; letter-spacing: 2px; }
+.scroll { flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+
+/* ---------- selección de nivel ---------- */
+.levelsGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; padding: 22px clamp(14px, 3vw, 34px) 36px; }
+.lvlCard { position: relative; aspect-ratio: 16 / 10; border-radius: 12px; overflow: hidden; cursor: pointer; background: #0e0c0a; border: 1px solid rgba(200,168,75,.25); transition: transform .25s, border-color .25s, box-shadow .25s; padding: 0; text-align: left; color: #fff; }
+.lvlCard:hover:not(:disabled) { transform: translateY(-5px); border-color: rgba(232,200,106,0.8); box-shadow: 0 12px 30px rgba(0,0,0,.6), 0 0 24px rgba(232,200,106,.2); }
+.lvlCard:disabled { cursor: not-allowed; }
+.lvlBg { position: absolute; inset: 0; background-size: cover; background-position: center; }
+.lvlCity { position: absolute; left: 0; right: 0; bottom: 18%; height: 46%; background-size: auto 100%; background-repeat: repeat-x; background-position: 0 100%; }
+.lvlGround { position: absolute; left: 0; right: 0; bottom: 0; height: 20%; background-size: auto 100%; background-repeat: repeat-x; }
+.lvlHero { position: absolute; left: 6%; bottom: 14%; height: 44%; }
+.lvlOverlay { position: absolute; inset: 0; background: linear-gradient(to top, rgba(0,0,0,.92) 0%, rgba(0,0,0,.45) 42%, rgba(0,0,0,0) 70%); }
+.lvlInfo { position: absolute; left: 0; right: 0; bottom: 0; padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 4px; }
+.lvlNum { font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 3px; color: #e8c86a; text-transform: uppercase; }
+.lvlName { font-family: 'Cinzel', serif; font-size: 18px; font-weight: 700; text-shadow: 0 2px 4px #000; }
+.lvlBlurb { font-size: 12px; color: rgba(255,255,255,.7); line-height: 1.3; }
+.lvlMeta { display: flex; align-items: center; justify-content: space-between; margin-top: 4px; gap: 8px; }
+.lvlBest { font-family: 'Cinzel', serif; font-size: 11px; color: #e8c86a; }
+.lvlGrallas { display: flex; gap: 2px; align-items: flex-end; }
+.lvlGrallas img { height: 24px; }
+.lvlGrallas img.off { filter: grayscale(1) brightness(.5); opacity: .55; }
+.starsBadge { position: absolute; top: 10px; right: 10px; display: flex; gap: 2px; padding: 4px 8px; border-radius: 20px; background: rgba(0,0,0,0.55); border: 1px solid rgba(200,168,75,0.35); }
+.star { font-size: 14px; } .star.filled { color: #f5d062; text-shadow: 0 0 6px rgba(255,200,60,.8); } .star.empty { color: rgba(255,255,255,0.2); }
+.lockVeil { position: absolute; inset: 0; background: rgba(5,3,2,.72); display: grid; place-items: center; text-align: center; font-family: 'Cinzel', serif; color: #c8a84b; font-size: 12px; letter-spacing: 2px; }
+.lockVeil b { display: block; font-size: 38px; margin-bottom: 4px; }
+.bossTag { position: absolute; top: 10px; left: 10px; background: linear-gradient(135deg, #ff6a3a, #ffb13c); color: #1a0a00; font-family: 'Cinzel', serif; font-weight: 700; font-size: 9px; letter-spacing: 1.5px; padding: 3px 9px; border-radius: 20px; }
+
+/* ---------- configuració ---------- */
+.configBody { padding: 20px clamp(14px, 3vw, 34px) 30px; display: flex; flex-direction: column; gap: 16px; max-width: 860px; width: 100%; margin: 0 auto; }
+.configIntro { font-family: 'Cinzel', serif; font-size: 11px; color: rgba(255,255,255,0.55); text-align: center; padding: 10px 16px; background: rgba(200,168,75,0.04); border: 1px solid rgba(200,168,75,0.12); border-radius: 6px; }
+.configIntro kbd { background: rgba(200,168,75,.15); padding: 1px 6px; border-radius: 3px; }
+.cfgSection { font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 3px; color: rgba(200,168,75,0.7); text-transform: uppercase; margin-top: 4px; }
+.configRow { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 8px; align-items: center; background: rgba(255,255,255,0.02); border: 1px solid rgba(200,168,75,0.1); border-left: 3px solid #c8a84b; border-radius: 6px; padding: 8px 14px; }
+.configLabel { font-family: 'Cinzel', serif; font-size: 12px; color: #fff; } .configHint { display: block; font-family: 'Titillium Web', sans-serif; font-size: 10.5px; color: rgba(255,255,255,.45); margin-top: 1px; }
+.configKeyBtn { background: rgba(200,168,75,0.07); border: 1px solid rgba(200,168,75,0.25); color: #c8a84b; font-family: 'Cinzel', serif; font-size: 12px; font-weight: 600; padding: 8px 10px; border-radius: 4px; cursor: pointer; }
+.configKeyBtn:hover { background: rgba(200,168,75,.18); }
+.configKeyBtn.listening { background: rgba(200,168,75,0.3); border-color: #e8c86a; color: #fff; animation: blink 1s infinite; }
+@keyframes blink { 50% { opacity: .55; } }
+.sliderRow { display: grid; grid-template-columns: 140px 1fr 44px; gap: 12px; align-items: center; font-family: 'Cinzel', serif; font-size: 12px; background: rgba(255,255,255,0.02); border: 1px solid rgba(200,168,75,0.1); border-radius: 6px; padding: 10px 14px; }
+.sliderRow input[type=range] { accent-color: #e8c86a; width: 100%; }
+.segBtns { display: flex; gap: 6px; } .segBtns button { flex: 1; }
+.segBtns button.on { background: linear-gradient(135deg, #c8a84b, #e8c86a); color: #0a0805; border-color: #e8c86a; font-weight: 700; }
+.configFooter { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; padding-top: 4px; }
+@media (max-width: 560px) { .configRow { grid-template-columns: 1fr 1fr 1fr; } .configRow > :first-child { grid-column: 1 / -1; } .sliderRow { grid-template-columns: 90px 1fr 38px; } }
+
+/* ---------- tutorial ---------- */
+.tutGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; padding: 4px clamp(14px, 3vw, 34px) 30px; }
+.tutCard { display: flex; gap: 12px; align-items: center; background: rgba(255,255,255,.03); border: 1px solid rgba(200,168,75,.18); border-radius: 10px; padding: 10px 12px; }
+.tutCard img { width: 54px; height: 54px; object-fit: contain; flex-shrink: 0; filter: drop-shadow(0 2px 3px rgba(0,0,0,.6)); }
+.tutCard b { display: block; font-family: 'Cinzel', serif; font-size: 13px; color: #e8c86a; }
+.tutCard span { font-size: 12px; color: rgba(255,255,255,.7); line-height: 1.3; }
+
+/* ---------- joc ---------- */
+.gameScreen { background: #000; }
+.canvasArea { position: absolute; inset: 0; display: grid; place-items: center; background: #000; }
+.gameCanvas { display: block; touch-action: none; }
+.loading { position: absolute; inset: 0; display: grid; place-items: center; background: #080605; z-index: 5; text-align: center; }
+.loadBar { width: 260px; height: 8px; border-radius: 6px; background: rgba(200,168,75,.15); overflow: hidden; margin: 14px auto 0; }
+.loadFill { height: 100%; background: linear-gradient(90deg, #8b3a0a, #e8c86a); transition: width .15s; }
+.loadTxt { font-family: 'Cinzel', serif; letter-spacing: 4px; font-size: 12px; color: #c8a84b; text-transform: uppercase; }
+.hudBtns { position: absolute; top: 8px; right: 10px; z-index: 12; display: flex; gap: 8px; }
+.hudBtns button { background: rgba(10,6,2,.6); border: 1px solid rgba(232,200,106,.5); color: #e8c86a; border-radius: 8px; width: 38px; height: 34px; font-size: 16px; cursor: pointer; }
+.hudBtns button:hover { background: rgba(232,200,106,.2); }
+.pauseOverlay { position: absolute; inset: 0; background: rgba(0,0,0,0.74); z-index: 50; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; backdrop-filter: blur(3px); }
+.pauseOverlay h2 { font-family: 'Cinzel Decorative', serif; color: #e8c86a; font-size: 2rem; margin: 0 0 8px; }
+.pauseOverlay .btnPrimary { min-width: 240px; margin-top: 0; }
+.touchPad { position: absolute; inset: auto 0 0 0; z-index: 15; display: flex; justify-content: space-between; align-items: flex-end; padding: 0 14px calc(14px + env(safe-area-inset-bottom, 0px)); pointer-events: none; }
+.touchGroup { display: flex; gap: 10px; pointer-events: auto; align-items: flex-end; }
+.tBtn { width: 66px; height: 66px; border-radius: 50%; border: 2px solid rgba(255,235,170,.55); background: rgba(12,8,4,.55); color: #ffe9a8; font-size: 26px; font-weight: 800; display: grid; place-items: center; touch-action: none; backdrop-filter: blur(4px); -webkit-tap-highlight-color: transparent; }
+.tBtn.big { width: 84px; height: 84px; font-size: 30px; }
+.tBtn.small { width: 54px; height: 54px; font-size: 20px; }
+.tBtn:active, .tBtn.held { background: rgba(232,200,106,.45); }
+
+/* ---------- resultats ---------- */
+.result { align-items: center; justify-content: center; background: radial-gradient(ellipse at 50% 30%, #2a1a08 0%, #060504 70%); overflow-y: auto; }
+.resultContent { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 30px 20px; text-align: center; width: 100%; max-width: 520px; }
+.resultLabel { font-family: 'Cinzel', serif; font-size: 10px; letter-spacing: 6px; color: #c8a84b; text-transform: uppercase; }
+.resultName { font-family: 'Cinzel Decorative', cursive; font-weight: 700; font-size: 26px; color: #fff; }
+.resultStars { display: flex; gap: 10px; font-size: 40px; margin: 4px 0; }
+.resultStars .star { font-size: 40px; animation: pop .5s both; } .resultStars .star:nth-child(2) { animation-delay: .25s; } .resultStars .star:nth-child(3) { animation-delay: .5s; }
+@keyframes pop { from { transform: scale(0) rotate(-40deg); opacity: 0; } to { transform: scale(1) rotate(0); opacity: 1; } }
+.resultScore { font-family: 'Cinzel Decorative', cursive; font-size: 54px; color: #e8c86a; line-height: 1; text-shadow: 0 0 24px rgba(232,200,106,.4); }
+.resultScoreLabel { font-family: 'Cinzel', serif; font-size: 11px; color: rgba(255,255,255,0.35); letter-spacing: 4px; }
+.resultStats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; background: #0e0c0a; border-radius: 6px; padding: 14px; border: 1px solid rgba(200,168,75,0.14); }
+.rstat { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.rstatVal { font-family: 'Cinzel', serif; font-size: 18px; font-weight: 700; color: #fff; }
+.rstatLbl { font-family: 'Cinzel', serif; font-size: 9px; color: rgba(255,255,255,0.4); letter-spacing: 2px; text-transform: uppercase; }
+.resultGrallas { display: flex; gap: 8px; align-items: flex-end; } .resultGrallas img { height: 52px; } .resultGrallas img.off { filter: grayscale(1) brightness(.45); opacity: .5; }
+.resultBtns { display: flex; gap: 10px; margin-top: 8px; flex-wrap: wrap; justify-content: center; }
+.newRecord { color: #7dff9a; font-family: 'Cinzel', serif; font-size: 12px; letter-spacing: 3px; }
+.pNote { font-size: 12px; color: rgba(255,255,255,.5); margin-top: 6px; } .pNote a { color: #e8c86a; }
+
+.slotPad { position: absolute; left: 50%; transform: translateX(-50%); bottom: calc(14px + env(safe-area-inset-bottom, 0px)); display: flex; gap: 8px; pointer-events: auto; }
+
+
+/* Navegació inferior compartida amb l'experiència de Santes Tiles */
+.navBar {
+  position: relative; z-index: 45; flex: 0 0 auto; display: flex; min-height: 66px;
+  background: #0b0907 linear-gradient(to bottom, rgba(200,168,75,.08), transparent);
+  border-top: 1px solid rgba(200,168,75,.28);
+}
+.navItem {
+  flex: 1 1 0; min-width: 0; height: 66px; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 4px; border: 0; background: none;
+  color: #a7a3a0; text-decoration: none; font: inherit; cursor: pointer;
+  transition: color .2s, background .2s; -webkit-tap-highlight-color: transparent;
+}
+.navItem > span:first-child { font-size: 20px; line-height: 1; }
+.navItem > span:last-child { font-size: 11px; white-space: nowrap; }
+.navItem:hover { color: #fff; background: rgba(200,168,75,.06); }
+.navItem.active { color: #ffbf00; box-shadow: inset 0 3px 0 #ffbf00; }
+@media (max-width: 520px) {
+  .navBar { min-height: 60px; }
+  .navItem { height: 60px; gap: 3px; }
+  .navItem > span:first-child { font-size: 18px; }
+  .navItem > span:last-child { font-size: 9px; }
+}

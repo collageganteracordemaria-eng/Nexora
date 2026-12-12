@@ -136,6 +136,9 @@
    "fr": "Tête de momerota",
    "de": "Momerota-Kopf"
   },
+  "Cap de la família, inspirat en el rei Jaume I. Habilitat: Torbellí gegant.": {
+   "ca": "Cap de la família, inspirat en el rei Jaume I. Habilitat: Torbellí gegant."
+  },
   "Cap de Àliga": {
    "ca": "Cap de Àliga",
    "es": "Cabeza de Águila",
@@ -612,6 +615,12 @@
   "Explorador": {
    "fr": "Explorateur"
   },
+  "Filla de Robafaves i la Geganta. Habilitat: Dansa de flors, un impuls àgil.": {
+   "ca": "Filla de Robafaves i la Geganta. Habilitat: Dansa de flors, un impuls àgil."
+  },
+  "Gegantó originari de Terrassa, incorporat a la família el 1950. Habilitat: Estocada del pergamí.": {
+   "ca": "Gegantó originari de Terrassa, incorporat a la família el 1950. Habilitat: Estocada del pergamí."
+  },
   "Habitual": {
    "en": "Regular",
    "fr": "Habitué"
@@ -652,6 +661,9 @@
    "en": "The Eagle of Mataró, to show off on your profile.",
    "fr": "L'Aigle de Mataró à afficher sur ton profil.",
    "de": "Der Adler von Mataró zum Vorzeigen in deinem Profil."
+  },
+  "La Geganta": {
+   "ca": "La Geganta"
   },
   "La Geganta de Mataró": {
    "ca": "La Geganta de Mataró",
@@ -720,6 +732,9 @@
    "en": "EX Master",
    "fr": "Maître EX"
   },
+  "Maneló": {
+   "ca": "Maneló"
+  },
   "Maneló de Mataró": {
    "ca": "Maneló de Mataró",
    "es": "Maneló de Mataró",
@@ -754,6 +769,9 @@
    "en": "Fire Frame",
    "fr": "Cadre de Feu",
    "de": "Feuerrahmen"
+  },
+  "Matriarca de la família Robafaves. Habilitat: Vel de flors.": {
+   "ca": "Matriarca de la família Robafaves. Habilitat: Vel de flors."
   },
   "Melómano": {
    "fr": "Mélomane"
@@ -872,6 +890,9 @@
    "en": "Steady rhythm",
    "fr": "Rythme assuré"
   },
+  "Robafaves": {
+   "ca": "Robafaves"
+  },
   "Robafaves de Mataró": {
    "ca": "Robafaves de Mataró",
    "es": "Robafaves de Mataró",
@@ -988,6 +1009,9 @@
   },
   "Termina una canción sin fallar ninguna nota.": {
    "fr": "Termine une chanson sans rater aucune note."
+  },
+  "Toneta": {
+   "ca": "Toneta"
   },
   "Tu opinión cuenta": {
    "fr": "Ton avis compte"

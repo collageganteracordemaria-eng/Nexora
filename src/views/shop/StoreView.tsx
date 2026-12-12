@@ -18,6 +18,7 @@ type Ownership = "all" | "owned" | "unowned";
 /* Els textos de cada grup són a les traduccions: shop.group.<id>.title / .short / .subtitle */
 const GROUPS = [
   { id: "profile-avatar" },
+  { id: "game-character" },
   { id: "song" },
   { id: "game-theme" },
   { id: "profile" },
@@ -51,6 +52,9 @@ export function StoreView() {
   const searchRef = useRef<HTMLInputElement>(null);
 
   // foto de perfil activa (servidor) y cosmètics activats (guardats per usuari al navegador)
+  useEffect(() => {
+    if (typeof window !== "undefined" && new URLSearchParams(window.location.search).get("game") === "gegants-bros") setCategory("game-character");
+  }, []);
   useEffect(() => {
     if (token) api.get<{ profileAvatarSku?: string }>("/users/me", { token }).then((me) => { if (me.profileAvatarSku) setPhotoSku(me.profileAvatarSku); }).catch(() => undefined);
   }, [token]);
@@ -155,7 +159,7 @@ export function StoreView() {
     const isSong = p.category === "song";
     const song = isSong && p.unlockId ? SANTES_SONGS.find((s) => s.id === p.unlockId) : undefined;
     const img = song?.bgImage ?? p.imageUrl ?? `/images/store/products/${p.sku}.svg`;
-    const groupTitle = GROUPS.some((g) => g.id === p.category) ? t(`shop.group.${p.category}.short`) : "NEXORA";
+    const groupTitle = p.category === "game-character" ? "GEGANTS BROS" : GROUPS.some((g) => g.id === p.category) ? t(`shop.group.${p.category}.short`) : "NEXORA";
     return (
       <article key={p.sku} className="group overflow-hidden rounded-sm border border-white/10 bg-[#171720] text-white transition hover:-translate-y-1 hover:border-violet-400/60 hover:shadow-[0_18px_55px_rgba(80,55,180,.22)]">
         <div className="relative aspect-[4/5] overflow-hidden bg-[radial-gradient(circle_at_50%_35%,rgba(130,95,255,.28),transparent_70%),#101018]">
@@ -178,6 +182,8 @@ export function StoreView() {
               <button disabled={equipping !== null} onClick={() => equipProfilePhoto(p.sku)} className="rounded-lg border border-amber-300/40 px-3 py-2 text-xs font-bold text-amber-200 disabled:opacity-50">
                 {equipping === p.sku ? <Spinner /> : active ? t("shop.card.applied") : t("shop.card.apply")}
               </button>
+            ) : owned && p.category === "game-character" ? (
+              <span className="rounded-lg border border-emerald-300/30 px-3 py-2 text-xs font-bold text-emerald-200">PERSONATGE DESBLOQUEJAT</span>
             ) : owned && isSong ? (
               <span className="rounded-lg border border-emerald-300/30 px-3 py-2 text-xs font-bold text-emerald-200">{t("shop.card.unlocked")}</span>
             ) : owned ? (
@@ -306,7 +312,7 @@ export function StoreView() {
             return (
               <section key={group.id} className="scroll-mt-32">
                 <div className="mb-7 flex flex-wrap items-end justify-between gap-3 border-b border-white/15 pb-4">
-                  <div><p className="text-xs font-black tracking-[.24em] text-amber-300">{t(`shop.group.${group.id}.title`)}</p><p className="mt-1 text-sm text-dim">{t(`shop.group.${group.id}.subtitle`)}</p></div>
+                  <div><p className="text-xs font-black tracking-[.24em] text-amber-300">{group.id === "game-character" ? "PERSONATGES DE GEGANTS BROS" : t(`shop.group.${group.id}.title`)}</p><p className="mt-1 text-sm text-dim">{group.id === "game-character" ? "Compra nous gegants i selecciona'ls per a cada mapa." : t(`shop.group.${group.id}.subtitle`)}</p></div>
                   <span className="tech text-sm text-white/40">{items.length}</span>
                 </div>
                 <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">{items.map(renderCard)}</div>

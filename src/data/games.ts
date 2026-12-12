@@ -33,7 +33,6 @@ export const GAMES: Game[] = [
   {
     id: "5",
     slug: "gegants-bros",
-    comingSoon: true,
     title: "Gegants Bros",
     description:
       "Plataformes de tota la vida amb els gegants de Mataró: salta pels carrers, trepitja capgrossos i diables, pica els blocs «?» i arriba a la basílica. Juga amb el gegant, la geganta, el drac, la momerota o l'àliga que hagis muntat al perfil.",
