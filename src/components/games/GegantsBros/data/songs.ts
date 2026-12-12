@@ -28,6 +28,7 @@ export const BOSS_SONGS: Record<number, string> = {
   3: `${SONG_BASE}/Drac.mp3`, // La Cova del Drac
   7: `${SONG_BASE}/Momerota.mp3`, // La Cova de la Momerota
   8: `${SONG_BASE}/Momeroteta.mp3`, // El Castell de la Momeroteta
+  9: `${SONG_BASE}/Aliga.mp3`, // Cim de l'Àliga
 };
 
 export const FALLBACK_SONG = SONGS[0];

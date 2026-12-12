@@ -270,3 +270,16 @@
   z-index: 3;
   font-size: 22px;
 }
+/* ---------- mòbil ---------- */
+.gameScreen { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; overscroll-behavior: none; touch-action: none; }
+.actPad { display: grid; grid-template-columns: repeat(3, auto); gap: 8px; align-items: end; justify-items: center; pointer-events: auto; }
+.actPad .big { grid-column: 3; grid-row: 2; }
+.rotateHint { position: absolute; inset: 0; z-index: 60; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; background: #080605; color: #e8c86a; text-align: center; }
+.rotateHint span { font-size: 56px; }
+@media (pointer: coarse) {
+  .touchPad { padding: 0 max(12px, env(safe-area-inset-right, 0px)) max(10px, env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px)); }
+  .touchPad .tBtn { width: clamp(52px, 17vmin, 74px); height: clamp(52px, 17vmin, 74px); }
+  .touchPad .tBtn.small { width: clamp(42px, 13vmin, 58px); height: clamp(42px, 13vmin, 58px); }
+  .touchPad .tBtn.big { width: clamp(64px, 21vmin, 92px); height: clamp(64px, 21vmin, 92px); }
+  .hudBtns { right: max(10px, env(safe-area-inset-right, 0px)); }
+}

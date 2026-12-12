@@ -81,7 +81,7 @@ export default function GegantsBros() {
     if (!token) {
       try {
         const saved = JSON.parse(localStorage.getItem("gb_character_loadout") || "{}");
-        const migrated = Object.fromEntries(Object.entries(saved).map(([level, id]) => [level, id === "geganta" ? "robafaves" : id]));
+        const migrated = Object.fromEntries(Object.entries(saved).map(([level, id]) => [level, id]));
         localStorage.setItem("gb_character_loadout", JSON.stringify(migrated));
       } catch { /* preferències locals opcionals */ }
       return;
@@ -89,7 +89,7 @@ export default function GegantsBros() {
     api.get<{ selectedByLevel: Record<string, CharacterId> }>("/games/gegants-bros/loadout", { token })
       .then(data => {
         const saved = JSON.parse(localStorage.getItem("gb_character_loadout") || "{}");
-        const migrated = Object.fromEntries(Object.entries(saved).map(([level, id]) => [level, id === "geganta" ? "robafaves" : id]));
+        const migrated = Object.fromEntries(Object.entries(saved).map(([level, id]) => [level, id]));
         localStorage.setItem("gb_character_loadout", JSON.stringify({ ...migrated, ...data.selectedByLevel }));
       }).catch(() => undefined);
   }, [token]);

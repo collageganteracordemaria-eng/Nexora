@@ -17,7 +17,7 @@ export const OBJECT_FILES = [
   "money", "box", "box-used", "wings", "fireball", "drum", "gralla-fire", "gralla-gold", "gralla-green", "gralla-purple", "gralla-red", "heart",
 ];
 export const LEVEL_FILES = ["sky", "ground", "edif1", "edif2", "blk1-l", "blk1-m", "blk1-r", "blk2-l", "blk2-m", "blk2-r"];
-export const THEMES = ["day", "sunset", "night", "fire", "dawn", "ember", "snow", "cave", "royal"] as const;
+export const THEMES = ["day", "sunset", "night", "fire", "dawn", "ember", "snow", "cave", "royal", "cim"] as const;
 export type ThemeId = (typeof THEMES)[number];
 
 /**
@@ -33,6 +33,7 @@ export const THEME_ASSETS: Record<ThemeId, { dir: string; fallback?: ThemeId }> 
   snow: { dir: "snow", fallback: "day" },
   cave: { dir: "cave", fallback: "fire" },
   royal: { dir: "royal", fallback: "night" },
+  cim: { dir: "cim", fallback: "night" },
 };
 /** Rutas a probar para una imagen de nivel: primero la propia, luego las de respaldo. */
 export function themeImagePaths(theme: ThemeId, file: string): string[] {

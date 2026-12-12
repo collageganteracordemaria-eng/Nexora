@@ -7,7 +7,7 @@ import { api } from "@/lib/api";
 import { getLevel } from "../data/levels";
 import styles from "../css/GegantsBros.module.css";
 
-type CharacterId = "robafaves" | "geganta" | "manelo" | "toneta";
+type CharacterId = "robafaves" | "geganta" | "manelo" | "toneta" | "aliga";
 
 // URL pública de los recursos del juego en producción.
 // Rutas relativas: funcionan en local y en cualquier dominio de producción.
@@ -40,6 +40,8 @@ type Character = {
 };
 
 // Los archivos deben estar dentro de public/games/gegants-bros/
+import { isBrosAliga, isBrosProduct, ownsBrosAliga } from "../data/characters";
+
 const CHARACTERS: Character[] = [
   {
     id: "robafaves",
@@ -76,6 +78,15 @@ const CHARACTERS: Character[] = [
     ability: "Giravolta de Flors: un gir que danya els enemics del voltant.",
     sprite: "characters/toneta-idle",
     image: "/games/gegants-bros/toneta.png",
+  },
+  {
+    id: "aliga",
+    name: "L'Àliga",
+    role: "Senyora del cel",
+    history: "Figura emblemàtica de Les Santes.",
+    ability: "Tempesta de l'Àliga: Invoca vent i llamps i desplega les ales uns segons.",
+    sprite: "p-idle",
+    image: "/games/gegants-bros/aliga.png",
   },
 ];
 export function CharacterSelectScreen({
@@ -116,11 +127,13 @@ export function CharacterSelectScreen({
   );
 
   const productFor = (id: CharacterId) =>
-    products.find(
-      (product) =>
-        product.category === "game-character" &&
-        product.unlockId === id
+    products.find((product) =>
+      id === "aliga"
+        ? isBrosAliga(product)
+        : product.category === "game-character" && product.unlockId === id
     );
+
+  const aligaOwned = ownsBrosAliga(products, wallet.inventory);
 
   async function refresh() {
     if (!token) return;
@@ -136,7 +149,7 @@ export function CharacterSelectScreen({
 
     setProducts(
       catalog.products.filter(
-        (product) => product.game === "gegants-bros"
+        isBrosProduct
       )
     );
 
@@ -168,7 +181,7 @@ export function CharacterSelectScreen({
 
         setProducts(
           catalog.products.filter(
-            (product) => product.game === "gegants-bros"
+            isBrosProduct
           )
         );
 
@@ -228,7 +241,7 @@ export function CharacterSelectScreen({
     if (id !== "robafaves") {
       const product = productFor(id);
 
-      if (!product || !owned.has(product.sku)) {
+      if (!(id === "aliga" && aligaOwned) && (!product || !owned.has(product.sku))) {
         await buy(id);
         return;
       }
@@ -300,6 +313,7 @@ export function CharacterSelectScreen({
 
             const isOwned =
               character.id === "robafaves" ||
+              (character.id === "aliga" && aligaOwned) ||
               (!!product && owned.has(product.sku));
 
             return (

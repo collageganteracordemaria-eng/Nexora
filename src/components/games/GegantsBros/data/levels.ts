@@ -12,15 +12,15 @@ export const isSolid = (v: number) => v === G || v === B || v === Q || v === U;
 
 export type BoxContent = "money" | "fire" | "wings" | "drum" | "heart" | "gold" | "green" | "purple" | "red";
 export type PickupType = "heart" | "fire" | "wings" | "drum" | "gold" | "green" | "purple" | "red";
-export type EnemyKind = "dev" | "mage" | "dragon" | "dragalio" | "bull" | "bull2" | "momerota" | "momeroteta" | "boss";
+export type EnemyKind = "dev" | "mage" | "dragon" | "dragalio" | "bull" | "bull2" | "momerota" | "momeroteta" | "aliga" | "diablesa" | "boss";
 /** Poderes que se guardan en el inventario (cada gralla tiene el suyo). */
 export type Power = Exclude<PickupType, "heart">;
 export const GRALLA_COLORS = ["gold", "green", "purple", "red"] as const;
 
-export type BossVariant = "dragon" | "momerota" | "momeroteta";
-export const BOSS_NAME: Record<BossVariant, string> = { dragon: "EL GRAN DRAC", momerota: "LA MOMEROTA", momeroteta: "LA MOMEROTETA" };
-export const BOSS_LABEL: Record<BossVariant, string> = { dragon: "El gran drac", momerota: "La Momerota", momeroteta: "La Momeroteta" };
-export const BOSS_INTRO: Record<BossVariant, string> = { dragon: "EL GRAN DRAC DE MATARÓ!", momerota: "LA MOMEROTA ES DESPERTA!", momeroteta: "LA MOMEROTETA, LA REINA DE LA FESTA!" };
+export type BossVariant = "dragon" | "momerota" | "momeroteta" | "aliga";
+export const BOSS_NAME: Record<BossVariant, string> = { dragon: "EL GRAN DRAC", momerota: "LA MOMEROTA", momeroteta: "LA MOMEROTETA", aliga: "L'ÀLIGA REIAL" };
+export const BOSS_LABEL: Record<BossVariant, string> = { dragon: "El gran drac", momerota: "La Momerota", momeroteta: "La Momeroteta", aliga: "L'Àliga" };
+export const BOSS_INTRO: Record<BossVariant, string> = { dragon: "EL GRAN DRAC DE MATARÓ!", momerota: "LA MOMEROTA ES DESPERTA!", momeroteta: "LA MOMEROTETA, LA REINA DE LA FESTA!", aliga: "L'ÀLIGA DOMINA EL CIM!" };
 export interface EnemySpawn { kind: EnemyKind; x: number; y: number; edge?: boolean; range?: number; bossVariant?: BossVariant }
 export interface LevelDef {
   id: number; name: string; subtitle: string; blurb: string; theme: ThemeId; difficulty: number; par: number;
@@ -49,6 +49,8 @@ class Builder {
   /** Momerota / Momeroteta pequeñas: caminan por el suelo, embisten y lanzan fuegos artificiales. */
   momerota(c: number) { this.enemies.push({ kind: "momerota", x: c * T + T / 2, y: GR * T }); }
   momeroteta(c: number) { this.enemies.push({ kind: "momeroteta", x: c * T + T / 2, y: GR * T }); }
+  aliga(c: number, r: number) { this.enemies.push({ kind: "aliga", x: c * T, y: r * T, range: 4 * T }); }
+  diablesa(c: number) { this.enemies.push({ kind: "diablesa", x: c * T + T / 2, y: GR * T }); }
   check(c: number) { this.checks.push(c * T + T / 2); }
   /** Tramo de suelo de longitud len; fn recibe la columna inicial. Avanza el cursor. */
   seg(len: number, fn?: (s: number) => void) { const s = this.c; this.ground(s, len); if (len >= 12) { this.line(s + 2 + ((len * 7) % 5), 8, 3); if (len >= 24) this.line(s + len - 8, 8, 4); } fn?.(s); this.c += len; return s; }
@@ -354,14 +356,28 @@ const level9 = () => build(9, 233, 6, (b) => {
   arena(b, "momeroteta");
 }, { name: "El Castell de la Momeroteta", subtitle: "Cap final", blurb: "La reina de la festa t'espera al castell. Un últim cop de gralla i tabal!", theme: "royal", par: 240 });
 
+const level10 = () => build(10, 220, 6, (b) => {
+  b.seg(16, (s) => { b.box(s + 5, 6, "fire"); b.box(s + 7, 6, "wings"); b.diablesa(s + 13); });
+  b.gap(5);
+  b.seg(18, (s) => { b.aliga(s + 9, 4); b.diablesa(s + 14); });
+  b.bridge(9, 1);
+  b.seg(20, (s) => { b.check(s + 2); b.box(s + 6, 6, "heart"); b.diablesa(s + 10); b.diablesa(s + 16); b.aliga(s + 14, 3); });
+  b.stairs(5, 4, (s, top) => { b.thin(s + 5, top - 3, 3); b.pick("gold", s + 6, top - 4); });
+  b.bridge(10, 2);
+  b.seg(30, (s) => { b.check(s + 2); b.aliga(s + 8, 3); b.aliga(s + 20, 4); b.diablesa(s + 14); b.diablesa(s + 25); b.box(s + 12, 6, "drum"); b.box(s + 18, 6, "heart"); });
+  b.castell(6, "red");
+  b.check(b.c - 2);
+  arena(b, "aliga");
+}, { name: "Cim de l'Àliga", subtitle: "Cap suprem", blurb: "Vent, llamps i diablesses. L'Àliga t'espera al cim.", theme: "cim", par: 260 });
+
 export const LEVELS: LevelDef[] = [];
 export function getLevel(index: number): LevelDef {
-  if (!LEVELS[index]) LEVELS[index] = [level1, level2, level3, level4, level5, level6, level7, level8, level9][index]();
+  if (!LEVELS[index]) LEVELS[index] = [level1, level2, level3, level4, level5, level6, level7, level8, level9, level10][index]();
   return LEVELS[index];
 }
 /** Nivel limpio (tiles frescos) para cada partida; las cajas se modifican durante el juego. */
 export function freshLevel(index: number): LevelDef { delete LEVELS[index]; return getLevel(index); }
-export const LEVEL_COUNT = 9;
+export const LEVEL_COUNT = 10;
 export const LEVEL_META = [
   { name: "Carrers de Mataró", subtitle: "Matí a la Riera", theme: "day" as ThemeId, stars: 3 },
   { name: "Capvespre al Passeig", subtitle: "Cel de foc", theme: "sunset" as ThemeId, stars: 3 },
@@ -372,4 +388,5 @@ export const LEVEL_META = [
   { name: "Gener Gelat", subtitle: "Nit d'hivern", theme: "snow" as ThemeId, stars: 3 },
   { name: "La Cova de la Momerota", subtitle: "Cap del Toro", theme: "cave" as ThemeId, stars: 3 },
   { name: "El Castell de la Momeroteta", subtitle: "Cap final", theme: "royal" as ThemeId, stars: 3 },
+  { name: "Cim de l'Àliga", subtitle: "Cap suprem", theme: "cim" as ThemeId, stars: 3 },
 ];

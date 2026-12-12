@@ -29,7 +29,7 @@ export function GameScreen({ levelIndex, characterId, keys, settings, audio, tou
     const cw = w.clientWidth, ch = w.clientHeight; if (!cw || !ch) return;
     const bw = Math.min(cw, (ch * 16) / 9), bh = bw * 9 / 16;
     c.style.width = `${bw}px`; c.style.height = `${bh}px`;
-    e.resize(bw, bh, Math.min(window.devicePixelRatio || 1, 2));
+    e.resize(bw, bh, Math.min(window.devicePixelRatio || 1, window.matchMedia("(pointer: coarse)").matches ? 1.5 : 2));
   }, []);
 
   useEffect(() => {
@@ -74,7 +74,16 @@ export function GameScreen({ levelIndex, characterId, keys, settings, audio, tou
     return () => { window.removeEventListener("keydown", down); window.removeEventListener("keyup", up); window.removeEventListener("blur", blur); document.removeEventListener("visibilitychange", vis); };
   }, [audio]);
 
+  const [portrait, setPortrait] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia("(orientation: portrait) and (pointer: coarse)");
+    const check = () => { setPortrait(mq.matches); if (mq.matches) { eng.current?.clearInput(); eng.current?.setPaused(true); } };
+    check(); mq.addEventListener("change", check);
+    return () => mq.removeEventListener("change", check);
+  }, [ready]);
+
   const hold = (a: Action) => ({
+    onLostPointerCapture: () => { if (eng.current) eng.current.touch[a] = false; },
     onPointerDown: (e: React.PointerEvent) => { e.preventDefault(); (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId); audio.resume(); if (eng.current) eng.current.touch[a] = true; },
     onPointerUp: () => { if (eng.current) eng.current.touch[a] = false; },
     onPointerCancel: () => { if (eng.current) eng.current.touch[a] = false; },
@@ -103,13 +112,20 @@ export function GameScreen({ levelIndex, characterId, keys, settings, audio, tou
         <div className={styles.touchPad}>
           <div className={styles.slotPad}>{(["slot1", "slot2", "slot3"] as Action[]).map((a, i) => <button key={a} className={`${styles.tBtn} ${styles.small}`} {...hold(a)} aria-label={`Objecte ${i + 1}`}>{i + 1}</button>)}</div>
           <div className={styles.touchGroup}><button className={styles.tBtn} {...hold("left")} aria-label="Esquerra">◀</button><button className={styles.tBtn} {...hold("right")} aria-label="Dreta">▶</button></div>
-          <div className={styles.touchGroup}>
+          <div className={styles.actPad}>
             <button className={`${styles.tBtn} ${styles.small}`} {...hold("down")} aria-label="Tabal">🥁</button>
             <button className={`${styles.tBtn} ${styles.small}`} {...hold("run")} aria-label="Córrer">⚡</button>
             <button className={`${styles.tBtn} ${styles.small}`} {...hold("fire")} aria-label="Foc">🔥</button>
             <button className={`${styles.tBtn} ${styles.small}`} {...hold("special")} aria-label="Habilitat especial">✨</button>
             <button className={`${styles.tBtn} ${styles.big}`} {...hold("jump")} aria-label="Saltar">⤒</button>
           </div>
+        </div>
+      )}
+      {portrait && (
+        <div className={styles.rotateHint}>
+          <span>📱↻</span>
+          <p>{tr("Gira el mòbil per jugar")}</p>
+          <button className={styles.btnPrimary} onClick={onExit}>{tr("SORTIR ALS NIVELLS")}</button>
         </div>
       )}
       {paused && (

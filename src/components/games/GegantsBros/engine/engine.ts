@@ -24,7 +24,7 @@ export interface Player extends Body {
 }
 export interface Enemy extends Body {
   air?: boolean; slams?: number; wait?: number;
-  kind: "dev" | "mage" | "dragon" | "dragalio" | "bull" | "bull2" | "momerota" | "momeroteta" | "boss"; bossVariant: "dragon" | "momerota" | "momeroteta"; hp: number; maxHp: number; dir: 1 | -1; state: "alive" | "squash" | "dying"; t: number; edge: boolean;
+  kind: "dev" | "mage" | "dragon" | "dragalio" | "bull" | "bull2" | "momerota" | "momeroteta" | "aliga" | "diablesa" | "boss"; bossVariant: "dragon" | "momerota" | "momeroteta" | "aliga"; hp: number; maxHp: number; dir: 1 | -1; state: "alive" | "squash" | "dying"; t: number; edge: boolean;
   homeX: number; homeY: number; range: number; timer: number; phase: number; flash: number; hitCd: number; fireT: number; mode: number; aux: number; scale: number; seed: number;
 }
 export interface Item extends Body { type: PickupType; rise: number; baseY: number; t: number }
@@ -49,6 +49,8 @@ export class GameEngine {
   grallas: Record<string, boolean> = {}; hint = ""; hintT = 0; banner = 0; goalOpen = true; goalHit = 0; flash = 0;
   boss: Enemy | null = null; arenaLocked = false; arenaL = 0; arenaR = 0; bossIntro = 0; rings: { x: number; y: number; t: number; r: number }[] = [];
   pillars: { x: number; phase: "warning" | "active"; t: number; max: number; kind?: "rocket" }[] = [];
+  bolts: { x: number; t: number; hostile: boolean }[] = [];
+  twisters: { x: number; vx: number; t: number; hostile: boolean }[] = [];
   inv: (Power | null)[] = [null, null, null]; invMsg = 0; song: string | null = null; order: Power[] = [];
   lastSafe = { x: 0, y: 0 }; safeT = 0; paused = false; ready = false;
   down: Record<string, boolean> = {}; touch: Partial<Record<Action, boolean>> = {}; prev: Partial<Record<Action, boolean>> = {};
@@ -67,7 +69,7 @@ export class GameEngine {
   // ---------------------------------------------------------------- setup
   loadLevel() {
     const L = (this.level = freshLevel(this.levelIndex));
-    this.enemies = []; this.items = []; this.shots = []; this.parts = []; this.pops = []; this.bumps.clear(); this.rings = []; this.pillars = [];
+    this.enemies = []; this.items = []; this.shots = []; this.parts = []; this.pops = []; this.bumps.clear(); this.rings = []; this.pillars = []; this.bolts = []; this.twisters = [];
     this.notes = L.notes.map((n, i) => ({ ...n, got: false, ph: i * 0.7 }));
     this.pickups = L.pickups.map((p, i) => ({ ...p, got: false, ph: i }));
     this.totalNotes = this.notes.length + Object.values(L.boxes).filter((c) => c === "money").length;
@@ -109,7 +111,9 @@ export class GameEngine {
     const d = this.level.difficulty;
     const base = { vx: 0, vy: 0, onGround: false, dir: -1 as 1 | -1, state: "alive" as const, t: 0, edge: !!s.edge, homeX: s.x, homeY: s.y, range: s.range ?? 0, timer: 60 + Math.floor(Math.random() * 90), phase: Math.random() * 6.28,
       flash: 0, hitCd: 0, fireT: 0, mode: 0, aux: 0, scale: 1, seed: Math.random(), bossVariant: s.bossVariant ?? "dragon" };
-    if (s.kind === "dev" || s.kind === "mage") {
+    if (s.kind === "aliga") {
+      this.enemies.push({ ...base, kind: "aliga", x: s.x - 40, y: s.y, w: 80, h: 56, hp: 2, maxHp: 2 });
+    } else if (s.kind === "dev" || s.kind === "mage" || s.kind === "diablesa") {
       this.enemies.push({ ...base, kind: s.kind, x: s.x - 20, y: s.y - 84, w: 40, h: 84, hp: 1, maxHp: 1, vx: s.kind === "dev" ? -(1.0 + d * 0.15) : 0 });
     } else if (s.kind === "dragon" || s.kind === "dragalio") {
       this.enemies.push({ ...base, kind: s.kind, x: s.x - 75, y: s.y - 35, w: 150, h: 70, hp: s.kind === "dragalio" ? 4 : 2, maxHp: s.kind === "dragalio" ? 4 : 2, scale: 1 });
@@ -119,8 +123,8 @@ export class GameEngine {
       const big = s.kind === "momeroteta";
       this.enemies.push({ ...base, kind: s.kind, x: s.x - 70, y: s.y - 100, w: 140, h: 100, hp: big ? 4 : 3, maxHp: big ? 4 : 3, scale: 1, vx: -1.3 });
     } else {
-      const bossHp = base.bossVariant === "momeroteta" ? 24 : base.bossVariant === "momerota" ? 20 : 16;
-      const ground = base.bossVariant !== "dragon"; // la Momerota y la Momeroteta van por el suelo
+      const bossHp = base.bossVariant === "momeroteta" ? 24 : base.bossVariant === "momerota" ? 20 : base.bossVariant === "aliga" ? 30 : 16;
+      const ground = base.bossVariant === "momerota" || base.bossVariant === "momeroteta"; // la Momerota y la Momeroteta van por el suelo
       this.enemies.push({ ...base, kind: "boss", x: s.x - (ground ? 150 : 165), y: s.y - (ground ? 190 : 75), w: ground ? 300 : 330, h: ground ? 190 : 150, hp: bossHp, maxHp: bossHp, scale: 2.2, mode: -1 });
     }
   }
@@ -329,12 +333,20 @@ export class GameEngine {
       for (const enemy of this.enemies) if (enemy.state === "alive" && Math.hypot(enemy.x + enemy.w / 2 - x, enemy.y + enemy.h / 2 - y) < 260) this.damage(enemy, enemy.kind === "boss" ? 3 : 2, "special");
       this.popup(x, y - 55, "TORBELLÍ GEGANT!", "#ffe070", true);
     } else if (this.characterId === "geganta") {
-      p.shield = Math.max(p.shield, 360); this.burst(x, y, 30, "#ff8fc7", 5, "flower" as any, 0.02, 6);
+      p.shield = Math.max(p.shield, 360); this.burst(x, y, 30, "#ff8fc7", 5, "star", 0.02, 6);
       this.popup(x, y - 55, "VELO DE FLORS!", "#ffb9df", true);
     } else if (this.characterId === "manelo") {
       const dir = p.face; this.shots.push({ x: x + dir * 30, y, vx: dir * 10, vy: 0, life: 45, r: 28, hostile: false, kind: "spark" });
       this.burst(x + dir * 50, y, 22, "#f2d18a", 6, "star", 0.02, 5); this.popup(x, y - 55, "ESTOCADA DEL PERGAMÍ!", "#f2d18a", true);
+    } else if (this.characterId === "aliga") {
+      p.wings = Math.max(p.wings, 480); p.vy = -12; this.burst(x, y, 50, "#cfeeff", 10, "ring", 0, 8); this.doShake(10);
+      const near = this.enemies.filter((q) => q.state === "alive" && Math.abs(q.x + q.w / 2 - x) < 600);
+      for (const q of near) { if (q.kind !== "boss") q.x += Math.sign(q.x - x) * 70; this.damage(q, 1, "special"); }
+      for (const q of near.slice(0, 3)) this.bolts.push({ x: q.x + q.w / 2, t: 12, hostile: false });
+      for (const d of [-1, 1]) this.twisters.push({ x, vx: d * 6, t: 80, hostile: false });
+      this.popup(x, y - 55, "TEMPESTA DE L'ÀLIGA!", "#bfe6ff", true);
     } else {
+      for (const q of this.enemies) if (q.state === "alive" && Math.hypot(q.x + q.w / 2 - x, q.y + q.h / 2 - y) < 190) this.damage(q, 2, "special");
       p.turbo = Math.max(p.turbo, 240); p.vy = Math.min(p.vy, -10); this.burst(x, y, 26, "#ff9bcf", 6, "note", 0.02, 5);
       this.popup(x, y - 55, "DANSA DE FLORS!", "#ffb9df", true);
     }
@@ -350,13 +362,14 @@ export class GameEngine {
     const p = this.p; if (p.dead) return; p.dead = 1; p.vy = -11; p.vx = 0; p.hp = 0; p.fire = false; p.wings = 0; p.drum = false; p.star = 0; p.turbo = 0; p.shield = 0; p.giant = 0; p.pounding = false; this.deaths++; this.order = [];
     this.audio.sfx("lose"); this.audio.stopMusic(); this.doShake(8); this.burst(p.x + p.w / 2, p.y + 40, 24, "#ff8a2c", 6, "ember", 0.1, 4);
   }
-  hurt(fromX: number) {
+  /** force: el golpe quita vida aunque lleves un poder (rayos y tornados). */
+  hurt(fromX: number, force = false) {
     const p = this.p;
     if (p.invuln > 0 || p.dead || p.win || p.pounding || p.star > 0 || p.giant > 0) return;
     const dir = p.x + p.w / 2 < fromX ? -1 : 1;
     if (p.shield > 0) { p.shield = 0; p.invuln = 70; p.vx = dir * 4; this.audio.sfx("stomp"); this.popup(p.x, p.y - 20, "ESCUT!", "#d9a8ff", true); this.burst(p.x + p.w / 2, p.y + 45, 22, "#c58cff", 6, "star", 0.04); this.doShake(4); return; }
     p.vx = dir * 6; p.vy = -9; p.onGround = false; p.jumping = false; p.invuln = 120;
-    if (p.fire || p.wings > 0 || p.drum || p.turbo > 0) {
+    if (!force && (p.fire || p.wings > 0 || p.drum || p.turbo > 0)) {
       // Rebre un cop ja no elimina el poder: només en consumeix 2 segons.
       if (p.wings > 0) p.wings = Math.max(1, p.wings - 120);
       if (p.turbo > 0) p.turbo = Math.max(1, p.turbo - 120);
@@ -371,7 +384,7 @@ export class GameEngine {
     hits.sort((a, b) => Math.abs(a.c * T + T / 2 - cx) - Math.abs(b.c * T + T / 2 - cx));
     const { c, r } = hits[0], v = this.tile(c, r), key = r * this.level.cols + c;
     this.bumps.set(key, 10);
-    for (const e of this.enemies) if (e.state === "alive" && e.kind !== "dragon" && e.kind !== "boss" && Math.abs(e.y + e.h - r * T) < 8 && e.x + e.w > c * T && e.x < (c + 1) * T) this.damage(e, 1, "bump");
+    for (const e of this.enemies) if (e.state === "alive" && e.kind !== "dragon" && e.kind !== "aliga" && e.kind !== "boss" && Math.abs(e.y + e.h - r * T) < 8 && e.x + e.w > c * T && e.x < (c + 1) * T) this.damage(e, 1, "bump");
     if (v === 3) {
       this.level.tiles[key] = U; const content = this.level.boxes[key] as BoxContent; this.audio.sfx("box");
       this.burst(c * T + T / 2, r * T, 8, "#ffd23c", 3, "star", 0.1);
@@ -438,7 +451,7 @@ export class GameEngine {
     const p = this.p; let want: string | null = null;
     if (!p.dead && !p.win) {
       const boss = this.arenaLocked && this.boss?.state === "alive" ? BOSS_SONGS[this.levelIndex] : undefined;
-      if (boss) want = boss;
+      if (boss) want = this.boss!.bossVariant === "aliga" && this.boss!.hp < this.boss!.maxHp / 2 ? boss.replace("Aliga.mp3", "AligaX2.mp3") : boss;
       else { this.order = this.order.filter((t) => this.isActive(t)); const last = this.order[this.order.length - 1]; if (last) want = powerSong(last); }
     }
     if (want !== this.song) { this.song = want; this.audio.setPowerSong(want, FALLBACK_SONG); }
@@ -466,9 +479,30 @@ export class GameEngine {
   // ---------------------------------------------------------------- disparos
   private updateShots() {
     const p = this.p;
+    for (const b of this.bolts) {
+      b.t--;
+      if (b.t !== 0) continue;
+      this.audio.sfx("slam"); this.doShake(7); this.burst(b.x, GR * T, 16, "#fff7a8", 6, "star", 0.1);
+      if (b.hostile) { if (Math.abs(p.x + p.w / 2 - b.x) < 42) this.hurt(b.x, true); }
+      else for (const q of this.enemies) if (q.state === "alive" && Math.abs(q.x + q.w / 2 - b.x) < 70) this.damage(q, 2, "special");
+    }
+    this.bolts = this.bolts.filter((b) => b.t > -14);
+    for (const w of this.twisters) {
+      w.x += w.vx; w.t--;
+      if (w.hostile) {
+        const dx = w.x - (p.x + p.w / 2);
+        if (p.dead || p.win) continue;
+        if (Math.abs(dx) < 42 && p.y + p.h > GR * T - 115) { const safe = p.invuln > 0; this.hurt(w.x, true); if (!safe && !p.dead) p.vy = -13; }
+      } else for (const q of this.enemies) if (q.state === "alive" && !q.hitCd && Math.abs(q.x + q.w / 2 - w.x) < q.w / 2 + 40 && q.y + q.h > GR * T - 150) { this.damage(q, 2, "special"); q.hitCd = 40; }
+    }
+    this.twisters = this.twisters.filter((w) => w.t > 0);
     for (const s of this.shots) {
       s.life--;
-      if (s.kind === "ball" && !s.hostile) {
+      if (s.kind === "spark" && !s.hostile) {
+        s.x += s.vx;
+        for (const e of this.enemies) if (e.state === "alive" && !e.hitCd && s.x + s.r > e.x && s.x - s.r < e.x + e.w && s.y + s.r > e.y && s.y - s.r < e.y + e.h) { this.damage(e, 2, "special"); e.hitCd = 30; }
+        for (const h of this.shots) if (h.hostile && Math.hypot(h.x - s.x, h.y - s.y) < h.r + s.r) h.life = 0;
+      } else if (s.kind === "ball" && !s.hostile) {
         const b: Body = { x: s.x - s.r, y: s.y - s.r, w: s.r * 2, h: s.r * 2, vx: s.vx, vy: s.vy + 0.55, onGround: false };
         const hx = this.moveX(b); const before = b.vy; this.moveY(b);
         if (b.onGround) b.vy = -7.2; else if (b.vy === 1 && before < 0) { s.life = 0; }
@@ -538,6 +572,8 @@ export class GameEngine {
       e.t++;
       if (e.kind === "dev") this.aiDev(e);
       else if (e.kind === "mage") this.aiMage(e, d);
+      else if (e.kind === "aliga") this.aiAliga(e);
+      else if (e.kind === "diablesa") this.aiDiablesa(e);
       else if (e.kind === "dragon" || e.kind === "dragalio") this.aiDragon(e, d);
       else if (e.kind === "bull" || e.kind === "bull2") this.aiBull(e, d);
       else if (e.kind === "momerota" || e.kind === "momeroteta") this.aiMomerota(e, d);
@@ -728,8 +764,47 @@ export class GameEngine {
   private bossWall(e: Enemy) {
     e.fireT = 0; this.doShake(12); this.audio.sfx("slam"); this.burst(e.x + e.w / 2 + e.dir * 140, e.y + e.h / 2, 20, "#ffd05a", 6, "star", 0.1, 5);
   }
+  private aiAliga(e: Enemy) {
+    const p = this.p, dx = p.x - e.x;
+    if (e.mode === 0) { e.x += e.dir * 2.2; if (Math.abs(e.x - e.homeX) > e.range) e.dir = e.x > e.homeX ? -1 : 1; e.y = e.homeY + Math.sin(e.t * 0.06) * 18; if (Math.abs(dx) < 260 && e.t % 120 < 2) { e.mode = 1; e.aux = 0; e.dir = dx < 0 ? -1 : 1; } }
+    else { e.aux++; e.x += e.dir * 4; e.y = e.homeY + Math.sin((e.aux / 70) * Math.PI) * 190; if (e.aux >= 70) { e.mode = 0; e.homeX = e.x; } }
+  }
+  private aiDiablesa(e: Enemy) {
+    const p = this.p, dx = p.x - e.x; e.dir = dx < 0 ? -1 : 1;
+    if (e.timer-- <= 0 && Math.abs(dx) < 600) { e.timer = 160; this.bolts.push({ x: p.x + p.w / 2, t: 55, hostile: true }); this.audio.sfx("boss"); }
+  }
+  /** Ciclo: vuelo -> picado -> tormenta de aire -> rayos. Más rápido a media vida. */
+  private aiAligaBoss(e: Enemy) {
+    const p = this.p; if (this.bossIntro > 0) { this.bossIntro--; e.y += (2 * T - e.y) * 0.04; return; }
+    const fast = e.hp < e.maxHp / 2 ? 1.4 : 1, cx = e.x + e.w / 2, dx = p.x + p.w / 2 - cx;
+    e.dir = dx < 0 ? -1 : 1; e.aux++;
+    const next = () => { e.mode = (e.mode + 1) % 4; e.aux = 0; };
+    if (e.mode === 0) { e.x += Math.sign(dx) * 2.6 * fast; e.y += (1.6 * T + Math.sin(e.t * 0.05) * 30 - e.y) * 0.05; if (e.aux > 150 / fast) next(); }
+    else if (e.mode === 1) { e.x += Math.sign(dx) * 4 * fast; e.y += ((e.aux < 60 ? GR * T - e.h : 1.6 * T) - e.y) * 0.06; if (e.aux > 130) next(); }
+    else if (e.mode === 2) { // tornados: preparación y dos o tres remolinos que se saltan
+      if (e.aux === 1) { this.popup(cx, e.y + 160, "TORNADOS!", "#dfe8ff", true); this.audio.sfx("boss"); }
+      e.y += (1.4 * T - e.y) * 0.05;
+      if (e.aux === 50 || e.aux === 120 || (fast > 1 && e.aux === 85)) {
+        this.twisters.push({ x: cx, vx: e.dir * 4.2 * fast, t: 260, hostile: true }); this.doShake(5);
+      }
+      if (e.aux > 210) next();
+    }
+    else { // tormenta eléctrica: oleadas de rayos con huecos seguros
+      if (e.aux === 1) { this.popup(cx, e.y + 160, "TEMPESTA ELÈCTRICA!", "#ffe35a", true); this.audio.sfx("boss"); }
+      e.y += (1.2 * T - e.y) * 0.05;
+      const every = fast > 1 ? 40 : 55;
+      if (e.aux >= 45 && e.aux < 260 && (e.aux - 45) % every === 0) {
+        const px = p.x + p.w / 2;
+        for (let i = -4; i <= 4; i++) this.bolts.push({ x: px + i * 230, t: 50 + (i ? Math.abs(i) * 3 : 0), hostile: true });
+      }
+      if (e.aux > 320) next();
+    }
+    e.x = Math.max(this.arenaL, Math.min(this.arenaR - e.w, e.x));
+  }
+
   private aiBoss(e: Enemy, d: number) {
     const p = this.p; if (e.mode === -1) return; // dormido hasta la arena
+    if (e.bossVariant === "aliga") { this.aiAligaBoss(e); return; }
     if (e.bossVariant !== "dragon") { this.aiGroundBoss(e, d); return; }
     if (this.bossIntro > 0) { this.bossIntro--; e.y += (2.2 * T - e.y) * 0.04; return; }
     const hpf = e.hp / e.maxHp, phase = hpf > 0.6 ? 1 : hpf > 0.3 ? 2 : 3, cx = e.x + e.w / 2;

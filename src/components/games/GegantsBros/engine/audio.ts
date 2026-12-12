@@ -24,6 +24,7 @@ const MEL: Record<ThemeId, Mel> = {
   snow: { ...BASE_MEL.night, root: 60, bpm: 104 },
   cave: { ...BASE_MEL.fire, root: 46, bpm: 150 },
   royal: { ...BASE_MEL.fire, root: 53, bpm: 154 },
+  cim: { ...BASE_MEL.fire, root: 53, bpm: 154 },
 };
 
 export class GameAudio {

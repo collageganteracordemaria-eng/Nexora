@@ -1,6 +1,7 @@
 
 "use client";
 
+import { ownsBrosAliga } from "../data/characters";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useAuth } from "@/context/AuthContext";
@@ -19,6 +20,7 @@ const CHARACTER_IMAGES: Record<CharacterId, string> = {
   geganta: "/games/gegants-bros/geganta.png",
   manelo: "/games/gegants-bros/manelo.png",
   toneta: "/games/gegants-bros/toneta.png",
+  aliga: "/games/gegants-bros/aliga.png",
 };
 
 export function CharactersScreen({
@@ -28,7 +30,9 @@ export function CharactersScreen({
 }: Props) {
   const { token, user } = useAuth();
 
-  const [owned, setOwned] = useState<string[]>(["robafaves"]);
+  const [serverOwned, setOwned] = useState<string[]>(["robafaves"]);
+  const [aligaOwned, setAligaOwned] = useState(false);
+  const owned = aligaOwned ? [...serverOwned, "aliga"] : serverOwned;
   const [selected, setSelected] = useState<CharacterId>("robafaves");
   const [busy, setBusy] = useState("");
   const [message, setMessage] = useState("");
@@ -68,6 +72,16 @@ export function CharactersScreen({
       });
   }, [token, levelId]);
 
+  useEffect(() => {
+    if (!token) { setAligaOwned(false); return; }
+    Promise.all([
+      api.get<{ products: { sku: string; unlockId?: string; name?: string; game?: string }[] }>("/economy/catalog", { token }),
+      api.get<{ inventory: { sku: string; quantity: number }[] }>("/economy/wallet", { token }),
+    ])
+      .then(([catalog, wallet]) => setAligaOwned(ownsBrosAliga(catalog.products, wallet.inventory)))
+      .catch(() => undefined);
+  }, [token]);
+
   async function choose(id: CharacterId) {
     if (!owned.includes(id)) return;
 
@@ -80,7 +94,7 @@ export function CharactersScreen({
           "/games/gegants-bros/loadout",
           { levelId, characterId: id },
           { token }
-        );
+        ).catch((err) => { if (id !== "aliga") throw err; }); // si la API aún no conoce el Àliga, se guarda en local
       }
 
       const saved = JSON.parse(

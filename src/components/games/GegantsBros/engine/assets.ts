@@ -67,6 +67,10 @@ export async function loadAssets(theme: ThemeId, onProgress?: (f: number) => voi
       ...(["dragalio", "toro-1", "toro-2"].flatMap(id =>
         ["idle-1", "idle-2", "fire-1", "fire-2", "hurt"].map(frame => [`enemy-${id}-${frame}`, `enemies/${id}/${frame}.webp`] as [string, string])
       )),
+      ...["g", "t", "m"].flatMap(l => CHAR_FILES.filter(f => f.startsWith("p-")).map(f => f.slice(2)).flatMap(f =>
+        [[`${l}-${f}`, `chars/${l}-${f}.png`], [`${l}-${f}-w`, `chars/${l}-${f}.webp`]] as [string, string][])),
+      ...["idle", "r", "run-l1", "run-l2", "run-r1", "run-r2", "vol-l1", "vol-l2", "vol-r1", "vol-r2", "vol-picado-l", "vol-picado-r",
+        "prepaRayo-l", "prepaRayo-r", "prepaTornado-l", "prepaTornado-r"].map(f => [`a-${f}`, `chars/a-${f}.webp`] as [string, string]),
       ["boss-special-1", "bosses/special-1.webp"], ["boss-special-2", "bosses/special-2.webp"],
       ["boss-dragon-special", "chars/dr-r-special.png"],
       ["boss-momerota-special", "chars/m-r-special.png"],

@@ -4,7 +4,7 @@ import type { Enemy, GameEngine } from "./engine";
 
 const TINT: Record<ThemeId, [number, number, number]> = {
   day: [1, 1, 1], sunset: [1, 0.76, 0.62], night: [0.42, 0.48, 0.82], fire: [0.9, 0.48, 0.42],
-  dawn: [1, 0.86, 0.84], ember: [1, 0.66, 0.52], snow: [0.8, 0.9, 1], cave: [0.72, 0.4, 0.55], royal: [0.55, 0.42, 0.85],
+  dawn: [1, 0.86, 0.84], ember: [1, 0.66, 0.52], snow: [0.8, 0.9, 1], cave: [0.72, 0.4, 0.55], royal: [0.55, 0.42, 0.85], cim: [0.55, 0.42, 0.85],
 };
 /** Velo de color sobre cielo y casas cuando el nivel aún usa imágenes del tema de respaldo (así cada nivel se ve distinto). */
 const WASH: Partial<Record<ThemeId, string>> = { dawn: "rgb(255,208,220)", ember: "rgb(255,172,122)", snow: "rgb(192,216,255)", cave: "rgb(196,112,150)", royal: "rgb(152,122,214)" };
@@ -29,6 +29,22 @@ function hueShift(im: HTMLImageElement, filter: string): CanvasImageSource {
 function text(ctx: CanvasRenderingContext2D, s: string, x: number, y: number, size: number, color = "#fff", align: CanvasTextAlign = "left", font = "Cinzel") {
   ctx.font = `700 ${size}px ${font}, "Cinzel", Georgia, serif`; ctx.textAlign = align; ctx.lineJoin = "round";
   ctx.lineWidth = Math.max(3, size / 6); ctx.strokeStyle = "rgba(10,6,4,.9)"; ctx.strokeText(s, x, y); ctx.fillStyle = color; ctx.fillText(s, x, y);
+}
+
+function aligaPlayer(e: GameEngine): { name: string; flip: boolean } {
+  const p = e.p, s = p.face > 0 ? "r" : "l", left = p.face < 0, n = 1 + (Math.floor(e.t / 8) % 2);
+  if (p.special > 0) return { name: `${p.specialT < 24 ? "prepaRayo" : "prepaTornado"}-${s}`, flip: false };
+  if (!p.onGround && !p.win) return { name: p.pounding || p.vy > 8 ? `vol-picado-${s}` : `vol-${s}${n}`, flip: false };
+  if (Math.abs(p.vx) > 3) return { name: `run-${s}${1 + (Math.floor(p.anim * 0.5) % 2)}`, flip: false };
+  if (Math.abs(p.vx) > 0.6) return { name: Math.floor(e.t / 9) % 2 ? "r" : "idle", flip: left };
+  return { name: "idle", flip: left };
+}
+function aligaEnemy(en: Enemy): string {
+  const s = en.dir > 0 ? "r" : "l";
+  if (en.kind === "boss" && en.mode === 2) return `prepaTornado-${s}`;
+  if (en.kind === "boss" && en.mode === 3) return `prepaRayo-${s}`;
+  if (en.mode === 1 && (en.kind === "boss" ? en.aux < 60 : en.aux < 38)) return `vol-picado-${s}`;
+  return `vol-${s}${1 + (Math.floor(en.t / 10) % 2)}`;
 }
 
 export function drawScene(e: GameEngine) {
@@ -201,6 +217,39 @@ function collectibles(e: GameEngine, cam: number) {
 // ------------------------------------------------------------------ enemigos
 function drawPillars(e: GameEngine, cam: number) {
   const ctx = e.ctx, im = e.assets.chars["pillar-fire"];
+  if (e.boss?.bossVariant === "aliga" && e.boss.state === "alive" && e.boss.mode === 3) {
+    ctx.fillStyle = e.bolts.some((b) => b.t <= 0 && b.t > -4) ? "rgba(220,235,255,.35)" : "rgba(8,10,45,.45)"; ctx.fillRect(-20, -20, W + 40, H + 40);
+    ctx.fillStyle = "rgba(40,42,70,.9)";
+    for (let i = 0; i < 11; i++) { ctx.beginPath(); ctx.ellipse(i * 130 + Math.sin(e.t * 0.03 + i) * 30, 10, 100, 45 + (i % 3) * 14, 0, 0, 7); ctx.fill(); }
+  }
+  for (const b of e.bolts) {
+    const x = b.x - cam, hit = b.t <= 0, floor = GR * T;
+    ctx.save(); ctx.lineCap = "round"; ctx.shadowColor = "#ffb52e"; ctx.shadowBlur = hit ? 28 : 8;
+    if (!hit) {
+      ctx.strokeStyle = "rgba(255,225,90,.8)"; ctx.lineWidth = 3; ctx.beginPath(); ctx.ellipse(x, floor, 42, 11, 0, 0, 7); ctx.stroke();
+      ctx.setLineDash([6, 16]); ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, floor); ctx.stroke();
+    } else {
+      const pts: [number, number][] = [[x, 0]];
+      for (let y = 45; y < floor; y += 45) pts.push([x + Math.random() * 48 - 24, y]);
+      pts.push([x, floor]);
+      for (const [color, width] of [["#ffc226", 13], ["#fffbe0", 5]] as const) {
+        ctx.strokeStyle = color; ctx.lineWidth = width; ctx.beginPath(); pts.forEach(([a, c]) => ctx.lineTo(a, c));
+        for (let n = 2; n < pts.length - 2; n += 3) { const [a, c] = pts[n], d = n % 2 ? 1 : -1; ctx.moveTo(a, c); ctx.lineTo(a + d * 35, c + 25); ctx.lineTo(a + d * 48, c + 65); }
+        ctx.stroke();
+      }
+    }
+    ctx.restore();
+  }
+  for (const w of e.twisters) {
+    const x = w.x - cam;
+    ctx.save(); ctx.lineCap = "round";
+    for (let i = 0; i < 12; i++) {
+      const y = GR * T - 6 - i * 11, rx = 14 + i * 4.5, a = e.t * 0.45 + i * 0.9;
+      ctx.strokeStyle = i % 2 ? "rgba(255,255,255,.85)" : "rgba(175,190,240,.75)"; ctx.lineWidth = 6;
+      ctx.beginPath(); ctx.ellipse(x + Math.sin(e.t * 0.12 + i * 0.5) * i, y, rx, 7 + i * 0.5, 0, a, a + 4.4); ctx.stroke();
+    }
+    ctx.restore();
+  }
   for (const p of e.pillars) {
     const x = p.x - cam;
     if (x < -100 || x > W + 100) continue;
@@ -249,10 +298,20 @@ function drawEnemy(e: GameEngine, en: Enemy, cam: number) {
   const ctx = e.ctx, C = e.assets.chars, x = en.x + en.w / 2 - cam;
   if (x < -420 || x > W + 420) return;
   ctx.save();
-  if (en.kind === "dev" || en.kind === "mage") {
+  if (en.kind === "aliga" || (en.kind === "boss" && en.bossVariant === "aliga")) {
+    if (en.state === "dying") ctx.globalAlpha = Math.max(0, 1 - en.t / 120);
+    const im = C[`a-${aligaEnemy(en)}`], idle = C["a-idle"];
+    if (im && idle) {
+      const k = (130 / idle.naturalHeight) * (en.kind === "boss" ? 2.5 : 0.9), w = im.naturalWidth * k, h = im.naturalHeight * k;
+      if (en.flash % 4 > 1) ctx.globalAlpha *= 0.5;
+      ctx.drawImage(im, x - w / 2, en.y + en.h / 2 - h / 2, w, h);
+    }
+    ctx.restore(); return;
+  }
+  if (en.kind === "dev" || en.kind === "mage" || en.kind === "diablesa") {
     const side = en.dir > 0 ? "r" : "l", f = en.kind === "mage" ? (en.fireT > 0 ? 1 + (Math.floor(en.t / 3) % 2) : 1) : 1 + (Math.floor(en.t / 9) % 2);
     const im = C[`dev-${side}${f}`], [w, h] = D(im);
-    const src: CanvasImageSource = en.kind === "mage" ? hueShift(im, "hue-rotate(235deg) saturate(1.25)") : im;
+    const src: CanvasImageSource = en.kind === "mage" ? hueShift(im, "hue-rotate(235deg) saturate(1.25)") : en.kind === "diablesa" ? C["diablesa"] || hueShift(C["dev-" + side + "1"], "hue-rotate(195deg) brightness(1.2)") : im;
     const bx = x, by = en.y + en.h + 4;
     ctx.translate(bx, by);
     if (en.state === "squash") ctx.scale(1.25, 0.28); else if (en.state === "dying") { ctx.translate(0, -h / 2); ctx.rotate(en.t * 0.28 * (en.vx < 0 ? -1 : 1)); ctx.translate(0, h / 2); ctx.globalAlpha = Math.max(0, 1 - en.t / 90); }
@@ -316,7 +375,16 @@ function drawPlayer(e: GameEngine, cam: number) {
   else if (Math.abs(p.vx) > 0.6) key = (w ? "p-wrun-" : "p-run-") + (p.face > 0 ? "r" : "l") + (1 + (Math.floor(p.anim * 0.5) % 2));
   else { key = p.idleT > 280 && p.idleT % 420 < 130 ? "p-pose" : w ? "p-idle-wings" : "p-idle"; flip = p.face < 0 && key !== "p-pose"; }
   const characterKey = key.startsWith("gb-") ? key : `gb-${e.characterId}-${key.replace(/^p-/, "")}`;
-  const im = C[characterKey] || C[key] || C["p-idle"], [dw, dh] = D(im); let a = PLAYER_ANCHOR[key] ?? 0.5; if (flip) a = 1 - a;
+  const pre = ({ geganta: "g", toneta: "t", manelo: "m", aliga: "a" } as Record<string, string>)[e.characterId];
+  const get = (n: string) => C[`${pre}-${n}`] || C[`${pre}-${n}-w`];
+  const exact = pre && key.startsWith("p-") ? get(key.slice(2)) : undefined;
+  const al = e.characterId === "aliga" && !p.dead ? aligaPlayer(e) : null;
+  const own = (al && C[`a-${al.name}`]) || C[characterKey] || exact || (pre ? get("idle") : undefined);
+  if (own && !exact && !C[characterKey]) flip = p.face < 0;
+  if (al) flip = al.flip;
+  const im = own || (e.characterId === "aliga" ? C["a-idle"] : undefined) || C[key] || C["p-idle"];
+  const k = e.characterId === "aliga" ? 130 / (C["a-idle"]?.naturalHeight || 570) : im.naturalHeight > 300 ? 120 / (get("idle")?.naturalHeight || im.naturalHeight) : 0.5;
+  const dw = im.naturalWidth * k, dh = im.naturalHeight * k; let a = own ? 0.5 : PLAYER_ANCHOR[key] ?? 0.5; if (flip) a = 1 - a;
   const cx = p.x + p.w / 2 - cam, bottom = p.y + p.h + 3;
   if (p.invuln > 0 && !p.dead && Math.floor(p.invuln / 4) % 2 === 0 && p.win === 0) return;
   const gy = p.y + 45 - (p.giant > 0 ? 30 : 0), gr = (p.giant > 0 ? 120 : 78) + Math.sin(e.t * 0.1) * 8;
