@@ -15,7 +15,7 @@ type Props = {
 };
 
 const CHARACTER_IMAGES: Record<CharacterId, string> = {
-  robafaves: "/games/gegants-bros/robafaves.png",
+  robafaves: "/games/gegants-bros/rovafabes.png",
   geganta: "/games/gegants-bros/geganta.png",
   manelo: "/games/gegants-bros/manelo.png",
   toneta: "/games/gegants-bros/toneta.png",

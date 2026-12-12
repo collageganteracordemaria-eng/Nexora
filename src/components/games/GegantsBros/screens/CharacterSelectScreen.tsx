@@ -48,7 +48,7 @@ const CHARACTERS: Character[] = [
     history: "Cap de la Família Robafaves i figura històrica de Mataró.",
     ability: "Torbellí Gegant: crea un remolí que colpeja tots els enemics propers.",
     sprite: "p-idle",
-    image: "/games/gegants-bros/robafaves.png",
+    image: "/games/gegants-bros/rovafabes.png",
   },
   {
     id: "geganta",
